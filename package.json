@@ -1,0 +1,18 @@
+{
+  "name": "tmn-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}

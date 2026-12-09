@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+
+const description = "This page could not be found on the TranslateMe Network website.";
+---
+
+<Layout title="Page not found" description={description} active="none">
+  <section class="hero hero-mint">
+    <div class="container inner">
+      <h1>Page not found</h1>
+      <p>This page does not exist, or the link is out of date.</p>
+      <Button href="/">Back to home</Button>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .inner {
+    padding: 160px 0 180px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 24px 0 36px;
+    font-size: 22px;
+    max-width: 640px;
+  }
+</style>

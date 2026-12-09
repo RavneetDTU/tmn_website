@@ -1,0 +1,361 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+
+const description =
+  "How we protect business data, customer calls and contributor recordings, in line with South Africa's POPIA.";
+---
+
+<Layout title="Trust and Security" description={description} active="trust">
+  <section class="hero hero-mint">
+    <div class="container hero-inner">
+      <Eyebrow tone="ink">TRUST &amp; SECURITY</Eyebrow>
+      <h1>Your data. Your customers' voices. Safe with us.</h1>
+      <p class="hero-lead">
+        How we protect business data, customer calls and contributor recordings, in line with South Africa's POPIA.
+      </p>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="container">
+      <div class="card-grid lined" style="--card-min: 280px">
+        <div class="pillar">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+          <h2>POPIA compliance</h2>
+          <p>We process personal information under the Protection of Personal Information Act. You keep control of your data.</p>
+        </div>
+        <div class="pillar">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><rect x="4" y="4" width="16" height="6" rx="1"></rect><rect x="4" y="14" width="16" height="6" rx="1"></rect><path d="M8 7h.01M8 17h.01"></path></svg>
+          <h2>Where data is stored</h2>
+          <p>Data is hosted on [cloud provider] in [region, e.g. South Africa]. We tell you before it moves.</p>
+        </div>
+        <div class="pillar">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+          <h2>Voice data handling</h2>
+          <p>Calls and recordings are encrypted, access is limited, and they are deleted on a set schedule or on request.</p>
+        </div>
+        <div class="pillar">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11l2 2 4-4"></path></svg>
+          <h2>Consent from contributors</h2>
+          <p>Every contributor agrees before recording, knows how data is used, and is paid for their work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="voice">
+    <div class="container">
+      <Eyebrow>VOICE DATA</Eyebrow>
+      <h2 class="section-title">The life of a voice recording</h2>
+      <div class="flow-box">
+        <p class="kicker">FROM RECORDING TO DELETION</p>
+        <div class="flow-grid">
+          <div class="flow-card">
+            <span class="flow-num">1</span>
+            <p class="flow-title">Consent</p>
+            <p>Caller or contributor is told and agrees</p>
+          </div>
+          <div class="flow-card">
+            <span class="flow-num">2</span>
+            <p class="flow-title">Encrypted upload</p>
+            <p>Sent over [TLS 1.2+]</p>
+          </div>
+          <div class="flow-card">
+            <span class="flow-num">3</span>
+            <p class="flow-title">Personal data removed</p>
+            <p>Names and numbers are masked</p>
+          </div>
+          <div class="flow-card">
+            <span class="flow-num">4</span>
+            <p class="flow-title">Stored safely</p>
+            <p>Encrypted at rest in [region]</p>
+          </div>
+          <div class="flow-card done">
+            <span class="flow-num">5</span>
+            <p class="flow-title">Deleted</p>
+            <p>After [X] days, or any time on request</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="container split">
+      <div>
+        <h2>Security controls</h2>
+        <div class="list">
+          <p>Encryption in transit and at rest <span>([standard])</span></p>
+          <p>Role-based access, only for staff who need it</p>
+          <p>Expert reviewers work only inside our secure platform</p>
+          <p>Activity logs and regular access reviews</p>
+          <p>Your data is never used to train for other clients <span>[confirm]</span></p>
+        </div>
+      </div>
+      <div>
+        <h2>Your rights under POPIA</h2>
+        <p class="rights">
+          You can ask to see, correct or delete personal information we hold about you. You can also object to how it is
+          used.
+        </p>
+        <div class="officer">
+          <p>INFORMATION OFFICER</p>
+          <p class="officer-name">[Name]</p>
+          <p>[privacy@your-domain]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="legal">
+    <div class="container">
+      <Eyebrow>LEGAL</Eyebrow>
+      <div class="card-grid lined" style="--card-min: 340px; margin-top: 30px">
+        <div class="legal-card" id="privacy">
+          <h2>Privacy Policy</h2>
+          <p class="updated">Last updated: [date]</p>
+          <ul>
+            <li>What personal information we collect</li>
+            <li>Why we use it, and who we share it with</li>
+            <li>How long we keep it, and how to delete it</li>
+          </ul>
+          <a class="arrow-link" href="/privacy">Read the Privacy Policy ↗</a>
+        </div>
+        <div class="legal-card" id="terms">
+          <h2>Terms of Service</h2>
+          <p class="updated">Last updated: [date]</p>
+          <ul>
+            <li>Using our agents, data and API</li>
+            <li>Data licensing and ownership</li>
+            <li>Contributor terms and payments</li>
+          </ul>
+          <a class="arrow-link" href="/terms">Read the Terms of Service ↗</a>
+        </div>
+      </div>
+      <div class="legal-bar">
+        <p>Security questions? Write to <strong>[security@your-domain]</strong></p>
+        <Button href="/data-api#contact" variant="outline">Request our security pack</Button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-inner {
+    padding: 130px 0 90px;
+  }
+
+  h1 {
+    margin: 22px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 1000px;
+  }
+
+  .hero-lead {
+    margin: 30px 0 0;
+    font-size: 22px;
+    line-height: 1.5;
+    max-width: 780px;
+  }
+
+  .pillars {
+    padding: 40px 0 60px;
+  }
+
+  .pillar {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pillar h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 500;
+  }
+
+  .pillar p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .voice,
+  .controls {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    margin: 18px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 58px);
+    line-height: 1.08;
+  }
+
+  .flow-box {
+    margin-top: 40px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    padding: 44px;
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  .flow-grid {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: 22px;
+  }
+
+  .flow-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .flow-card p:last-child {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .flow-card.done p:last-child {
+    color: var(--ink);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+    gap: 50px;
+  }
+
+  .split h2 {
+    margin: 0;
+    font-weight: 500;
+    font-size: 34px;
+  }
+
+  .list {
+    margin-top: 24px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .list p {
+    margin: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+  }
+
+  .list span {
+    color: var(--ink-soft);
+  }
+
+  .rights {
+    margin: 24px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .officer {
+    margin-top: 28px;
+    padding: 30px;
+    background: var(--tint-1);
+    border: 1px solid var(--line-mint);
+  }
+
+  .officer p:first-child {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .officer-name {
+    margin: 12px 0 0;
+    font-size: 21px;
+    font-weight: 500;
+  }
+
+  .officer p:last-child {
+    margin: 4px 0 0;
+    font-size: 17px;
+  }
+
+  .legal {
+    padding: 60px 0 90px;
+  }
+
+  .legal-card {
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .legal-card h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 38px;
+  }
+
+  .updated {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .legal-card ul {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    flex-grow: 1;
+  }
+
+  .legal-bar {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 34px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .legal-bar p {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  @media (max-width: 700px) {
+    .hero-inner {
+      padding: 80px 0 60px;
+    }
+
+    .flow-box {
+      padding: 24px;
+    }
+  }
+</style>

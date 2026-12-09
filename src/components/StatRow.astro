@@ -1,0 +1,58 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  stats?: Stat[];
+  items?: Stat[];
+}
+
+const { stats, items } = Astro.props;
+const list = stats ?? items ?? [];
+---
+
+<div class="stats">
+  {
+    list.map((stat) => (
+      <div>
+        <p class="value">{stat.value}</p>
+        <div class="bar" aria-hidden="true"></div>
+        <p class="label">{stat.label}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .stats {
+    border-top: 1px solid var(--line-mint);
+    padding-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 30px;
+    text-align: center;
+  }
+
+  .value {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1;
+  }
+
+  .bar {
+    width: 160px;
+    height: 4px;
+    background: var(--accent);
+    margin: 18px auto;
+  }
+
+  .label {
+    margin: 0;
+    font-size: 19px;
+    color: var(--ink-soft);
+  }
+</style>

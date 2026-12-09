@@ -1,0 +1,544 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const description =
+  "AI agents that answer calls, WhatsApp chats and website visitors in isiZulu, Afrikaans and more. Trained on data from real native speakers.";
+
+const demos = [
+  {
+    src: "/audio/demo-isizulu-booking.mp3",
+    title: "isiZulu · Restaurant booking",
+    caption: "Sample call · [0:45]",
+  },
+  {
+    src: "/audio/demo-afrikaans-clinic.mp3",
+    title: "Afrikaans · Clinic appointment",
+    caption: "Sample call · [0:52]",
+  },
+  {
+    src: "/audio/demo-whatsapp-order.mp3",
+    title: "[Language] · Online order on WhatsApp",
+    caption: "Sample chat · [0:38]",
+  },
+];
+---
+
+<Layout title="Native AI Agents" description={description} active="agents">
+  <section class="hero hero-mint">
+    <div class="orb" aria-hidden="true"></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <p class="kicker">PHONE · WHATSAPP · WEB</p>
+      <h1>Native AI agents for Africa.</h1>
+      <p class="hero-lead">
+        AI agents that answer calls, WhatsApp chats and website visitors in isiZulu, Afrikaans and more. Trained on data
+        from real native speakers.
+      </p>
+      <div class="hero-actions">
+        <Button href="/data-api#contact">Book a demo</Button>
+        <Button href="#demo" variant="outline">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="#0E3A33"><path d="M5 3l10 6-10 6z"></path></svg>
+          Hear an agent
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="channels">
+    <div class="container">
+      <h2>One agent. Every channel.</h2>
+      <p class="lead">Your customers call, text and browse. Our agents meet them there, in the language they think in.</p>
+      <div class="card-grid lined" style="--card-min: 300px; margin-top: 56px">
+        <div class="channel">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>
+          <h3>Phone Agent</h3>
+          <p>Answers every call, day and night. Takes bookings, answers questions and speaks with a local voice.</p>
+        </div>
+        <div class="channel">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path><path d="M9 10h6M9 13h4"></path></svg>
+          <h3>WhatsApp Agent</h3>
+          <p>Replies in seconds on the app your customers already use. Handles orders, support and marketing messages.</p>
+        </div>
+        <div class="channel">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="1.5"></rect><path d="M3 8h18M8 21h8"></path></svg>
+          <h3>Web Chat &amp; Voice</h3>
+          <p>One small widget for your website. Visitors type or talk, and get answers in their own language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="caps">
+    <div class="container">
+      <Eyebrow>WHAT YOUR AGENT DOES</Eyebrow>
+      <h2 class="section-title">Real work, not just chat</h2>
+      <div class="cap-grid">
+        <div>
+          <p>01</p>
+          <h3>Bookings &amp; orders</h3>
+          <p>Takes table bookings, appointments and orders end to end.</p>
+        </div>
+        <div>
+          <p>02</p>
+          <h3>Answers, 24/7</h3>
+          <p>Knows your menu, products, prices and opening hours.</p>
+        </div>
+        <div>
+          <p>03</p>
+          <h3>WhatsApp marketing</h3>
+          <p>Sends offers and reminders, and replies to every answer.</p>
+        </div>
+        <div>
+          <p>04</p>
+          <h3>Hand over to a human</h3>
+          <p>Passes the conversation to your team when it needs a person.</p>
+        </div>
+        <div>
+          <p>05</p>
+          <h3>Connects to your tools</h3>
+          <p>Works with your booking system, CRM and calendar.</p>
+        </div>
+        <div>
+          <p>06</p>
+          <h3>Reports every call</h3>
+          <p>See what customers ask, in one simple dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="container">
+      <div class="demo-box">
+        <div>
+          <h2>Hear the difference</h2>
+          <p>Listen to real sample calls. Our agents sound local, because they learned from local speakers.</p>
+        </div>
+        <div class="demo-list">
+          {
+            demos.map((demo) => (
+              <button type="button" data-audio={demo.src} aria-pressed="false">
+                <span class="play" data-audio-icon>
+                  <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" fill="#0E3A33">
+                    <path d="M5 3l10 6-10 6z"></path>
+                  </svg>
+                </span>
+                <span class="demo-copy">
+                  <span class="demo-title">{demo.title}</span>
+                  <span data-audio-caption>{demo.caption}</span>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container">
+      <h2 class="why-title">Why native beats generic</h2>
+      <div class="card-grid lined" style="--card-min: 320px; margin-top: 40px">
+        <div class="why-card">
+          <p>GENERIC AI AGENTS</p>
+          <ul>
+            <li>Trained mostly on English data from the internet</li>
+            <li>Struggle with local accents and names</li>
+            <li>Sound foreign to your customers</li>
+          </ul>
+        </div>
+        <div class="why-card native">
+          <p>TRANSLATEME NATIVE AGENTS</p>
+          <ul>
+            <li>Trained on real conversations from native speakers</li>
+            <li>Data checked by 9,000+ language experts</li>
+            <li>Sound like a local, in the customer's own language</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="launch">
+    <div class="container">
+      <Eyebrow>GO LIVE IN [X] DAYS</Eyebrow>
+      <div class="launch-grid">
+        <div>
+          <div class="step-num">1</div>
+          <h3>Tell us about your business</h3>
+          <p>Your services, your languages and your customers.</p>
+        </div>
+        <div>
+          <div class="step-num">2</div>
+          <h3>We build and train your agent</h3>
+          <p>We set it up with your information and test it with you.</p>
+        </div>
+        <div>
+          <div class="step-num">3</div>
+          <h3>Go live everywhere</h3>
+          <p>On your phone line, WhatsApp number and website.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="industries">
+    <div class="container">
+      <h2 class="section-title">Built for African businesses</h2>
+      <div class="card-grid lined" style="--card-min: 280px; margin-top: 40px">
+        <div class="industry"><p>Hospitality</p><p>Bookings, orders and menu questions.</p></div>
+        <div class="industry"><p>Healthcare</p><p>Appointments and reminders for clinics.</p></div>
+        <div class="industry"><p>E-commerce &amp; Retail</p><p>Order status, returns and product help.</p></div>
+        <div class="industry"><p>Banking &amp; Fintech</p><p>Account help and safe self-service.</p></div>
+        <div class="industry"><p>Telecom &amp; Call Centres</p><p>High call volumes in every language.</p></div>
+        <div class="industry"><p>Public Services</p><p>Help citizens in the language they speak.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Talk to every customer in their language." tone="mint" titleSize="clamp(40px, 5vw, 72px)">
+    <Button href="/data-api#contact">Book a demo</Button>
+    <Button href="/data-api#pricing" variant="outline">See pricing</Button>
+  </CtaBand>
+</Layout>
+
+<script>
+  import "../scripts/demo-audio.js";
+</script>
+
+<style>
+  .hero-inner {
+    position: relative;
+    padding: 140px 0 120px;
+  }
+
+  .orb {
+    position: absolute;
+    right: 40px;
+    top: 60px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(1, 220, 161, 0.15) 70%);
+    pointer-events: none;
+  }
+
+  .dots {
+    position: absolute;
+    right: 200px;
+    top: 300px;
+    width: 300px;
+    height: 220px;
+    border-radius: 50%;
+    background-image: radial-gradient(#0e3a33 1.1px, transparent 1.6px);
+    background-size: 7px 7px;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .kicker {
+    margin: 0 0 22px;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    font-weight: 600;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(52px, 8vw, 112px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+  }
+
+  .hero-lead {
+    margin: 34px 0 0;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.4;
+    max-width: 780px;
+  }
+
+  .hero-actions {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .channels,
+  .caps,
+  .why,
+  .launch {
+    padding: 60px 0;
+  }
+
+  h2,
+  .section-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(38px, 4.5vw, 60px);
+    letter-spacing: -0.02em;
+  }
+
+  .section-title {
+    margin-top: 18px;
+    font-size: clamp(36px, 4.5vw, 56px);
+    letter-spacing: 0;
+    line-height: 1.08;
+  }
+
+  .lead {
+    margin: 22px 0 0;
+    font-size: 21px;
+    line-height: 1.5;
+    max-width: 780px;
+    color: var(--ink-soft);
+  }
+
+  .channel {
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .channel h3 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+  }
+
+  .channel p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .cap-grid {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .cap-grid > div {
+    padding: 30px 30px 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cap-grid > div > p:first-child {
+    margin: 0;
+    font-size: 15px;
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .cap-grid h3 {
+    margin: 10px 0 0;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .cap-grid p:last-child {
+    margin: 10px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .demo {
+    padding: 70px 0;
+  }
+
+  .demo-box {
+    background: linear-gradient(160deg, #e3faf2, #fbfaf6);
+    border: 1px solid var(--line);
+    padding: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .demo-box h2 {
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .demo-box > div:first-child {
+    flex: 1 1 380px;
+  }
+
+  .demo-box > div:first-child p {
+    margin: 18px 0 0;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .demo-list {
+    flex: 1 1 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .demo-list button {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    min-height: 44px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink);
+  }
+
+  .play {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .demo-copy {
+    flex-grow: 1;
+  }
+
+  .demo-title {
+    display: block;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .demo-copy span:last-child {
+    display: block;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  .why-title {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: clamp(34px, 4vw, 50px);
+    letter-spacing: 0;
+  }
+
+  .why-card {
+    padding: 40px;
+  }
+
+  .why-card p {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .why-card.native {
+    background: var(--tint-1);
+  }
+
+  .why-card.native p {
+    color: var(--accent-ink);
+  }
+
+  .why-card ul {
+    margin: 22px 0 0;
+    padding-left: 22px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .why-card.native ul {
+    color: var(--ink);
+  }
+
+  .launch-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 30px;
+  }
+
+  .step-num {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .launch-grid h3 {
+    margin: 20px 0 0;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .launch-grid p {
+    margin: 10px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .industries {
+    padding: 60px 0 90px;
+  }
+
+  .industry {
+    padding: 34px;
+  }
+
+  .industry p:first-child {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  .industry p:last-child {
+    margin: 10px 0 0;
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 700px) {
+    .orb,
+    .dots {
+      display: none;
+    }
+
+    .hero-inner {
+      padding: 80px 0 70px;
+    }
+
+    .demo-box {
+      padding: 28px;
+    }
+  }
+</style>

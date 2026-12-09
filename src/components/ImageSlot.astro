@@ -1,0 +1,115 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+
+interface Props {
+  src: string;
+  alt: string;
+  label?: string;
+  placeholder?: string;
+  width?: number;
+  height?: number;
+  ratio?: string;
+  aspect?: string;
+  bg?: string;
+  placeholderBg?: string;
+  fit?: "cover" | "contain";
+  align?: "end" | "center";
+  loading?: "eager" | "lazy";
+  eager?: boolean;
+  fill?: boolean;
+  class?: string;
+  rounded?: string;
+}
+
+const {
+  src,
+  alt,
+  label,
+  placeholder,
+  width,
+  height,
+  ratio,
+  aspect,
+  bg,
+  placeholderBg,
+  fit = "cover",
+  align = "end",
+  loading = "lazy",
+  eager = false,
+  fill = false,
+  rounded,
+  class: className,
+} = Astro.props;
+
+const labelText = label ?? placeholder ?? "";
+const ratioVal = ratio ?? aspect;
+const bgVal = bg ?? placeholderBg ?? "#DDF6EE";
+const loadingVal = eager ? "eager" : loading;
+const alignVal = (className ?? "").includes("ph-center") ? "center" : align;
+const relative = src.startsWith("/") ? src.slice(1) : src;
+const exists = fs.existsSync(path.join(process.cwd(), "public", relative));
+const box = [
+  ratioVal ? `aspect-ratio: ${ratioVal}` : "",
+  `background: ${bgVal}`,
+  rounded ? `border-radius: ${rounded}; overflow: hidden` : "",
+]
+  .filter(Boolean)
+  .join("; ");
+---
+
+{
+  exists ? (
+    <img
+      class:list={[className, { fill }]}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loadingVal}
+      decoding="async"
+      style={[ratioVal ? `aspect-ratio: ${ratioVal}` : "", `object-fit: ${fit}`, rounded ? `border-radius: ${rounded}` : ""]
+        .filter(Boolean)
+        .join("; ")}
+    />
+  ) : (
+    <div class:list={["slot", alignVal, className]} style={box}>
+      {labelText}
+    </div>
+  )
+}
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  img.fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .slot {
+    color: var(--ink-soft);
+    font-size: 13px;
+    display: flex;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+
+  .end {
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .center {
+    align-items: center;
+    justify-content: center;
+  }
+</style>

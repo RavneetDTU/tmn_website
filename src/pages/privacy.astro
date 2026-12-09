@@ -1,0 +1,85 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+
+const description = "Placeholder privacy policy for TranslateMe Network. Last updated: [date].";
+---
+
+<Layout title="Privacy Policy" description={description} active="trust">
+  <section class="hero hero-mint">
+    <div class="container hero-inner">
+      <Eyebrow tone="ink">LEGAL</Eyebrow>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: [date]</p>
+    </div>
+  </section>
+  <section class="legal">
+    <div class="container">
+      <p class="note">Placeholder legal text. This is not a final policy.</p>
+      <h2>What personal information we collect</h2>
+      <p>
+        We collect the information you give us through this website and our products, including names, work emails,
+        company details, messages, and information needed to provide datasets, models and native AI agents. [Add the
+        full list.]
+      </p>
+      <h2>Why we use it, and who we share it with</h2>
+      <p>
+        We use personal information to reply to enquiries, deliver services, pay contributors, and meet legal duties
+        under POPIA. We share it only with people and processors who need it to do that work. [Add processors and
+        purposes.]
+      </p>
+      <h2>How long we keep it, and how to delete it</h2>
+      <p>
+        We keep information only as long as needed for the purpose it was collected, then delete or anonymise it. You
+        can ask to see, correct or delete personal information we hold about you. Write to [privacy@your-domain].
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-inner {
+    padding: 110px 0 70px;
+  }
+
+  h1 {
+    margin: 22px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-inner p {
+    margin: 20px 0 0;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+
+  .legal {
+    padding: 40px 0 110px;
+  }
+
+  .note {
+    margin: 0 0 32px;
+    padding: 16px 20px;
+    background: var(--tint-1);
+    border: 1px solid var(--line-mint);
+    font-size: 16px;
+  }
+
+  h2 {
+    margin: 36px 0 0;
+    font-size: 28px;
+    font-weight: 500;
+  }
+
+  .legal p {
+    margin: 14px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 760px;
+  }
+</style>

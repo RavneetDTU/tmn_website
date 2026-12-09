@@ -1,0 +1,162 @@
+---
+import Logo from "./Logo.astro";
+
+const columns = [
+  {
+    title: "PRODUCT",
+    links: [
+      { label: "Platform", href: "/platform" },
+      { label: "Native AI Agents", href: "/ai-agents" },
+      { label: "Pricing", href: "/data-api" },
+    ],
+  },
+  {
+    title: "DATA",
+    links: [
+      { label: "Data Catalog", href: "/data-catalog" },
+      { label: "Data API", href: "/data-api" },
+      { label: "Become a contributor", href: "/platform" },
+    ],
+  },
+  {
+    title: "COMPANY",
+    links: [
+      { label: "About & Team", href: "/about" },
+      { label: "Case Studies", href: "/" },
+      { label: "Careers", href: "/about#careers" },
+    ],
+  },
+  {
+    title: "LEGAL",
+    links: [
+      { label: "Trust & Security", href: "/trust" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="brand-block">
+      <a class="brand" href="/">
+        <Logo size={40} color="var(--accent-ink)" />
+        <span>TRANSLATEME</span>
+      </a>
+      <p>Crowdsourced data, language models and native AI agents for Africa.</p>
+    </div>
+    <div class="columns">
+      {
+        columns.map((column) => (
+          <div class="column">
+            <span>{column.title}</span>
+            {column.links.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>© 2026 TranslateMe Network. All rights reserved.</span>
+    <span>[Company address] · [Contact email]</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: linear-gradient(180deg, #e3faf2 0%, #f4fbf8 100%);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-main {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 70px var(--pad) 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: space-between;
+  }
+
+  .brand-block {
+    flex: 1 1 280px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent-ink);
+    text-decoration: none;
+    min-height: 44px;
+  }
+
+  .brand:hover {
+    color: var(--accent-ink);
+  }
+
+  .brand span {
+    font-size: 30px;
+    letter-spacing: 0.18em;
+    font-weight: 500;
+  }
+
+  .brand-block p {
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 300px;
+  }
+
+  .columns {
+    flex: 3 1 640px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 30px;
+    font-size: 17px;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .column span {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: var(--accent-ink);
+    margin-bottom: 12px;
+  }
+
+  .column a {
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .column a:hover {
+    color: var(--accent-ink);
+  }
+
+  .footer-bar {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 24px var(--pad) 36px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+</style>

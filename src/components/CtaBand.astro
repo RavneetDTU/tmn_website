@@ -1,0 +1,77 @@
+---
+interface Props {
+  title: string;
+  text?: string;
+  tone?: "soft" | "mint" | "deep";
+  variant?: "soft" | "mint" | "careers";
+  titleSize?: string;
+  id?: string;
+}
+
+const { title, text, tone, variant, titleSize, id } = Astro.props;
+const resolved =
+  tone ?? (variant === "careers" ? "deep" : variant === "mint" ? "mint" : "soft");
+---
+
+<section class:list={["cta", resolved]} id={id}>
+  <h2 style={titleSize ? `font-size: ${titleSize}` : undefined}>{title}</h2>
+  {text && <p>{text}</p>}
+  {
+    Astro.slots.has("lead") && (
+      <p>
+        <slot name="lead" />
+      </p>
+    )
+  }
+  <div class="actions">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding: 130px var(--pad) 120px;
+    text-align: center;
+  }
+
+  .soft {
+    background: linear-gradient(0deg, #cff7ea 0%, #e9fbf5 55%, #fbfaf6 100%);
+  }
+
+  .mint {
+    background: linear-gradient(0deg, #01dca1 0%, #cff7ea 55%, #fbfaf6 100%);
+  }
+
+  .deep {
+    background: linear-gradient(0deg, #01dca1 0%, #cff7ea 55%, #e3faf2 100%);
+  }
+
+  h2 {
+    margin: 0 auto;
+    max-width: 1000px;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(42px, 5.5vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 22px auto 0;
+    max-width: 640px;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .actions {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .actions:empty {
+    display: none;
+  }
+</style>

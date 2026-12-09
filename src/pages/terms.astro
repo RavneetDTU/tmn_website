@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+
+const description = "Placeholder terms of service for TranslateMe Network. Last updated: [date].";
+---
+
+<Layout title="Terms of Service" description={description} active="trust">
+  <section class="hero hero-mint">
+    <div class="container hero-inner">
+      <Eyebrow tone="ink">LEGAL</Eyebrow>
+      <h1>Terms of Service</h1>
+      <p>Last updated: [date]</p>
+    </div>
+  </section>
+  <section class="legal">
+    <div class="container">
+      <p class="note">Placeholder legal text. These are not final terms.</p>
+      <h2>Using our agents, data and API</h2>
+      <p>
+        These terms cover use of TranslateMe Network agents, datasets and API. Access is for the purpose agreed with us.
+        You must not misuse the services or try to access them without permission. [Add acceptable use.]
+      </p>
+      <h2>Data licensing and ownership</h2>
+      <p>
+        Licensed datasets and models stay subject to the licence we give you. Custom data collection is owned as set out
+        in the order. You keep ownership of your own business data. [Add licence terms.]
+      </p>
+      <h2>Contributor terms and payments</h2>
+      <p>
+        Contributors are paid for approved tasks. Payment method and timing are described in the contributor app.
+        Contributors agree before recording, and can ask how their data is used. [Describe how and when contributors are
+        paid.]
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-inner {
+    padding: 110px 0 70px;
+  }
+
+  h1 {
+    margin: 22px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-inner p {
+    margin: 20px 0 0;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+
+  .legal {
+    padding: 40px 0 110px;
+  }
+
+  .note {
+    margin: 0 0 32px;
+    padding: 16px 20px;
+    background: var(--tint-1);
+    border: 1px solid var(--line-mint);
+    font-size: 16px;
+  }
+
+  h2 {
+    margin: 36px 0 0;
+    font-size: 28px;
+    font-weight: 500;
+  }
+
+  .legal p {
+    margin: 14px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 760px;
+  }
+</style>

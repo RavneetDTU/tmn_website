@@ -1,0 +1,21 @@
+---
+interface Props {
+  class?: string;
+  id?: string;
+}
+
+const { class: className, id } = Astro.props;
+---
+
+<section class:list={["section", className]} id={id}>
+  <slot />
+</section>
+
+<style>
+  .section {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+</style>

@@ -1,0 +1,24 @@
+:root {
+  --accent: #01dca1;
+  --accent-ink: #00805C;
+  --ink: #0E3A33;
+  --ink-soft: #3D5752;
+  --line: #D5DDD9;
+  --line-mint: #9BEFD6;
+  --bg: #FBFAF6;
+  --tint-1: #E3FAF2;
+  --tint-2: #CFF7EA;
+  --tint-3: #E9FBF5;
+  --container: 1280px;
+  --header-offset: 88px;
+  --pad: 40px;
+  --font-sans: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --pad: 20px;
+  }
+}

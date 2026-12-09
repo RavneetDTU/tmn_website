@@ -1,0 +1,283 @@
+---
+import Logo from "./Logo.astro";
+
+export type NavId = "home" | "platform" | "agents" | "data" | "api" | "about" | "trust";
+
+interface Props {
+  active?: NavId | "none";
+}
+
+const { active = "none" } = Astro.props;
+
+const links: { id: NavId; label: string; href: string }[] = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "platform", label: "Platform", href: "/platform" },
+  { id: "agents", label: "Native AI Agents", href: "/ai-agents" },
+  { id: "data", label: "Data Catalog", href: "/data-catalog" },
+  { id: "api", label: "Data API & Pricing", href: "/data-api" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "trust", label: "Trust & Security", href: "/trust" },
+];
+---
+
+<header class="site-header" data-site-header>
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/">
+      <Logo size={30} />
+      <span>TRANSLATEME</span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      <span class="sr-only nav-toggle-label">Open menu</span>
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <div class="nav-collapse" id="site-nav">
+      <div class="nav-links">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              aria-current={link.id === active ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+      <a class="talk" href="/data-api#contact">Talk to us</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector("[data-site-header]");
+
+  if (header instanceof HTMLElement) {
+    const toggle = header.querySelector(".nav-toggle");
+    const panel = header.querySelector("#site-nav");
+
+    if (toggle instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+      const label = toggle.querySelector(".nav-toggle-label");
+
+      const setOpen = (open: boolean) => {
+        header.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        if (label) label.textContent = open ? "Close menu" : "Open menu";
+      };
+
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        setOpen(open);
+        if (open) {
+          const first = panel.querySelector("a");
+          if (first instanceof HTMLElement) first.focus();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && header.classList.contains("is-open")) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      panel.addEventListener("click", (event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("a")) setOpen(false);
+      });
+
+      const desktop = window.matchMedia("(min-width: 960px)");
+      desktop.addEventListener("change", () => {
+        if (desktop.matches) setOpen(false);
+      });
+    }
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--accent);
+    border-bottom: 1px solid rgba(14, 58, 51, 0.14);
+  }
+
+  .nav {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 18px var(--pad);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 26px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 44px;
+  }
+
+  .brand:hover {
+    color: var(--ink);
+  }
+
+  .brand span {
+    font-size: 21px;
+    letter-spacing: 0.18em;
+    font-weight: 500;
+  }
+
+  .nav-collapse {
+    display: contents;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    font-size: 16px;
+  }
+
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 10px 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+  }
+
+  .nav-links a[aria-current="page"] {
+    border-bottom-color: var(--ink);
+    font-weight: 600;
+  }
+
+  .talk {
+    border: 1.5px solid var(--ink);
+    padding: 11px 22px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .talk:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-toggle-icon,
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    position: relative;
+  }
+
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .nav-toggle-icon::before {
+    top: -7px;
+  }
+
+  .nav-toggle-icon::after {
+    top: 7px;
+  }
+
+  .is-open .nav-toggle-icon {
+    background: transparent;
+  }
+
+  .is-open .nav-toggle-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .is-open .nav-toggle-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 959px) {
+    .nav-toggle {
+      display: inline-flex;
+      order: 2;
+    }
+
+    .brand {
+      order: 1;
+    }
+
+    .nav-collapse {
+      display: none;
+      order: 3;
+      flex: 1 1 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    .is-open .nav-collapse {
+      display: flex;
+    }
+
+    .nav-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .nav-links a {
+      padding: 10px 0;
+      width: fit-content;
+    }
+
+    .talk {
+      align-self: flex-start;
+    }
+  }
+</style>

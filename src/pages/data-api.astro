@@ -1,0 +1,519 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+
+const description =
+  "For AI labs, developers and businesses. License our datasets, order custom data, or call our models through one API.";
+
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
+---
+
+<Layout title="Data API and Pricing" description={description} active="api">
+  <section class="hero hero-mint">
+    <div class="container hero-inner">
+      <Eyebrow tone="ink">DATA API &amp; PRICING</Eyebrow>
+      <h1>Build with African language data and models.</h1>
+      <p class="hero-lead">
+        For AI labs, developers and businesses. License our datasets, order custom data, or call our models through one
+        API.
+      </p>
+      <div class="hero-actions">
+        <Button href="#pricing">See pricing</Button>
+        <Button href="#contact" variant="outline">Get API access</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="offers">
+    <div class="container">
+      <div class="card-grid lined" style="--card-min: 300px">
+        <div class="offer">
+          <p>01</p>
+          <h2>Off-the-shelf datasets</h2>
+          <p>License ready speech and text datasets from our catalog.</p>
+          <a class="arrow-link" href="/data-catalog">Browse Data Catalog ↗</a>
+        </div>
+        <div class="offer">
+          <p>02</p>
+          <h2>Custom data collection</h2>
+          <p>Tell us the language, domain and size. Our community collects it, and our experts check it.</p>
+          <a class="arrow-link" href="#contact">Request custom data ↗</a>
+        </div>
+        <div class="offer">
+          <p>03</p>
+          <h2>Models via API</h2>
+          <p>Translation models, LLMs and SLMs for African languages, ready to call.</p>
+          <a class="arrow-link" href="#api">See the API ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="api" id="api">
+    <div class="container api-row">
+      <div>
+        <Eyebrow>ONE SIMPLE API</Eyebrow>
+        <h2>Start in minutes</h2>
+        <div class="endpoints">
+          <p><strong>/translate</strong> <span>· text between African languages and English</span></p>
+          <p><strong>/chat</strong> <span>· our fine-tuned LLM, in local languages</span></p>
+          <p><strong>/speech</strong> <span>· speech in and out [confirm]</span></p>
+        </div>
+        <a class="arrow-link docs" href="#contact">Read the docs ↗</a>
+      </div>
+      <div class="code">
+        <p>EXAMPLE REQUEST</p>
+        <pre>{`curl https://api.translateme.network/v1/translate \\
+  -H "Authorization: Bearer $TMN_API_KEY" \\
+  -d '{
+    "text": "Good morning, how can I help?",
+    "source": "en",
+    "target": "zu"
+  }'`}</pre>
+        <p class="response-label">RESPONSE</p>
+        <pre>{`{ "translation": "[isiZulu output]" }`}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <Eyebrow>PRICING</Eyebrow>
+      <h2 class="pricing-title">Simple plans for AI agents</h2>
+      <div class="card-grid lined" style="--card-min: 300px; margin-top: 40px">
+        <div class="plan">
+          <h3>Starter</h3>
+          <p class="plan-who">For one location or small team</p>
+          <p class="price">[Price]<span> /month</span></p>
+          <ul>
+            <li>1 channel</li>
+            <li>[X] minutes or chats</li>
+            <li>2 languages</li>
+          </ul>
+          <Button href="#contact" variant="outline" class="btn-block">Get started</Button>
+        </div>
+        <div class="plan featured">
+          <div class="plan-head">
+            <h3>Growth</h3>
+            <span>Most popular</span>
+          </div>
+          <p class="plan-who">For growing businesses</p>
+          <p class="price">[Price]<span> /month</span></p>
+          <ul>
+            <li>Phone, WhatsApp and web</li>
+            <li>[X] minutes or chats</li>
+            <li>All live languages</li>
+            <li>WhatsApp marketing</li>
+          </ul>
+          <Button href="#contact" class="btn-block">Get started</Button>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <p class="plan-who">For large teams and call centres</p>
+          <p class="price">Custom</p>
+          <ul>
+            <li>Unlimited channels</li>
+            <li>Custom languages and voices</li>
+            <li>Integrations and SLA</li>
+            <li>Dedicated support</li>
+          </ul>
+          <Button href="#contact" variant="outline" class="btn-block">Talk to sales</Button>
+        </div>
+      </div>
+      <div class="extras">
+        <div>
+          <div>
+            <h3>Model API</h3>
+            <p>Pay as you go</p>
+          </div>
+          <p class="extra-price">[Price] <span>/ 1K requests</span></p>
+        </div>
+        <div>
+          <div>
+            <h3>Datasets &amp; custom data</h3>
+            <p>Priced by language, type and size</p>
+          </div>
+          <a class="arrow-link" href="#contact">Get a quote ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-row">
+      <div>
+        <h2>Talk to sales</h2>
+        <p>Tell us what you need. We reply within [1 business day].</p>
+      </div>
+      <form data-contact-form data-endpoint={endpoint} novalidate>
+        <label>
+          Full name
+          <input type="text" name="fullName" autocomplete="name" required />
+          <span class="field-error" data-error-for="fullName"></span>
+        </label>
+        <label>
+          Work email
+          <input type="email" name="workEmail" autocomplete="email" required />
+          <span class="field-error" data-error-for="workEmail"></span>
+        </label>
+        <label>
+          Company
+          <input type="text" name="company" autocomplete="organization" required />
+          <span class="field-error" data-error-for="company"></span>
+        </label>
+        <label>
+          I'm interested in
+          <select name="interest" required>
+            <option>Native AI agents</option>
+            <option>Datasets</option>
+            <option>Custom data collection</option>
+            <option>Model API</option>
+          </select>
+          <span class="field-error" data-error-for="interest"></span>
+        </label>
+        <label class="full">
+          Message
+          <textarea name="message" rows="4" required></textarea>
+          <span class="field-error" data-error-for="message"></span>
+        </label>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        <Button type="submit">Send message</Button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import "../scripts/contact-form.js";
+</script>
+
+<style>
+  .hero-inner {
+    padding: 130px 0 90px;
+  }
+
+  h1 {
+    margin: 22px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 1000px;
+  }
+
+  .hero-lead {
+    margin: 30px 0 0;
+    font-size: 22px;
+    line-height: 1.5;
+    max-width: 780px;
+  }
+
+  .hero-actions {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .offers {
+    padding: 40px 0 60px;
+  }
+
+  .offer {
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .offer > p:first-child {
+    margin: 0;
+    font-size: 15px;
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .offer h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+  }
+
+  .offer p:nth-of-type(2) {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    flex-grow: 1;
+  }
+
+  .api {
+    padding: 60px 0;
+  }
+
+  .api-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .api-row > div:first-child {
+    flex: 1 1 380px;
+  }
+
+  .api-row h2 {
+    margin: 18px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1.1;
+  }
+
+  .endpoints {
+    margin-top: 28px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .endpoints p {
+    margin: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+  }
+
+  .endpoints span {
+    color: var(--ink-soft);
+  }
+
+  .docs {
+    display: inline-block;
+    margin-top: 26px;
+  }
+
+  .code {
+    flex: 1 1 520px;
+    min-width: 0;
+    background: var(--ink);
+    color: #dcefe8;
+    padding: 34px;
+    overflow-x: auto;
+  }
+
+  .code p {
+    margin: 0 0 18px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .response-label {
+    margin: 26px 0 12px !important;
+  }
+
+  .code pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre;
+  }
+
+  .pricing {
+    padding: 70px 0;
+  }
+
+  .pricing-title {
+    margin: 18px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 58px);
+  }
+
+  .plan {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .plan.featured {
+    border: 2px solid var(--ink);
+    background: linear-gradient(160deg, #e3faf2, #fbfaf6);
+  }
+
+  .plan-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .plan h3 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 500;
+  }
+
+  .plan-head span {
+    background: var(--accent);
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .plan-who {
+    margin: 0;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+
+  .price {
+    margin: 10px 0 0;
+    font-family: var(--font-serif);
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .price span {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+
+  .plan ul {
+    margin: 14px 0 0;
+    padding-left: 20px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    flex-grow: 1;
+  }
+
+  .plan :global(.btn) {
+    margin-top: 14px;
+    padding: 14px;
+  }
+
+  .extras {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    border: 1px solid var(--line);
+  }
+
+  .extras > div {
+    padding: 34px 40px;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .extras h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .extras p {
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  .extra-price {
+    margin: 0 !important;
+    font-family: var(--font-serif);
+    font-size: 30px;
+    color: var(--ink) !important;
+  }
+
+  .extra-price span {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  .contact {
+    background: linear-gradient(180deg, #fbfaf6 0%, #cff7ea 100%);
+    padding: 90px 0 110px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+  }
+
+  .contact-row > div {
+    flex: 1 1 380px;
+  }
+
+  .contact h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.05;
+  }
+
+  .contact-row > div p {
+    margin: 22px 0 0;
+    font-size: 20px;
+    line-height: 1.55;
+  }
+
+  form {
+    flex: 1 1 520px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 22px;
+  }
+
+  form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 17px;
+    padding: 14px;
+    border: 1px solid var(--ink);
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 0;
+    min-height: 44px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  form :global(.btn) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    border: none;
+  }
+
+  @media (max-width: 700px) {
+    .hero-inner {
+      padding: 80px 0 60px;
+    }
+  }
+</style>

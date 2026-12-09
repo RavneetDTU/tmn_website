@@ -1,0 +1,85 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "outline";
+  size?: "md" | "lg";
+  type?: "button" | "submit";
+  class?: string;
+}
+
+const { href, variant = "primary", size = "md", type = "button", class: className } = Astro.props;
+const classes = ["btn", variant, size, className];
+---
+
+{
+  href ? (
+    <a class:list={classes} href={href}>
+      <slot />
+    </a>
+  ) : (
+    <button class:list={classes} type={type}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 0;
+  }
+
+  .md {
+    font-size: 17px;
+  }
+
+  .lg {
+    font-size: 18px;
+  }
+
+  .primary {
+    background: var(--ink);
+    color: #fff;
+    padding: 17px 30px;
+    border: none;
+  }
+
+  .primary.lg {
+    padding: 17px 34px;
+  }
+
+  .primary:hover {
+    color: #fff;
+    background: #164840;
+  }
+
+  .outline {
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    padding: 15.5px 28px;
+  }
+
+  .outline.lg {
+    padding: 15.5px 32px;
+  }
+
+  .outline:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+</style>

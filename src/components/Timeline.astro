@@ -1,0 +1,28 @@
+---
+interface Item {
+  period: string;
+  title: string;
+  description: string;
+  current?: boolean;
+}
+
+interface Props {
+  items: Item[];
+  min?: string;
+}
+
+const { items, min = "240px" } = Astro.props;
+---
+
+<div class="timeline" style={`--tl-min: ${min}`}>
+  {
+    items.map((item) => (
+      <div class:list={["timeline-item", { current: item.current }]}>
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <p class="timeline-period">{item.period}</p>
+        <h3 class="timeline-title">{item.title}</h3>
+        <p class="timeline-desc">{item.description}</p>
+      </div>
+    ))
+  }
+</div>
