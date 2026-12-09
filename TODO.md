@@ -59,16 +59,15 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 
 ## Missing images and audio
 
-Only `public/images/map/world-dots.svg` is in the repo. Put the rest at the paths in `ASSETS.md`.
+`public/images/map/world-dots.svg` is in the repo and unused on Home. Put the rest at the paths in `ASSETS.md`.
 
 ### Brand
-- `images/brand/logo.svg`
-- `images/brand/logo-mark.svg`
+- `images/brand/logo.svg` (PNG wordmark is in place: `images/brand/logo.png`)
+- `images/brand/logo-mark.svg` (PNG mark is in place: `images/brand/logo-mark.png`)
 - `images/brand/og-image.png` (Open Graph tag already points here)
 
 ### Home
-- `images/clients/client-1.svg` … `client-5.svg`
-- `images/community/contributor-1.jpg` … `contributor-3.jpg`
+- `images/map/coverage.svg` (Where we work, 1020×888)
 
 ### Platform
 - `images/app/hero.png`

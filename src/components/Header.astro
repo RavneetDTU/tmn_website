@@ -22,9 +22,8 @@ const links: { id: NavId; label: string; href: string }[] = [
 
 <header class="site-header" data-site-header>
   <nav class="nav" aria-label="Primary">
-    <a class="brand" href="/">
-      <Logo size={30} />
-      <span>TRANSLATEME</span>
+    <a class="brand" href="/" aria-label="TranslateMe home">
+      <Logo height={42} />
     </a>
     <button
       class="nav-toggle"
@@ -105,8 +104,8 @@ const links: { id: NavId; label: string; href: string }[] = [
     z-index: 30;
     font-family: var(--font-sans);
     color: var(--ink);
-    background: var(--accent);
-    border-bottom: 1px solid rgba(14, 58, 51, 0.14);
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
   }
 
   .nav {
@@ -123,7 +122,6 @@ const links: { id: NavId; label: string; href: string }[] = [
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
     color: var(--ink);
     text-decoration: none;
     min-height: 44px;
@@ -133,10 +131,10 @@ const links: { id: NavId; label: string; href: string }[] = [
     color: var(--ink);
   }
 
-  .brand span {
-    font-size: 21px;
-    letter-spacing: 0.18em;
-    font-weight: 500;
+  .brand :global(img) {
+    display: block;
+    height: 42px;
+    width: auto;
   }
 
   .nav-collapse {

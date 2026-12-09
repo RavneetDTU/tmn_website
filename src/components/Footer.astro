@@ -40,9 +40,8 @@ const columns = [
 <footer class="site-footer">
   <div class="footer-main">
     <div class="brand-block">
-      <a class="brand" href="/">
-        <Logo size={40} color="var(--accent-ink)" />
-        <span>TRANSLATEME</span>
+      <a class="brand" href="/" aria-label="TranslateMe home">
+        <Logo height={56} />
       </a>
       <p>Crowdsourced data, language models and native AI agents for Africa.</p>
     </div>
@@ -90,7 +89,6 @@ const columns = [
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
     color: var(--accent-ink);
     text-decoration: none;
     min-height: 44px;
@@ -100,10 +98,10 @@ const columns = [
     color: var(--accent-ink);
   }
 
-  .brand span {
-    font-size: 30px;
-    letter-spacing: 0.18em;
-    font-weight: 500;
+  .brand :global(img) {
+    display: block;
+    height: 56px;
+    width: auto;
   }
 
   .brand-block p {

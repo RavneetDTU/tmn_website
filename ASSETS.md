@@ -14,17 +14,20 @@ Sizes are the minimum export size. Bigger is fine if the aspect ratio stays the 
 
 | File | Used for | Aspect | Export size |
 |---|---|---|---|
-| `images/brand/logo.svg` | Header and footer | Wide | SVG (or PNG, 800px wide, transparent) |
-| `images/brand/logo-mark.svg` | Favicon and app icon | 1:1 | SVG (or PNG 512×512) |
+| `images/brand/logo.png` | Header and footer | Wide | **Provided** (738×198 PNG). SVG still welcome. |
+| `images/brand/logo-mark.png` | Favicon, TMN Coin | 1:1 | **Provided** (200×200) |
+| `images/brand/logo.svg` | Header and footer (optional SVG) | Wide | SVG |
+| `images/brand/logo-mark.svg` | Favicon (optional SVG) | 1:1 | SVG |
 | `images/brand/og-image.png` | Link preview on social media | 1.91:1 | 1200×630 |
 
 ## Home (`/`)
 
 | File | Section | Aspect | Export size |
 |---|---|---|---|
-| `images/clients/client-1.svg` … `client-5.svg` | Trusted by (5 logos) | about 3:1 | SVG, or PNG 480×160, transparent |
-| `images/community/contributor-1.jpg` … `contributor-3.jpg` | Our Community (3 photos) | 3:4 | 900×1200 |
-| `images/map/world-dots.svg` | Where we work map | 1760:680 | **Already provided** |
+| `images/map/coverage.svg` | Where we work coverage map | 1020:888 | SVG, or PNG 1020×888 |
+| `images/brand/logo-mark.png` | Payments card: TMN Coin | 1:1 | 48×48 |
+
+`images/map/world-dots.svg` is still in the repo. It is no longer used on the home page.
 
 ## Platform (`/platform`)
 
@@ -64,13 +67,11 @@ Sizes are the minimum export size. Bigger is fine if the aspect ratio stays the 
 
 ## Count
 
-- 3 brand files
-- 5 client logos
-- 9 community photos (3 contributors + 6 faces)
+- Brand files in repo: `logo.png`, `logo-mark.png`. Still missing: `og-image.png` (SVG versions optional)
+- 6 community photos (faces on About)
 - 11 app screenshots
 - 3 founder photos
 - 8 team photos
 - 3 advisor photos
 - 3 audio clips
-
-The map is already provided.
+- 1 coverage map (`images/map/coverage.svg`)

@@ -3,54 +3,73 @@ import Layout from "../layouts/Layout.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import StatRow from "../components/StatRow.astro";
-import Timeline from "../components/Timeline.astro";
 import CtaBand from "../components/CtaBand.astro";
 import ImageSlot from "../components/ImageSlot.astro";
 
 const description =
   "TranslateMe Network crowdsources language data from native speakers, cleans it with expert linguists, and builds language models for African languages and industries.";
 
-const journey = [
+const snakeTop = [
   {
-    when: "2018",
-    title: "TranslateMe launched",
-    text: "Web and Android apps to crowdsource translations.",
+    year: "2021",
+    title: "TranslateMe Network launched",
+    text: "Our journey to break language barriers begins.",
   },
   {
-    when: "2019",
-    title: "1 million downloads",
-    text: "Our Telegram Translator app passed 1 million downloads.",
+    year: "2022",
+    title: "Translation APIs launched",
+    text: "Machine translation models open to developers.",
   },
   {
-    when: "2020",
-    title: "Translation API",
-    text: "French, German and Russian models opened to developers.",
+    year: "2023",
+    title: "1 million app users",
+    text: "Our Android app crowdsources language data.",
   },
   {
-    when: "2021",
-    title: "More languages",
-    text: "Hindi, Spanish, Portuguese, Tamil, Bengali and Italian added.",
+    year: "2023",
+    title: "TMN Token launched",
+    text: "Fast cross-border payments for contributors.",
+  },
+];
+
+const snakeBottom = [
+  {
+    year: "2023",
+    title: "LLMs and APIs launched",
+    text: "Large language models, ready through our API.",
   },
   {
-    when: "2022",
-    title: "6,000 translators",
-    text: "Arabic, Chinese, Japanese, Turkish and Indonesian models live.",
-  },
-  {
-    when: "2023",
-    title: "LLMs launched",
-    text: "Language models for African languages.",
-  },
-  {
-    when: "2025",
-    title: "AI agents",
+    year: "2025",
+    title: "AI agents launched",
     text: "Our first AI agents for businesses.",
   },
   {
-    when: "2026 · TODAY",
+    year: "2026",
     title: "Conversational AI agents",
-    text: "Native agents for phone, WhatsApp and web.",
-    current: true,
+    text: "For phone, WhatsApp and web.",
+    today: true,
+  },
+];
+
+const sectors = [
+  {
+    name: "Banking & Fintech",
+    icon: "M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18",
+  },
+  {
+    name: "Healthcare",
+    icon: "M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z",
+    extra: "M9 12h6M12 9v6",
+  },
+  {
+    name: "Education",
+    icon: "M2 9l10-5 10 5-10 5z",
+    extra: "M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5",
+  },
+  {
+    name: "Hospitality",
+    icon: "M3 20V10l9-6 9 6v10",
+    extra: "M9 20v-6h6v6",
   },
 ];
 ---
@@ -143,8 +162,69 @@ const journey = [
   <section class="journey">
     <div class="container">
       <Eyebrow>OUR JOURNEY</Eyebrow>
-      <h2 class="section-title tight">From a translation app to native AI agents</h2>
-      <Timeline items={journey} />
+      <h2 class="section-title tight journey-title">From a translation app to native AI agents</h2>
+      <div class="snake-scroll">
+        <div class="snake">
+          <div class="snake-row">
+            {
+              snakeTop.map((item, i) => (
+                <>
+                  <article class="snake-card">
+                    <p class="snake-year">{item.year}</p>
+                    <p class="snake-card-title">{item.title}</p>
+                    <p class="snake-card-text">{item.text}</p>
+                  </article>
+                  {i < snakeTop.length - 1 && (
+                    <div class="snake-arrow" aria-hidden="true">
+                      <svg width="40" height="16" viewBox="0 0 40 16" fill="none" stroke="#00805C" stroke-width="2">
+                        <path d="M2 8h34M29 2l7 6-7 6"></path>
+                      </svg>
+                    </div>
+                  )}
+                </>
+              ))
+            }
+          </div>
+          <div class="snake-turn" aria-hidden="true">
+            <div class="snake-fill"></div>
+            <div class="snake-arrow-slot"></div>
+            <div class="snake-fill"></div>
+            <div class="snake-arrow-slot"></div>
+            <div class="snake-fill"></div>
+            <div class="snake-arrow-slot"></div>
+            <div class="snake-fill snake-turn-mark">
+              <svg width="16" height="56" viewBox="0 0 16 56" fill="none" stroke="#00805C" stroke-width="2">
+                <path d="M8 2v50M2 45l6 7 6-7"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="snake-row reverse">
+            {
+              snakeBottom.map((item, i) => (
+                <>
+                  <article class:list={["snake-card", { today: item.today }]}>
+                    <p class="snake-year">
+                      {item.year}
+                      {item.today && <span class="today-badge">TODAY</span>}
+                    </p>
+                    <p class="snake-card-title">{item.title}</p>
+                    <p class="snake-card-text">{item.text}</p>
+                  </article>
+                  {i < snakeBottom.length - 1 && (
+                    <div class="snake-arrow" aria-hidden="true">
+                      <svg width="40" height="16" viewBox="0 0 40 16" fill="none" stroke="#00805C" stroke-width="2">
+                        <path d="M38 8H4M11 2L4 8l7 6"></path>
+                      </svg>
+                    </div>
+                  )}
+                </>
+              ))
+            }
+            <div class="snake-arrow-slot" aria-hidden="true"></div>
+            <div class="snake-fill" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -160,63 +240,62 @@ const journey = [
     </div>
   </section>
 
-  <section class="trusted">
-    <div class="container">
-      <p class="trusted-label">TRUSTED BY</p>
-      <div class="logo-row">
-        {
-          [1, 2, 3, 4, 5].map((n) => (
-            <ImageSlot
-              src={`/images/clients/client-${n}.svg`}
-              alt=""
-              width={480}
-              height={160}
-              fit="contain"
-              placeholder="Client logo"
-              placeholderBg="#EEF3F0"
-              class="client-logo ph-center"
-            />
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <section class="regions">
     <div class="container">
       <Eyebrow>WHERE WE WORK</Eyebrow>
       <h2 class="section-title tight regions-title">Built in South Africa and India. For the whole world.</h2>
-      <div class="map-wrap">
-        <img src="/images/map/world-dots.svg" alt="World map highlighting South Africa and India" width="1760" height="680" />
-        <div class="pin" style="left: 70.74%; top: 42.65%">
-          <span class="pin-dot"><span></span></span>
-          <span class="pin-label">India</span>
+      <div class="coverage">
+        <div class="coverage-map">
+          <div class="map-scroll">
+            <div class="map-frame">
+              <ImageSlot
+                src="/images/map/coverage.svg"
+                alt="Map: our teams in South Africa and India, and the regions in Africa and Europe where our languages are spoken"
+                width={1020}
+                height={888}
+                aspect="1020 / 888"
+                fit="contain"
+                fill
+                placeholder=""
+                placeholderBg="#DDF6EE"
+                class="map-art"
+              />
+              <span class="region-tag" style="left: 46.47%; top: 7.43%">UNDER-SERVED EU</span>
+              <span class="region-tag" style="left: 12.7%; top: 65.5%">WEST AFRICA &amp; THE HORN</span>
+              <span class="region-tag" style="left: 55.88%; top: 68.24%">EAST &amp; CENTRAL AFRICA</span>
+              <span class="region-tag" style="left: 58.24%; top: 92.57%">SOUTHERN AFRICA</span>
+              <div class="map-pin pin-india" style="left: 82.94%; top: 46.62%">
+                <span class="map-pin-dot"></span>
+                <span class="map-pin-label">India</span>
+              </div>
+              <div class="map-pin pin-sa" style="left: 40.59%; top: 91.22%">
+                <span class="map-pin-label">South Africa</span>
+                <span class="map-pin-dot"></span>
+              </div>
+            </div>
+          </div>
+          <div class="map-legend">
+            <span><span class="legend-dot ink"></span>Our teams</span>
+            <span><span class="legend-dot orange"></span>Where our 41 languages are spoken</span>
+          </div>
         </div>
-        <div class="pin" style="left: 55.68%; top: 79.41%">
-          <span class="pin-dot"><span></span></span>
-          <span class="pin-label">South Africa</span>
-        </div>
-        <div class="pin pin-sm" style="left: 64.91%; top: 72.94%">
-          <span class="pin-dot"><span></span></span>
-          <span class="pin-label">Mauritius</span>
-        </div>
-      </div>
-      <div class="region-grid">
-        <div>
-          <p class="region-name">South Africa</p>
-          <p>Sales, support and AI agent customers</p>
-        </div>
-        <div>
-          <p class="region-name">India</p>
-          <p>Engineering and AI team</p>
-        </div>
-        <div>
-          <p class="region-name">Mauritius</p>
-          <p>Hospitality customers</p>
-        </div>
-        <div>
-          <p class="region-name">23 countries</p>
-          <p>Our language expert community</p>
+        <div class="sectors">
+          <p class="sectors-title">SECTORS WE WORK IN</p>
+          <div class="sectors-list">
+            {
+              sectors.map((sector) => (
+                <div class="sector-row">
+                  <span class="sector-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.7">
+                      <path d={sector.icon}></path>
+                      {sector.extra && <path d={sector.extra}></path>}
+                    </svg>
+                  </span>
+                  <span class="sector-name">{sector.name}</span>
+                </div>
+              ))
+            }
+          </div>
         </div>
       </div>
     </div>
@@ -230,37 +309,46 @@ const journey = [
         <p class="muted community-lead">Every contributor is paid directly for their work. Their language becomes their income.</p>
         <Button href="/platform" variant="outline" class="community-btn">Become a contributor</Button>
       </div>
-      <div class="community-photos">
-        <ImageSlot
-          src="/images/community/contributor-1.jpg"
-          alt="TranslateMe contributor"
-          width={900}
-          height={1200}
-          aspect="3 / 4"
-          placeholder="Contributor photo"
-          placeholderBg="#DDF6EE"
-          class="ph-end"
-        />
-        <ImageSlot
-          src="/images/community/contributor-2.jpg"
-          alt="TranslateMe contributor"
-          width={900}
-          height={1200}
-          aspect="3 / 4"
-          placeholder="Contributor photo"
-          placeholderBg="#CFF2E6"
-          class="ph-end stagger"
-        />
-        <ImageSlot
-          src="/images/community/contributor-3.jpg"
-          alt="TranslateMe contributor"
-          width={900}
-          height={1200}
-          aspect="3 / 4"
-          placeholder="Contributor photo"
-          placeholderBg="#DDF6EE"
-          class="ph-end"
-        />
+      <div class="pay-card">
+        <p class="pay-title">CHOOSE HOW TO GET PAID</p>
+        <div class="pay-rows">
+          <div class="pay-row">
+            <span class="pay-icon usdt" aria-hidden="true">₮</span>
+            <div>
+              <p class="pay-name">USDT</p>
+              <p class="pay-line">Stablecoin, sent to your wallet</p>
+            </div>
+          </div>
+          <div class="pay-row">
+            <span class="pay-mark">
+              <ImageSlot
+                src="/images/brand/logo-mark.png"
+                alt=""
+                width={48}
+                height={48}
+                aspect="1 / 1"
+                placeholder=""
+                placeholderBg="#CFF7EA"
+                class="pay-mark-img"
+              />
+            </span>
+            <div>
+              <p class="pay-name">TMN Coin</p>
+              <p class="pay-line">Our own token</p>
+            </div>
+          </div>
+          <div class="pay-row">
+            <span class="pay-icon fiat" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8">
+                <path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"></path>
+              </svg>
+            </span>
+            <div>
+              <p class="pay-name">Fiat currency</p>
+              <p class="pay-line">Bank transfer in your local currency</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -273,7 +361,8 @@ const journey = [
 <style>
   .hero-inner {
     position: relative;
-    padding: 150px 0 130px;
+    padding-top: 150px;
+    padding-bottom: 130px;
   }
 
   .blob {
@@ -521,40 +610,113 @@ const journey = [
     padding: 70px 0 30px;
   }
 
-  .journey :global(.timeline) {
-    margin-top: 56px;
+  .journey-title {
+    font-size: clamp(36px, 4.5vw, 58px);
+  }
+
+  .snake-scroll {
+    margin-top: 50px;
+    overflow-x: auto;
+  }
+
+  .snake {
+    min-width: 1000px;
+  }
+
+  .snake-row {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .snake-row.reverse {
+    flex-direction: row-reverse;
+  }
+
+  .snake-card {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: 200px;
+    padding: 26px 24px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+
+  .snake-card.today {
+    background: var(--accent);
+    border-color: var(--ink);
+  }
+
+  .snake-year {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 42px;
+    line-height: 1;
+    color: var(--accent-ink);
+  }
+
+  .snake-card.today .snake-year,
+  .snake-card.today .snake-card-text {
+    color: var(--ink);
+  }
+
+  .today-badge {
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: middle;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    border: 1.5px solid var(--ink);
+    padding: 3px 8px;
+  }
+
+  .snake-card-title {
+    margin: 16px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .snake-card-text {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .snake-arrow {
+    flex: 0 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .snake-turn {
+    display: flex;
+  }
+
+  .snake-fill {
+    flex: 1 1 0;
+  }
+
+  .snake-arrow-slot {
+    flex: 0 0 52px;
+  }
+
+  .snake-turn-mark {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
   }
 
   .stats {
     padding: 50px 0;
   }
 
-  .trusted {
-    padding: 80px 0 60px;
-    text-align: center;
-  }
-
-  .trusted-label {
-    margin: 0;
-    font-size: 20px;
-    letter-spacing: 0.3em;
-    font-weight: 600;
-  }
-
-  .logo-row {
-    margin-top: 44px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
-    gap: 32px;
-    align-items: center;
-  }
-
-  :global(.client-logo) {
-    height: 70px;
-  }
-
   .regions {
-    background: linear-gradient(180deg, #fbfaf6 0%, #e9fbf5 12%, #e9fbf5 88%, #fbfaf6 100%);
+    background: linear-gradient(180deg, #fbfaf6 0%, #e9fbf5 8%, #e9fbf5 92%, #fbfaf6 100%);
     padding: 100px 0 90px;
   }
 
@@ -563,14 +725,32 @@ const journey = [
     font-size: clamp(38px, 5vw, 64px);
   }
 
-  .map-wrap {
-    position: relative;
-    margin-top: 56px;
-    width: 100%;
-    aspect-ratio: 1760 / 680;
+  .coverage {
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    align-items: flex-start;
   }
 
-  .map-wrap img {
+  .coverage-map {
+    flex: 999 1 600px;
+    min-width: 0;
+  }
+
+  .map-scroll {
+    overflow-x: auto;
+  }
+
+  .map-frame {
+    position: relative;
+    width: 100%;
+    min-width: 520px;
+    aspect-ratio: 1020 / 888;
+  }
+
+  .map-frame :global(.map-art),
+  .map-frame :global(img) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -578,66 +758,120 @@ const journey = [
     object-fit: contain;
   }
 
-  .pin {
+  .region-tag {
+    position: absolute;
+    transform: translateY(-50%);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: #8a4a0f;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #f5c08a;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  .map-pin {
     position: absolute;
     display: flex;
     align-items: center;
-    gap: 10px;
-    transform: translate(-13px, -50%);
+    gap: 6px;
   }
 
-  .pin-dot {
-    width: 26px;
-    height: 26px;
+  .pin-india {
+    transform: translate(-12px, -50%);
+  }
+
+  .pin-sa {
+    transform: translate(calc(-100% + 12px), -50%);
+  }
+
+  .map-pin-dot {
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    border: 3px solid var(--accent-ink);
-    background: rgba(1, 220, 161, 0.35);
+    border: 3px solid var(--ink);
+    background: var(--accent);
     box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .map-pin-label {
+    font-size: 18px;
+    font-weight: 600;
+    background: rgba(233, 251, 245, 0.92);
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  .map-legend {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 17px;
+  }
+
+  .map-legend span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .legend-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-dot.ink {
+    background: var(--ink);
+  }
+
+  .legend-dot.orange {
+    background: #f28c28;
+  }
+
+  .sectors {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .sectors-title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+  }
+
+  .sectors-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .sector-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sector-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
 
-  .pin-dot span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--accent-ink);
-  }
-
-  .pin-label {
-    font-size: 20px;
+  .sector-name {
+    font-size: 21px;
     font-weight: 600;
-    background: rgba(233, 251, 245, 0.85);
-    padding: 2px 6px;
-    white-space: nowrap;
-  }
-
-  .pin-sm .pin-label {
-    font-size: 16px;
-  }
-
-  .region-grid {
-    margin-top: 50px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 30px;
-    border-top: 1px solid var(--ink);
-    padding-top: 30px;
-  }
-
-  .region-name {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 34px;
-  }
-
-  .region-grid p:last-child {
-    margin: 8px 0 0;
-    font-size: 17px;
-    line-height: 1.5;
-    color: var(--ink-soft);
   }
 
   .community {
@@ -651,8 +885,7 @@ const journey = [
     align-items: center;
   }
 
-  .community-copy,
-  .community-photos {
+  .community-copy {
     flex: 1 1 420px;
   }
 
@@ -671,14 +904,78 @@ const journey = [
     margin-top: 32px;
   }
 
-  .community-photos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+  .pay-card {
+    flex: 1 1 420px;
+    max-width: 520px;
+    background: linear-gradient(160deg, #e3faf2, #fbfaf6);
+    border: 1px solid var(--line);
+    padding: 36px 40px;
+    box-sizing: border-box;
   }
 
-  :global(.stagger) {
-    margin-top: 40px;
+  .pay-title {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+  }
+
+  .pay-rows {
+    margin-top: 10px;
+  }
+
+  .pay-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pay-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pay-icon.usdt {
+    background: #26a17b;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .pay-icon.fiat {
+    background: var(--ink);
+  }
+
+  .pay-mark {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .pay-mark :global(.pay-mark-img),
+  .pay-mark :global(img) {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .pay-name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .pay-line {
+    margin: 4px 0 0;
+    font-size: 16px;
+    color: var(--ink-soft);
   }
 
   @media (max-width: 700px) {
@@ -687,15 +984,13 @@ const journey = [
     }
 
     .hero-inner {
-      padding: 80px 0 70px;
+      padding-top: 80px;
+      padding-bottom: 70px;
     }
 
-    :global(.stagger) {
-      margin-top: 0;
-    }
-
-    .pin-label {
-      font-size: 14px;
+    .pay-card {
+      padding: 28px 20px;
+      max-width: none;
     }
   }
 </style>
