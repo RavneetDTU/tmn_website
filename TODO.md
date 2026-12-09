@@ -59,7 +59,7 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 
 ## Missing images and audio
 
-`public/images/map/world-dots.svg` is in the repo and unused on Home. Put the rest at the paths in `ASSETS.md`.
+`public/images/map/coverage.svg` is in the repo for the Home map. `world-dots.svg` is unused on Home. Put the rest at the paths in `ASSETS.md`.
 
 ### Brand
 - `images/brand/logo.svg` (PNG wordmark is in place: `images/brand/logo.png`)
@@ -67,7 +67,7 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 - `images/brand/og-image.png` (Open Graph tag already points here)
 
 ### Home
-- `images/map/coverage.svg` (Where we work, 1020×888)
+- (coverage map is in the repo)
 
 ### Platform
 - `images/app/hero.png`

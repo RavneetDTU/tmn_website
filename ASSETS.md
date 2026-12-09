@@ -24,7 +24,7 @@ Sizes are the minimum export size. Bigger is fine if the aspect ratio stays the 
 
 | File | Section | Aspect | Export size |
 |---|---|---|---|
-| `images/map/coverage.svg` | Where we work coverage map | 1020:888 | SVG, or PNG 1020×888 |
+| `images/map/coverage.svg` | Where we work coverage map | 1020:888 | **Provided** |
 | `images/brand/logo-mark.png` | Payments card: TMN Coin | 1:1 | 48×48 |
 
 `images/map/world-dots.svg` is still in the repo. It is no longer used on the home page.
@@ -74,4 +74,4 @@ Sizes are the minimum export size. Bigger is fine if the aspect ratio stays the 
 - 8 team photos
 - 3 advisor photos
 - 3 audio clips
-- 1 coverage map (`images/map/coverage.svg`)
+- Coverage map: `images/map/coverage.svg` (in the repo)
