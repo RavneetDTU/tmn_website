@@ -2,77 +2,261 @@
 import Layout from "../layouts/Layout.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
+import catalog from "../data/catalog.json";
+import pricing from "../data/pricing.json";
 
 const description =
-  "For AI labs, developers and businesses. License our datasets, order custom data, or call our models through one API.";
+  "Speech and text datasets in 41 African and European languages, plus translation and LLM APIs.";
 
 const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
+const pageSize = 12;
+const { summary, dataTypes, regions, languages, datasets } = catalog;
+
+const typeOrder = dataTypes.map((type) => type.id);
+const languageOrder = new Map(languages.map((language, index) => [language.slug, index]));
+const typeMeta = new Map(dataTypes.map((type) => [type.id, type]));
+
+const orderedDatasets = [...datasets].sort((a, b) => {
+  const byLanguage = (languageOrder.get(a.languageSlug) ?? 0) - (languageOrder.get(b.languageSlug) ?? 0);
+  if (byLanguage !== 0) return byLanguage;
+  return typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type);
+});
+
+const typeOptions = [
+  { id: "all", label: "All data", count: orderedDatasets.length },
+  ...dataTypes.map((type) => ({
+    id: type.id,
+    label: type.label,
+    count: orderedDatasets.filter((dataset) => dataset.type === type.id).length,
+  })),
+];
+
+const languageGroups = regions.map((region) => ({
+  name: region,
+  languages: languages.filter((language) => language.region === region),
+}));
+
+const stats = [
+  { value: summary.languages, label: "languages" },
+  { value: summary.dataTypes, label: "data types" },
+  { value: summary.datasets, label: "datasets" },
+  { value: summary.regions, label: "regions" },
+];
+
+const endpoints = [
+  { path: "/translate", line: "Text translation between African languages and English" },
+  { path: "/chat", line: "Our fine-tuned LLM, in local languages" },
+  { path: "/speech", line: "Speech-to-text and text-to-speech" },
+];
+
+const remaining = Math.max(0, orderedDatasets.length - pageSize);
 ---
 
-<Layout title="Data API and Pricing" description={description} active="api">
+<Layout title="Data & API · TranslateMe" description={description} active="data">
   <section class="hero hero-mint">
     <div class="container hero-inner">
-      <Eyebrow tone="ink">DATA API &amp; PRICING</Eyebrow>
-      <h1>Build with African language data and models.</h1>
+      <Eyebrow tone="ink">DATA &amp; API</Eyebrow>
+      <h1>Language data and models, ready to use.</h1>
       <p class="hero-lead">
-        For AI labs, developers and businesses. License our datasets, order custom data, or call our models through one
-        API.
+        Speech and text data in {summary.languages} languages. License a dataset, order custom data, or call our models
+        through one API.
       </p>
       <div class="hero-actions">
-        <Button href="#pricing">See pricing</Button>
+        <Button href="#catalog">Browse the catalog</Button>
         <Button href="#contact" variant="outline">Get API access</Button>
       </div>
     </div>
   </section>
 
-  <section class="offers">
+  <section class="stats-section">
     <div class="container">
-      <div class="card-grid lined" style="--card-min: 300px">
-        <div class="offer">
-          <p>01</p>
-          <h2>Off-the-shelf datasets</h2>
-          <p>License ready speech and text datasets from our catalog.</p>
-          <a class="arrow-link" href="/data-catalog">Browse Data Catalog ↗</a>
+      <div class="stats">
+        {
+          stats.map((stat) => (
+            <div>
+              <p class="stat-value">{stat.value}</p>
+              <div class="stat-bar" aria-hidden="true"></div>
+              <p class="stat-label">{stat.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog" data-catalog data-page-size={pageSize}>
+    <div class="container">
+      <Eyebrow>DATA CATALOG</Eyebrow>
+      <h2>Find your dataset</h2>
+
+      <p class="step-label">1. DATA TYPE</p>
+      <div class="type-row">
+        {
+          typeOptions.map((option) => (
+            <button
+              type="button"
+              class="type-btn"
+              data-type-button={option.id}
+              aria-pressed={option.id === "all" ? "true" : "false"}
+            >
+              {option.label}
+              <span data-type-count>{option.count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="step-label second">2. LANGUAGE</p>
+      <div class="lang-row">
+        <label class="lang-field">
+          <span class="sr-only">Language</span>
+          <select data-lang-select>
+            <option value="all">All {summary.languages} languages</option>
+            {
+              languageGroups.map((group) => (
+                <optgroup label={group.name}>
+                  {group.languages.map((language) => (
+                    <option value={language.slug}>{language.name}</option>
+                  ))}
+                </optgroup>
+              ))
+            }
+          </select>
+        </label>
+        <p class="result-count" data-result-line>
+          <strong data-result-count>{orderedDatasets.length}</strong> datasets
+        </p>
+        <button type="button" class="clear-filters" data-clear-filters hidden>Clear filters</button>
+      </div>
+
+      <script is:inline>
+        (function () {
+          document.documentElement.classList.add("js");
+          var params = new URLSearchParams(location.search);
+          var lang = params.get("lang");
+          var type = params.get("type");
+          if (lang || type) document.documentElement.classList.add("catalog-pending");
+          var select = document.querySelector("[data-lang-select]");
+          if (select && lang) {
+            var hasLang = Array.prototype.some.call(select.options, function (option) {
+              return option.value === lang;
+            });
+            if (hasLang) select.value = lang;
+          }
+          if (!type) return;
+          var buttons = document.querySelectorAll("[data-type-button]");
+          var matched = false;
+          buttons.forEach(function (button) {
+            var on = button.getAttribute("data-type-button") === type;
+            if (on) matched = true;
+          });
+          if (!matched) return;
+          buttons.forEach(function (button) {
+            button.setAttribute("aria-pressed", button.getAttribute("data-type-button") === type ? "true" : "false");
+          });
+        })();
+      </script>
+
+      <div class="catalog-grid" data-catalog-grid>
+        {
+          orderedDatasets.map((dataset, index) => {
+            const meta = typeMeta.get(dataset.type);
+            return (
+              <article
+                class:list={["card", index >= pageSize && "is-more"]}
+                data-dataset
+                data-type={dataset.type}
+                data-lang={dataset.languageSlug}
+              >
+                <p class="type-label">
+                  <span class="dot" style={`background:${meta?.color ?? "currentColor"}`} aria-hidden="true"></span>
+                  {meta?.label}
+                </p>
+                <h3>{dataset.title}</h3>
+                <p class="amount">{dataset.amount}</p>
+                <p class="detail">{dataset.detail}</p>
+                <div class="card-foot">
+                  <span>{dataset.region}</span>
+                  <a
+                    href="#contact"
+                    data-prefill
+                    data-interest="Datasets"
+                    data-message={`Sample request: ${dataset.title}`}
+                  >
+                    Request a sample ↗
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <p class="empty" data-empty hidden>No datasets match. Try another data type or language.</p>
+
+      <div class="more-wrap" data-more-wrap hidden={remaining === 0}>
+        <button type="button" data-more>
+          Show more (<span data-more-count>{remaining}</span> left)
+        </button>
+      </div>
+
+      <noscript>
+        <div class="catalog-grid noscript-grid">
+          {
+            orderedDatasets.slice(pageSize).map((dataset) => {
+              const meta = typeMeta.get(dataset.type);
+              return (
+                <article class="card">
+                  <p class="type-label">
+                    <span class="dot" style={`background:${meta?.color ?? "currentColor"}`} aria-hidden="true"></span>
+                    {meta?.label}
+                  </p>
+                  <h3>{dataset.title}</h3>
+                  <p class="amount">{dataset.amount}</p>
+                  <p class="detail">{dataset.detail}</p>
+                  <div class="card-foot">
+                    <span>{dataset.region}</span>
+                    <a href="#contact">Request a sample ↗</a>
+                  </div>
+                </article>
+              );
+            })
+          }
         </div>
-        <div class="offer">
-          <p>02</p>
-          <h2>Custom data collection</h2>
-          <p>Tell us the language, domain and size. Our community collects it, and our experts check it.</p>
-          <a class="arrow-link" href="#contact">Request custom data ↗</a>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="custom">
+    <div class="container">
+      <div class="custom-box">
+        <div>
+          <h2>Need conversational speech?</h2>
+          <p>
+            Dual-channel conversational speech is the biggest gap in these languages. We collect it on demand, for any
+            language and domain, through our contributor community.
+          </p>
         </div>
-        <div class="offer">
-          <p>03</p>
-          <h2>Models via API</h2>
-          <p>Translation models, LLMs and SLMs for African languages, ready to call.</p>
-          <a class="arrow-link" href="#api">See the API ↗</a>
-        </div>
+        <Button href="#contact" variant="outline">Request custom data</Button>
       </div>
     </div>
   </section>
 
   <section class="api" id="api">
-    <div class="container api-row">
-      <div>
-        <Eyebrow>ONE SIMPLE API</Eyebrow>
+    <div class="container">
+      <div class="api-head">
         <h2>Start in minutes</h2>
-        <div class="endpoints">
-          <p><strong>/translate</strong> <span>· text between African languages and English</span></p>
-          <p><strong>/chat</strong> <span>· our fine-tuned LLM, in local languages</span></p>
-          <p><strong>/speech</strong> <span>· speech in and out [confirm]</span></p>
-        </div>
-        <a class="arrow-link docs" href="#contact">Read the docs ↗</a>
+        <Button href="#contact">Request access to APIs and docs</Button>
       </div>
-      <div class="code">
-        <p>EXAMPLE REQUEST</p>
-        <pre>{`curl https://api.translateme.network/v1/translate \\
-  -H "Authorization: Bearer $TMN_API_KEY" \\
-  -d '{
-    "text": "Good morning, how can I help?",
-    "source": "en",
-    "target": "zu"
-  }'`}</pre>
-        <p class="response-label">RESPONSE</p>
-        <pre>{`{ "translation": "[isiZulu output]" }`}</pre>
+      <div class="endpoints">
+        {
+          endpoints.map((item) => (
+            <article class="endpoint">
+              <p>{item.path}</p>
+              <p>{item.line}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -80,62 +264,59 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
   <section class="pricing" id="pricing">
     <div class="container">
       <Eyebrow>PRICING</Eyebrow>
-      <h2 class="pricing-title">Simple plans for AI agents</h2>
-      <div class="card-grid lined" style="--card-min: 300px; margin-top: 40px">
-        <div class="plan">
-          <h3>Starter</h3>
-          <p class="plan-who">For one location or small team</p>
-          <p class="price">[Price]<span> /month</span></p>
-          <ul>
-            <li>1 channel</li>
-            <li>[X] minutes or chats</li>
-            <li>2 languages</li>
-          </ul>
-          <Button href="#contact" variant="outline" class="btn-block">Get started</Button>
-        </div>
-        <div class="plan featured">
-          <div class="plan-head">
-            <h3>Growth</h3>
-            <span>Most popular</span>
-          </div>
-          <p class="plan-who">For growing businesses</p>
-          <p class="price">[Price]<span> /month</span></p>
-          <ul>
-            <li>Phone, WhatsApp and web</li>
-            <li>[X] minutes or chats</li>
-            <li>All live languages</li>
-            <li>WhatsApp marketing</li>
-          </ul>
-          <Button href="#contact" class="btn-block">Get started</Button>
-        </div>
-        <div class="plan">
-          <h3>Enterprise</h3>
-          <p class="plan-who">For large teams and call centres</p>
-          <p class="price">Custom</p>
-          <ul>
-            <li>Unlimited channels</li>
-            <li>Custom languages and voices</li>
-            <li>Integrations and SLA</li>
-            <li>Dedicated support</li>
-          </ul>
-          <Button href="#contact" variant="outline" class="btn-block">Talk to sales</Button>
-        </div>
+      <h2>{pricing.heading}</h2>
+      <p class="pricing-sub">{pricing.subline}</p>
+      <div class="plans">
+        {
+          pricing.plans.map((plan) => (
+            <article class:list={["plan", plan.highlighted && "featured"]}>
+              <div class="plan-head">
+                <h3>{plan.name}</h3>
+                {plan.badge ? <span>{plan.badge}</span> : null}
+              </div>
+              <p class="plan-for">{plan.audience}</p>
+              <p class="price">
+                {plan.price}
+                <span> {plan.period}</span>
+              </p>
+              <ul>
+                {plan.includes.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <a
+                class:list={["btn", "btn-block", plan.highlighted ? "btn-primary" : "btn-outline"]}
+                href="#contact"
+                data-prefill
+                data-interest="Native AI agents"
+                data-message={plan.name}
+              >
+                Get started
+              </a>
+            </article>
+          ))
+        }
       </div>
-      <div class="extras">
-        <div>
-          <div>
-            <h3>Model API</h3>
-            <p>Pay as you go</p>
-          </div>
-          <p class="extra-price">[Price] <span>/ 1K requests</span></p>
-        </div>
-        <div>
-          <div>
-            <h3>Datasets &amp; custom data</h3>
-            <p>Priced by language, type and size</p>
-          </div>
-          <a class="arrow-link" href="#contact">Get a quote ↗</a>
-        </div>
+      <div class="strips">
+        {
+          pricing.strips.map((strip) => (
+            <div class="strip">
+              <div>
+                <h3>{strip.title}</h3>
+                <p>{strip.detail}</p>
+              </div>
+              {strip.href ? (
+                <a class="quote-link" href={strip.href}>
+                  {strip.linkLabel}
+                </a>
+              ) : (
+                <p class="strip-price">
+                  {strip.price} <span>{strip.unit}</span>
+                </p>
+              )}
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -144,7 +325,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     <div class="container contact-row">
       <div>
         <h2>Talk to sales</h2>
-        <p>Tell us what you need. We reply within [1 business day].</p>
+        <p>Tell us what you need. We reply within 1 business day.</p>
       </div>
       <form data-contact-form data-endpoint={endpoint} novalidate>
         <label>
@@ -185,13 +366,14 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
 </Layout>
 
 <script>
+  import "../scripts/catalog.js";
   import "../scripts/contact-form.js";
 </script>
 
 <style>
   .hero-inner {
-    padding-top: 130px;
-    padding-bottom: 90px;
+    padding-top: 120px;
+    padding-bottom: 70px;
   }
 
   h1 {
@@ -205,10 +387,10 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
   }
 
   .hero-lead {
-    margin: 30px 0 0;
+    margin: 28px 0 0;
     font-size: 22px;
     line-height: 1.5;
-    max-width: 780px;
+    max-width: 760px;
   }
 
   .hero-actions {
@@ -218,56 +400,321 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     gap: 16px;
   }
 
-  .offers {
-    padding: 40px 0 60px;
+  .stats-section {
+    padding: 20px 0 40px;
   }
 
-  .offer {
-    padding: 44px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .stats {
+    border-top: 1px solid var(--line-mint);
+    padding-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    text-align: center;
   }
 
-  .offer > p:first-child {
+  .stat-value {
     margin: 0;
-    font-size: 15px;
-    color: var(--accent-ink);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 60px);
+    line-height: 1;
+  }
+
+  .stat-bar {
+    width: 120px;
+    max-width: 100%;
+    height: 4px;
+    background: var(--accent);
+    margin: 16px auto;
+  }
+
+  .stat-label {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+
+  .catalog {
+    padding: 60px 0 40px;
+  }
+
+  .catalog h2,
+  .pricing h2 {
+    margin: 18px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .catalog h2 {
+    font-size: clamp(40px, 5vw, 64px);
+  }
+
+  .step-label {
+    margin: 40px 0 14px;
+    font-size: 14px;
+    letter-spacing: 0.18em;
     font-weight: 600;
   }
 
-  .offer h2 {
-    margin: 0;
-    font-size: 28px;
-    font-weight: 500;
-    font-family: var(--font-sans);
+  .step-label.second {
+    margin-top: 30px;
   }
 
-  .offer p:nth-of-type(2) {
+  .type-row,
+  .lang-row,
+  .hero-actions,
+  .api-head,
+  .custom-box,
+  .card-foot,
+  .strip {
+    min-width: 0;
+  }
+
+  .type-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .type-btn {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1.5px solid var(--ink);
+    padding: 12px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+
+  .type-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .type-btn span {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .lang-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .lang-field {
+    flex: 1 1 260px;
+    max-width: 420px;
+    display: flex;
+  }
+
+  .lang-field select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 18px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--ink);
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 0;
+    min-height: 52px;
+  }
+
+  .result-count {
     margin: 0;
+    font-size: 18px;
+  }
+
+  .result-count strong {
+    font-weight: 600;
+  }
+
+  .clear-filters {
+    background: none;
+    border: none;
+    padding: 8px 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    cursor: pointer;
+    text-decoration: underline;
+    min-height: 44px;
+  }
+
+  .catalog-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+  }
+
+  .noscript-grid {
+    margin-top: 0;
+    border-top: none;
+  }
+
+  .card {
+    min-height: 250px;
+    box-sizing: border-box;
+    padding: 34px 32px 28px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .card.is-more {
+    display: none;
+  }
+
+  .type-label {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    color: var(--accent-ink);
+    text-transform: uppercase;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .amount {
+    margin: 8px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .detail {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink-soft);
+    flex-grow: 1;
+  }
+
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .card-foot span {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .card-foot a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .empty {
+    margin: 30px 0 0;
+    font-size: 19px;
+  }
+
+  .more-wrap {
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  .more-wrap button {
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    background: none;
+    border: 1.5px solid var(--ink);
+    padding: 14px 30px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .custom {
+    padding: 50px 0;
+  }
+
+  .custom-box {
+    padding: 44px;
+    background: linear-gradient(160deg, #e3faf2, #fbfaf6);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .custom-box div {
+    flex: 1 1 520px;
+  }
+
+  .custom-box h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  .custom-box p {
+    margin: 12px 0 0;
     font-size: 18px;
     line-height: 1.55;
     color: var(--ink-soft);
-    flex-grow: 1;
   }
 
   .api {
     padding: 60px 0;
   }
 
-  .api-row {
+  .api-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 50px;
-    align-items: center;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: flex-end;
   }
 
-  .api-row > div:first-child {
-    flex: 1 1 380px;
-  }
-
-  .api-row h2 {
-    margin: 18px 0 0;
+  .api-head h2,
+  .api h2 {
+    margin: 0;
     font-family: var(--font-serif);
     font-weight: 400;
     font-size: clamp(36px, 4vw, 54px);
@@ -275,71 +722,68 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
   }
 
   .endpoints {
-    margin-top: 28px;
-    border-top: 1px solid var(--ink);
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 20px;
   }
 
-  .endpoints p {
-    margin: 0;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 18px;
-  }
-
-  .endpoints span {
-    color: var(--ink-soft);
-  }
-
-  .docs {
-    display: inline-block;
-    margin-top: 26px;
-  }
-
-  .code {
-    flex: 1 1 520px;
+  .endpoint {
+    padding: 30px;
+    border: 1px solid var(--line);
+    background: #ffffff;
     min-width: 0;
-    background: var(--ink);
-    color: #dcefe8;
-    padding: 34px;
-    overflow-x: auto;
   }
 
-  .code p {
-    margin: 0 0 18px;
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    font-weight: 600;
-    color: var(--accent);
-  }
-
-  .response-label {
-    margin: 26px 0 12px !important;
-  }
-
-  .code pre {
+  .endpoint p:first-child {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 15px;
-    line-height: 1.7;
-    white-space: pre;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--accent-ink);
+  }
+
+  .endpoint p:last-child {
+    margin: 10px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-soft);
   }
 
   .pricing {
     padding: 70px 0;
   }
 
-  .pricing-title {
-    margin: 18px 0 0;
-    font-family: var(--font-serif);
-    font-weight: 400;
+  .pricing h2 {
     font-size: clamp(36px, 4.5vw, 58px);
   }
 
-  .plan {
+  .pricing-sub {
+    margin: 14px 0 0;
+    font-size: 19px;
+    color: var(--ink-soft);
+  }
+
+  .plans,
+  .strips {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--line);
+  }
+
+  .plans {
+    margin-top: 40px;
+  }
+
+  .plan,
+  .strip {
     padding: 40px;
+    border: 1px solid var(--line);
     display: flex;
     flex-direction: column;
     gap: 14px;
+    min-width: 0;
+    background: #ffffff;
   }
 
   .plan.featured {
@@ -354,10 +798,14 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     gap: 10px;
   }
 
-  .plan h3 {
+  .plan h3,
+  .strip h3 {
     margin: 0;
-    font-size: 26px;
     font-weight: 500;
+  }
+
+  .plan h3 {
+    font-size: 26px;
   }
 
   .plan-head span {
@@ -365,81 +813,87 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     padding: 5px 12px;
     font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
   }
 
-  .plan-who {
+  .plan-for,
+  .strip p {
     margin: 0;
-    font-size: 17px;
     color: var(--ink-soft);
+  }
+
+  .plan-for {
+    font-size: 17px;
   }
 
   .price {
     margin: 10px 0 0;
     font-family: var(--font-serif);
-    font-size: 48px;
+    font-size: 52px;
     line-height: 1;
   }
 
-  .price span {
+  .price span,
+  .strip-price span {
     font-family: var(--font-sans);
-    font-size: 17px;
     color: var(--ink-soft);
+  }
+
+  .price span {
+    font-size: 17px;
   }
 
   .plan ul {
     margin: 14px 0 0;
     padding-left: 20px;
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--ink-soft);
     flex-grow: 1;
   }
 
   .plan :global(.btn) {
     margin-top: 14px;
-    padding: 14px;
+    text-decoration: none;
   }
 
-  .extras {
+  .strips {
     margin-top: 30px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    border: 1px solid var(--line);
   }
 
-  .extras > div {
+  .strip {
     padding: 34px 40px;
-    border: 1px solid var(--line);
-    display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 14px;
   }
 
-  .extras h3 {
-    margin: 0;
+  .strip h3 {
     font-size: 22px;
-    font-weight: 500;
   }
 
-  .extras p {
+  .strip p {
     margin: 6px 0 0;
     font-size: 16px;
-    color: var(--ink-soft);
   }
 
-  .extra-price {
+  .strip-price {
     margin: 0 !important;
     font-family: var(--font-serif);
     font-size: 30px;
     color: var(--ink) !important;
+    line-height: 1.1;
   }
 
-  .extra-price span {
-    font-family: var(--font-sans);
+  .strip-price span {
     font-size: 16px;
-    color: var(--ink-soft);
+  }
+
+  .quote-link {
+    font-weight: 600;
+    font-size: 17px;
   }
 
   .contact {
@@ -454,7 +908,8 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
   }
 
   .contact-row > div {
-    flex: 1 1 380px;
+    flex: 1 1 280px;
+    min-width: 0;
   }
 
   .contact h2 {
@@ -465,14 +920,15 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     line-height: 1.05;
   }
 
-  .contact-row > div p {
+  .contact-row > div > p {
     margin: 22px 0 0;
     font-size: 20px;
     line-height: 1.55;
   }
 
   form {
-    flex: 1 1 520px;
+    flex: 1 1 320px;
+    min-width: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 22px;
@@ -484,15 +940,24 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     gap: 8px;
     font-size: 15px;
     font-weight: 600;
+    min-width: 0;
   }
 
-  .full {
+  .full,
+  form :global(.btn),
+  .form-status {
     grid-column: 1 / -1;
+  }
+
+  form :global(.btn) {
+    justify-self: start;
+    border: none;
   }
 
   input,
   select,
   textarea {
+    width: 100%;
     font-size: 17px;
     padding: 14px;
     border: 1px solid var(--ink);
@@ -506,16 +971,92 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     resize: vertical;
   }
 
-  form :global(.btn) {
-    grid-column: 1 / -1;
-    justify-self: start;
-    border: none;
+  :global(html.catalog-pending) [data-catalog-grid],
+  :global(html.catalog-pending) [data-more-wrap],
+  :global(html.catalog-pending) [data-type-count],
+  :global(html.catalog-pending) [data-result-line] {
+    visibility: hidden;
   }
 
-  @media (max-width: 700px) {
+  :global(html:not(.js)) .more-wrap {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .catalog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .catalog-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .plans,
+    .strips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
     .hero-inner {
-      padding-top: 80px;
-      padding-bottom: 60px;
+      padding-top: 72px;
+      padding-bottom: 48px;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+    }
+
+    .catalog,
+    .api {
+      padding-top: 40px;
+      padding-bottom: 28px;
+    }
+
+    .custom {
+      padding: 28px 0;
+    }
+
+    .custom-box,
+    .card,
+    .plan {
+      padding: 24px 20px;
+    }
+
+    .strip {
+      padding: 24px 20px;
+    }
+
+    .pricing {
+      padding: 48px 0;
+    }
+
+    .contact {
+      padding: 64px 0 80px;
+    }
+
+    .lang-field {
+      max-width: none;
+      flex-basis: 100%;
+    }
+
+    .api-head {
+      align-items: flex-start;
+    }
+
+    .endpoint {
+      padding: 22px;
+    }
+
+    .price {
+      font-size: 44px;
     }
   }
 </style>

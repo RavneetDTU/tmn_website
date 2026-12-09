@@ -2,86 +2,119 @@ export function initCatalog() {
   const root = document.querySelector("[data-catalog]");
   if (!(root instanceof HTMLElement)) return;
 
+  const pageSize = Number(root.getAttribute("data-page-size")) || 12;
+  const grid = root.querySelector("[data-catalog-grid]");
+  const cards = [...root.querySelectorAll("[data-dataset]")].filter((card) => card instanceof HTMLElement);
+  const typeButtons = [...root.querySelectorAll("[data-type-button]")].filter(
+    (button) => button instanceof HTMLButtonElement,
+  );
+  const langSelect = root.querySelector("[data-lang-select]");
   const countEl = root.querySelector("[data-result-count]");
-  const search = root.querySelector("[data-search]");
+  const clearButton = root.querySelector("[data-clear-filters]");
   const empty = root.querySelector("[data-empty]");
-  const cards = [...root.querySelectorAll("[data-dataset]")];
-  const typeButtons = [...root.querySelectorAll("[data-filter-group='type'] [data-value]")];
-  const langButtons = [...root.querySelectorAll("[data-filter-group='lang'] [data-value]")];
-  const reset = root.querySelector("[data-reset]");
+  const moreWrap = root.querySelector("[data-more-wrap]");
+  const moreButton = root.querySelector("[data-more]");
+  const moreCount = root.querySelector("[data-more-count]");
 
-  let type = "All";
-  let lang = "All";
-  let query = "";
+  const validTypes = new Set(typeButtons.map((button) => button.getAttribute("data-type-button")));
+  const validLangs = new Set(
+    langSelect instanceof HTMLSelectElement ? [...langSelect.options].map((option) => option.value) : [],
+  );
 
-  const setPressed = (buttons, value) => {
-    buttons.forEach((button) => {
-      const on = button.getAttribute("data-value") === value;
-      button.setAttribute("aria-pressed", String(on));
-      const box = button.querySelector("[data-box]");
-      if (box instanceof HTMLElement) {
-        box.classList.toggle("is-checked", on);
-      }
-    });
+  const params = new URLSearchParams(window.location.search);
+  const requestedType = params.get("type") ?? "all";
+  const requestedLang = params.get("lang") ?? "all";
+
+  let type = validTypes.has(requestedType) ? requestedType : "all";
+  let lang = validLangs.has(requestedLang) ? requestedLang : "all";
+  let limit = pageSize;
+
+  const writeUrl = () => {
+    const url = new URL(window.location.href);
+    if (type === "all") url.searchParams.delete("type");
+    else url.searchParams.set("type", type);
+    if (lang === "all") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", lang);
+    url.hash = "catalog";
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next !== current) history.replaceState(null, "", next);
   };
 
-  const apply = () => {
-    const q = query.trim().toLowerCase();
-    let visible = 0;
-    cards.forEach((card) => {
-      if (!(card instanceof HTMLElement)) return;
-      const matchType = type === "All" || card.dataset.type === type;
-      const matchLang = lang === "All" || card.dataset.lang === lang;
-      const haystack = `${card.dataset.title ?? ""} ${card.dataset.lang ?? ""} ${card.dataset.type ?? ""}`.toLowerCase();
-      const matchQuery = !q || haystack.includes(q);
-      const show = matchType && matchLang && matchQuery;
-      card.hidden = !show;
-      card.classList.remove("is-featured");
-      if (show) {
-        if (visible === 1) card.classList.add("is-featured");
-        visible += 1;
-      }
+  const apply = (updateUrl) => {
+    const langMatched = cards.filter((card) => lang === "all" || card.dataset.lang === lang);
+    const counts = new Map([["all", langMatched.length]]);
+    langMatched.forEach((card) => {
+      const cardType = card.dataset.type ?? "";
+      counts.set(cardType, (counts.get(cardType) ?? 0) + 1);
     });
-    if (countEl) countEl.textContent = `${visible} Results`;
-    if (empty instanceof HTMLElement) empty.hidden = visible !== 0;
+
+    typeButtons.forEach((button) => {
+      const id = button.getAttribute("data-type-button") ?? "";
+      button.setAttribute("aria-pressed", String(id === type));
+      const count = button.querySelector("[data-type-count]");
+      if (count) count.textContent = String(counts.get(id) ?? 0);
+    });
+
+    if (langSelect instanceof HTMLSelectElement && langSelect.value !== lang) {
+      langSelect.value = lang;
+    }
+
+    const filtered = langMatched.filter((card) => type === "all" || card.dataset.type === type);
+    const visible = new Set(filtered.slice(0, limit));
+    cards.forEach((card) => {
+      const show = visible.has(card);
+      card.hidden = !show;
+      card.classList.toggle("is-more", !show);
+    });
+
+    if (countEl) countEl.textContent = String(filtered.length);
+    if (empty instanceof HTMLElement) empty.hidden = filtered.length !== 0;
+    if (grid instanceof HTMLElement) grid.hidden = filtered.length === 0;
+
+    const remaining = Math.max(0, filtered.length - limit);
+    if (moreWrap instanceof HTMLElement) moreWrap.hidden = remaining === 0;
+    if (moreCount) moreCount.textContent = String(remaining);
+    if (clearButton instanceof HTMLElement) clearButton.hidden = type === "all" && lang === "all";
+
+    if (updateUrl) writeUrl();
+    document.documentElement.classList.remove("catalog-pending");
   };
 
   typeButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      type = button.getAttribute("data-value") ?? "All";
-      setPressed(typeButtons, type);
-      apply();
+      type = button.getAttribute("data-type-button") ?? "all";
+      limit = pageSize;
+      apply(true);
     });
   });
 
-  langButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      lang = button.getAttribute("data-value") ?? "All";
-      setPressed(langButtons, lang);
-      apply();
-    });
-  });
-
-  if (search instanceof HTMLInputElement) {
-    search.addEventListener("input", () => {
-      query = search.value;
-      apply();
+  if (langSelect instanceof HTMLSelectElement) {
+    langSelect.addEventListener("change", () => {
+      const next = langSelect.value;
+      lang = validLangs.has(next) ? next : "all";
+      limit = pageSize;
+      apply(true);
     });
   }
 
-  if (reset instanceof HTMLButtonElement) {
-    reset.addEventListener("click", () => {
-      type = "All";
-      lang = "All";
-      query = "";
-      if (search instanceof HTMLInputElement) search.value = "";
-      setPressed(typeButtons, type);
-      setPressed(langButtons, lang);
-      apply();
+  if (clearButton instanceof HTMLButtonElement) {
+    clearButton.addEventListener("click", () => {
+      type = "all";
+      lang = "all";
+      limit = pageSize;
+      apply(true);
     });
   }
 
-  apply();
+  if (moreButton instanceof HTMLButtonElement) {
+    moreButton.addEventListener("click", () => {
+      limit += pageSize;
+      apply(false);
+    });
+  }
+
+  apply(false);
 }
 
 initCatalog();

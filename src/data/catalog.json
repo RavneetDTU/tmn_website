@@ -1,0 +1,2162 @@
+{
+  "summary": {
+    "languages": 41,
+    "dataTypes": 4,
+    "datasets": 154,
+    "regions": 4
+  },
+  "dataTypes": [
+    {
+      "id": "read-speech",
+      "label": "Read speech",
+      "unit": "hours",
+      "color": "#01dca1",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "spontaneous-speech",
+      "label": "Spontaneous speech",
+      "unit": "hours",
+      "color": "#3CC2D1",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "monolingual-text",
+      "label": "Monolingual text",
+      "unit": "words",
+      "color": "#1F66C4",
+      "detail": "{tokens} tokens (LLM-ready)"
+    },
+    {
+      "id": "parallel-text",
+      "label": "Parallel text",
+      "unit": "pairs",
+      "color": "#6253D6",
+      "detail": "Aligned sentence pairs for translation"
+    }
+  ],
+  "regions": [
+    "Southern Africa",
+    "East & Central Africa",
+    "West Africa & the Horn",
+    "Under-served EU"
+  ],
+  "languages": [
+    {
+      "name": "Zulu",
+      "slug": "zulu",
+      "region": "Southern Africa",
+      "text": {
+        "words": "120M",
+        "tokens": "300M",
+        "pairs": "6M"
+      },
+      "speech": {
+        "readHours": "660",
+        "spontaneousHours": "250"
+      }
+    },
+    {
+      "name": "Xhosa",
+      "slug": "xhosa",
+      "region": "Southern Africa",
+      "text": {
+        "words": "90M",
+        "tokens": "230M",
+        "pairs": "5M"
+      },
+      "speech": {
+        "readHours": "670",
+        "spontaneousHours": "250"
+      }
+    },
+    {
+      "name": "Afrikaans",
+      "slug": "afrikaans",
+      "region": "Southern Africa",
+      "text": {
+        "words": "2.5B",
+        "tokens": "4B",
+        "pairs": "18M"
+      },
+      "speech": {
+        "readHours": "160",
+        "spontaneousHours": "15"
+      }
+    },
+    {
+      "name": "Sesotho",
+      "slug": "sesotho",
+      "region": "Southern Africa",
+      "text": {
+        "words": "45M",
+        "tokens": "110M",
+        "pairs": "3M"
+      },
+      "speech": {
+        "readHours": "620",
+        "spontaneousHours": "250"
+      }
+    },
+    {
+      "name": "Setswana",
+      "slug": "setswana",
+      "region": "Southern Africa",
+      "text": {
+        "words": "50M",
+        "tokens": "125M",
+        "pairs": "3.5M"
+      },
+      "speech": {
+        "readHours": "610",
+        "spontaneousHours": "250"
+      }
+    },
+    {
+      "name": "Sepedi",
+      "slug": "sepedi",
+      "region": "Southern Africa",
+      "text": {
+        "words": "40M",
+        "tokens": "100M",
+        "pairs": "2.8M"
+      },
+      "speech": {
+        "readHours": "185",
+        "spontaneousHours": "10"
+      }
+    },
+    {
+      "name": "Siswati",
+      "slug": "siswati",
+      "region": "Southern Africa",
+      "text": {
+        "words": "15M",
+        "tokens": "40M",
+        "pairs": "1.1M"
+      },
+      "speech": {
+        "readHours": "300",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Tshivenda",
+      "slug": "tshivenda",
+      "region": "Southern Africa",
+      "text": {
+        "words": "12M",
+        "tokens": "35M",
+        "pairs": "950K"
+      },
+      "speech": {
+        "readHours": "450",
+        "spontaneousHours": "125"
+      }
+    },
+    {
+      "name": "Xitsonga",
+      "slug": "xitsonga",
+      "region": "Southern Africa",
+      "text": {
+        "words": "20M",
+        "tokens": "55M",
+        "pairs": "2M"
+      },
+      "speech": {
+        "readHours": "640",
+        "spontaneousHours": "250"
+      }
+    },
+    {
+      "name": "Southern Ndebele",
+      "slug": "southern-ndebele",
+      "region": "Southern Africa",
+      "text": {
+        "words": "10M",
+        "tokens": "28M",
+        "pairs": "650K"
+      },
+      "speech": {
+        "readHours": "460",
+        "spontaneousHours": "125"
+      }
+    },
+    {
+      "name": "Shona",
+      "slug": "shona",
+      "region": "Southern Africa",
+      "text": {
+        "words": "70M",
+        "tokens": "170M",
+        "pairs": "4.5M"
+      },
+      "speech": {
+        "readHours": "80",
+        "spontaneousHours": "100"
+      }
+    },
+    {
+      "name": "Ndau",
+      "slug": "ndau",
+      "region": "Southern Africa",
+      "text": {
+        "words": "1M",
+        "tokens": "3M",
+        "pairs": "180K"
+      },
+      "speech": {
+        "readHours": "35",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Chichewa",
+      "slug": "chichewa",
+      "region": "Southern Africa",
+      "text": {
+        "words": "50M",
+        "tokens": "120M",
+        "pairs": "3.5M"
+      },
+      "speech": {
+        "readHours": "55",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Bemba",
+      "slug": "bemba",
+      "region": "Southern Africa",
+      "text": {
+        "words": "15M",
+        "tokens": "40M",
+        "pairs": "1.3M"
+      },
+      "speech": {
+        "readHours": "50",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Swahili",
+      "slug": "swahili",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "1.2B",
+        "tokens": "2.2B",
+        "pairs": "18M"
+      },
+      "speech": {
+        "readHours": "1,200",
+        "spontaneousHours": "150"
+      }
+    },
+    {
+      "name": "Kinyarwanda",
+      "slug": "kinyarwanda",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "180M",
+        "tokens": "420M",
+        "pairs": "6M"
+      },
+      "speech": {
+        "readHours": "2,400",
+        "spontaneousHours": "50"
+      }
+    },
+    {
+      "name": "Kirundi",
+      "slug": "kirundi",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "25M",
+        "tokens": "65M",
+        "pairs": "1.8M"
+      },
+      "speech": {
+        "readHours": "40",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Luganda",
+      "slug": "luganda",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "40M",
+        "tokens": "100M",
+        "pairs": "2.5M"
+      },
+      "speech": {
+        "readHours": "350",
+        "spontaneousHours": "100"
+      }
+    },
+    {
+      "name": "Acholi",
+      "slug": "acholi",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "5M",
+        "tokens": "14M",
+        "pairs": "350K"
+      },
+      "speech": {
+        "readHours": "60",
+        "spontaneousHours": "80"
+      }
+    },
+    {
+      "name": "Alur",
+      "slug": "alur",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "1M",
+        "tokens": "3M",
+        "pairs": "150K"
+      },
+      "speech": {
+        "readHours": "35",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Lingala",
+      "slug": "lingala",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "22M",
+        "tokens": "55M",
+        "pairs": "2.2M"
+      },
+      "speech": {
+        "readHours": "65",
+        "spontaneousHours": "80"
+      }
+    },
+    {
+      "name": "Kikongo",
+      "slug": "kikongo",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "7M",
+        "tokens": "18M",
+        "pairs": "600K"
+      },
+      "speech": {
+        "readHours": "35",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Kituba",
+      "slug": "kituba",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "1.5M",
+        "tokens": "5M",
+        "pairs": "250K"
+      },
+      "speech": {
+        "readHours": "35",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Sango",
+      "slug": "sango",
+      "region": "East & Central Africa",
+      "text": {
+        "words": "3M",
+        "tokens": "8M",
+        "pairs": "450K"
+      },
+      "speech": {
+        "readHours": "35",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Hausa",
+      "slug": "hausa",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "350M",
+        "tokens": "700M",
+        "pairs": "9M"
+      },
+      "speech": {
+        "readHours": "400",
+        "spontaneousHours": "150"
+      }
+    },
+    {
+      "name": "Yoruba",
+      "slug": "yoruba",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "130M",
+        "tokens": "340M",
+        "pairs": "5.5M"
+      },
+      "speech": {
+        "readHours": "200",
+        "spontaneousHours": "150"
+      }
+    },
+    {
+      "name": "Igbo",
+      "slug": "igbo",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "100M",
+        "tokens": "250M",
+        "pairs": "4.8M"
+      },
+      "speech": {
+        "readHours": "250",
+        "spontaneousHours": "150"
+      }
+    },
+    {
+      "name": "Nigerian Pidgin",
+      "slug": "nigerian-pidgin",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "20M",
+        "tokens": "40M",
+        "pairs": "500K"
+      },
+      "speech": {
+        "readHours": "40",
+        "spontaneousHours": "20"
+      }
+    },
+    {
+      "name": "Wolof",
+      "slug": "wolof",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "22M",
+        "tokens": "55M",
+        "pairs": "1.5M"
+      },
+      "speech": {
+        "readHours": "60",
+        "spontaneousHours": "40"
+      }
+    },
+    {
+      "name": "Fulani",
+      "slug": "fulani",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "16M",
+        "tokens": "45M",
+        "pairs": "1M"
+      },
+      "speech": {
+        "readHours": "70",
+        "spontaneousHours": "80"
+      }
+    },
+    {
+      "name": "Amharic",
+      "slug": "amharic",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "280M",
+        "tokens": "800M",
+        "pairs": "7M"
+      },
+      "speech": {
+        "readHours": "120",
+        "spontaneousHours": "15"
+      }
+    },
+    {
+      "name": "Oromo",
+      "slug": "oromo",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "60M",
+        "tokens": "150M",
+        "pairs": "2.5M"
+      },
+      "speech": {
+        "readHours": "55",
+        "spontaneousHours": null
+      }
+    },
+    {
+      "name": "Somali",
+      "slug": "somali",
+      "region": "West Africa & the Horn",
+      "text": {
+        "words": "550M",
+        "tokens": "1.2B",
+        "pairs": "8M"
+      },
+      "speech": {
+        "readHours": "200",
+        "spontaneousHours": "384"
+      }
+    },
+    {
+      "name": "Irish",
+      "slug": "irish",
+      "region": "Under-served EU",
+      "text": {
+        "words": "600M",
+        "tokens": "1.1B",
+        "pairs": "25M"
+      },
+      "speech": {
+        "readHours": "60",
+        "spontaneousHours": "20"
+      }
+    },
+    {
+      "name": "Maltese",
+      "slug": "maltese",
+      "region": "Under-served EU",
+      "text": {
+        "words": "350M",
+        "tokens": "650M",
+        "pairs": "30M"
+      },
+      "speech": {
+        "readHours": "40",
+        "spontaneousHours": "15"
+      }
+    },
+    {
+      "name": "Estonian",
+      "slug": "estonian",
+      "region": "Under-served EU",
+      "text": {
+        "words": "5B",
+        "tokens": "8B",
+        "pairs": "70M"
+      },
+      "speech": {
+        "readHours": "300",
+        "spontaneousHours": "100"
+      }
+    },
+    {
+      "name": "Latvian",
+      "slug": "latvian",
+      "region": "Under-served EU",
+      "text": {
+        "words": "4.5B",
+        "tokens": "7.5B",
+        "pairs": "70M"
+      },
+      "speech": {
+        "readHours": "150",
+        "spontaneousHours": "40"
+      }
+    },
+    {
+      "name": "Lithuanian",
+      "slug": "lithuanian",
+      "region": "Under-served EU",
+      "text": {
+        "words": "6.5B",
+        "tokens": "10.5B",
+        "pairs": "80M"
+      },
+      "speech": {
+        "readHours": "150",
+        "spontaneousHours": "30"
+      }
+    },
+    {
+      "name": "Slovenian",
+      "slug": "slovenian",
+      "region": "Under-served EU",
+      "text": {
+        "words": "6B",
+        "tokens": "9.5B",
+        "pairs": "80M"
+      },
+      "speech": {
+        "readHours": "400",
+        "spontaneousHours": "150"
+      }
+    },
+    {
+      "name": "Slovak",
+      "slug": "slovak",
+      "region": "Under-served EU",
+      "text": {
+        "words": "10B",
+        "tokens": "15B",
+        "pairs": "95M"
+      },
+      "speech": {
+        "readHours": "150",
+        "spontaneousHours": "50"
+      }
+    },
+    {
+      "name": "Croatian",
+      "slug": "croatian",
+      "region": "Under-served EU",
+      "text": {
+        "words": "12B",
+        "tokens": "18B",
+        "pairs": "100M"
+      },
+      "speech": {
+        "readHours": "180",
+        "spontaneousHours": "80"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "id": "zulu-read-speech",
+      "language": "Zulu",
+      "languageSlug": "zulu",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Zulu Read Speech",
+      "amount": "660 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "zulu-spontaneous-speech",
+      "language": "Zulu",
+      "languageSlug": "zulu",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Zulu Spontaneous Speech",
+      "amount": "250 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "zulu-monolingual-text",
+      "language": "Zulu",
+      "languageSlug": "zulu",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Zulu Monolingual Text",
+      "amount": "120M words",
+      "detail": "300M tokens (LLM-ready)"
+    },
+    {
+      "id": "zulu-parallel-text",
+      "language": "Zulu",
+      "languageSlug": "zulu",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Zulu Parallel Text",
+      "amount": "6M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "xhosa-read-speech",
+      "language": "Xhosa",
+      "languageSlug": "xhosa",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Xhosa Read Speech",
+      "amount": "670 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "xhosa-spontaneous-speech",
+      "language": "Xhosa",
+      "languageSlug": "xhosa",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Xhosa Spontaneous Speech",
+      "amount": "250 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "xhosa-monolingual-text",
+      "language": "Xhosa",
+      "languageSlug": "xhosa",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Xhosa Monolingual Text",
+      "amount": "90M words",
+      "detail": "230M tokens (LLM-ready)"
+    },
+    {
+      "id": "xhosa-parallel-text",
+      "language": "Xhosa",
+      "languageSlug": "xhosa",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Xhosa Parallel Text",
+      "amount": "5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "afrikaans-read-speech",
+      "language": "Afrikaans",
+      "languageSlug": "afrikaans",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Afrikaans Read Speech",
+      "amount": "160 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "afrikaans-spontaneous-speech",
+      "language": "Afrikaans",
+      "languageSlug": "afrikaans",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Afrikaans Spontaneous Speech",
+      "amount": "15 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "afrikaans-monolingual-text",
+      "language": "Afrikaans",
+      "languageSlug": "afrikaans",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Afrikaans Monolingual Text",
+      "amount": "2.5B words",
+      "detail": "4B tokens (LLM-ready)"
+    },
+    {
+      "id": "afrikaans-parallel-text",
+      "language": "Afrikaans",
+      "languageSlug": "afrikaans",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Afrikaans Parallel Text",
+      "amount": "18M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "sesotho-read-speech",
+      "language": "Sesotho",
+      "languageSlug": "sesotho",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Sesotho Read Speech",
+      "amount": "620 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "sesotho-spontaneous-speech",
+      "language": "Sesotho",
+      "languageSlug": "sesotho",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Sesotho Spontaneous Speech",
+      "amount": "250 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "sesotho-monolingual-text",
+      "language": "Sesotho",
+      "languageSlug": "sesotho",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Sesotho Monolingual Text",
+      "amount": "45M words",
+      "detail": "110M tokens (LLM-ready)"
+    },
+    {
+      "id": "sesotho-parallel-text",
+      "language": "Sesotho",
+      "languageSlug": "sesotho",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Sesotho Parallel Text",
+      "amount": "3M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "setswana-read-speech",
+      "language": "Setswana",
+      "languageSlug": "setswana",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Setswana Read Speech",
+      "amount": "610 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "setswana-spontaneous-speech",
+      "language": "Setswana",
+      "languageSlug": "setswana",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Setswana Spontaneous Speech",
+      "amount": "250 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "setswana-monolingual-text",
+      "language": "Setswana",
+      "languageSlug": "setswana",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Setswana Monolingual Text",
+      "amount": "50M words",
+      "detail": "125M tokens (LLM-ready)"
+    },
+    {
+      "id": "setswana-parallel-text",
+      "language": "Setswana",
+      "languageSlug": "setswana",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Setswana Parallel Text",
+      "amount": "3.5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "sepedi-read-speech",
+      "language": "Sepedi",
+      "languageSlug": "sepedi",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Sepedi Read Speech",
+      "amount": "185 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "sepedi-spontaneous-speech",
+      "language": "Sepedi",
+      "languageSlug": "sepedi",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Sepedi Spontaneous Speech",
+      "amount": "10 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "sepedi-monolingual-text",
+      "language": "Sepedi",
+      "languageSlug": "sepedi",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Sepedi Monolingual Text",
+      "amount": "40M words",
+      "detail": "100M tokens (LLM-ready)"
+    },
+    {
+      "id": "sepedi-parallel-text",
+      "language": "Sepedi",
+      "languageSlug": "sepedi",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Sepedi Parallel Text",
+      "amount": "2.8M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "siswati-read-speech",
+      "language": "Siswati",
+      "languageSlug": "siswati",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Siswati Read Speech",
+      "amount": "300 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "siswati-monolingual-text",
+      "language": "Siswati",
+      "languageSlug": "siswati",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Siswati Monolingual Text",
+      "amount": "15M words",
+      "detail": "40M tokens (LLM-ready)"
+    },
+    {
+      "id": "siswati-parallel-text",
+      "language": "Siswati",
+      "languageSlug": "siswati",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Siswati Parallel Text",
+      "amount": "1.1M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "tshivenda-read-speech",
+      "language": "Tshivenda",
+      "languageSlug": "tshivenda",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Tshivenda Read Speech",
+      "amount": "450 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "tshivenda-spontaneous-speech",
+      "language": "Tshivenda",
+      "languageSlug": "tshivenda",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Tshivenda Spontaneous Speech",
+      "amount": "125 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "tshivenda-monolingual-text",
+      "language": "Tshivenda",
+      "languageSlug": "tshivenda",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Tshivenda Monolingual Text",
+      "amount": "12M words",
+      "detail": "35M tokens (LLM-ready)"
+    },
+    {
+      "id": "tshivenda-parallel-text",
+      "language": "Tshivenda",
+      "languageSlug": "tshivenda",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Tshivenda Parallel Text",
+      "amount": "950K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "xitsonga-read-speech",
+      "language": "Xitsonga",
+      "languageSlug": "xitsonga",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Xitsonga Read Speech",
+      "amount": "640 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "xitsonga-spontaneous-speech",
+      "language": "Xitsonga",
+      "languageSlug": "xitsonga",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Xitsonga Spontaneous Speech",
+      "amount": "250 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "xitsonga-monolingual-text",
+      "language": "Xitsonga",
+      "languageSlug": "xitsonga",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Xitsonga Monolingual Text",
+      "amount": "20M words",
+      "detail": "55M tokens (LLM-ready)"
+    },
+    {
+      "id": "xitsonga-parallel-text",
+      "language": "Xitsonga",
+      "languageSlug": "xitsonga",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Xitsonga Parallel Text",
+      "amount": "2M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "southern-ndebele-read-speech",
+      "language": "Southern Ndebele",
+      "languageSlug": "southern-ndebele",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Southern Ndebele Read Speech",
+      "amount": "460 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "southern-ndebele-spontaneous-speech",
+      "language": "Southern Ndebele",
+      "languageSlug": "southern-ndebele",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Southern Ndebele Spontaneous Speech",
+      "amount": "125 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "southern-ndebele-monolingual-text",
+      "language": "Southern Ndebele",
+      "languageSlug": "southern-ndebele",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Southern Ndebele Monolingual Text",
+      "amount": "10M words",
+      "detail": "28M tokens (LLM-ready)"
+    },
+    {
+      "id": "southern-ndebele-parallel-text",
+      "language": "Southern Ndebele",
+      "languageSlug": "southern-ndebele",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Southern Ndebele Parallel Text",
+      "amount": "650K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "shona-read-speech",
+      "language": "Shona",
+      "languageSlug": "shona",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Shona Read Speech",
+      "amount": "80 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "shona-spontaneous-speech",
+      "language": "Shona",
+      "languageSlug": "shona",
+      "region": "Southern Africa",
+      "type": "spontaneous-speech",
+      "title": "Shona Spontaneous Speech",
+      "amount": "100 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "shona-monolingual-text",
+      "language": "Shona",
+      "languageSlug": "shona",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Shona Monolingual Text",
+      "amount": "70M words",
+      "detail": "170M tokens (LLM-ready)"
+    },
+    {
+      "id": "shona-parallel-text",
+      "language": "Shona",
+      "languageSlug": "shona",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Shona Parallel Text",
+      "amount": "4.5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "ndau-read-speech",
+      "language": "Ndau",
+      "languageSlug": "ndau",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Ndau Read Speech",
+      "amount": "35 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "ndau-monolingual-text",
+      "language": "Ndau",
+      "languageSlug": "ndau",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Ndau Monolingual Text",
+      "amount": "1M words",
+      "detail": "3M tokens (LLM-ready)"
+    },
+    {
+      "id": "ndau-parallel-text",
+      "language": "Ndau",
+      "languageSlug": "ndau",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Ndau Parallel Text",
+      "amount": "180K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "chichewa-read-speech",
+      "language": "Chichewa",
+      "languageSlug": "chichewa",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Chichewa Read Speech",
+      "amount": "55 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "chichewa-monolingual-text",
+      "language": "Chichewa",
+      "languageSlug": "chichewa",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Chichewa Monolingual Text",
+      "amount": "50M words",
+      "detail": "120M tokens (LLM-ready)"
+    },
+    {
+      "id": "chichewa-parallel-text",
+      "language": "Chichewa",
+      "languageSlug": "chichewa",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Chichewa Parallel Text",
+      "amount": "3.5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "bemba-read-speech",
+      "language": "Bemba",
+      "languageSlug": "bemba",
+      "region": "Southern Africa",
+      "type": "read-speech",
+      "title": "Bemba Read Speech",
+      "amount": "50 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "bemba-monolingual-text",
+      "language": "Bemba",
+      "languageSlug": "bemba",
+      "region": "Southern Africa",
+      "type": "monolingual-text",
+      "title": "Bemba Monolingual Text",
+      "amount": "15M words",
+      "detail": "40M tokens (LLM-ready)"
+    },
+    {
+      "id": "bemba-parallel-text",
+      "language": "Bemba",
+      "languageSlug": "bemba",
+      "region": "Southern Africa",
+      "type": "parallel-text",
+      "title": "Bemba Parallel Text",
+      "amount": "1.3M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "swahili-read-speech",
+      "language": "Swahili",
+      "languageSlug": "swahili",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Swahili Read Speech",
+      "amount": "1,200 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "swahili-spontaneous-speech",
+      "language": "Swahili",
+      "languageSlug": "swahili",
+      "region": "East & Central Africa",
+      "type": "spontaneous-speech",
+      "title": "Swahili Spontaneous Speech",
+      "amount": "150 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "swahili-monolingual-text",
+      "language": "Swahili",
+      "languageSlug": "swahili",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Swahili Monolingual Text",
+      "amount": "1.2B words",
+      "detail": "2.2B tokens (LLM-ready)"
+    },
+    {
+      "id": "swahili-parallel-text",
+      "language": "Swahili",
+      "languageSlug": "swahili",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Swahili Parallel Text",
+      "amount": "18M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "kinyarwanda-read-speech",
+      "language": "Kinyarwanda",
+      "languageSlug": "kinyarwanda",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Kinyarwanda Read Speech",
+      "amount": "2,400 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "kinyarwanda-spontaneous-speech",
+      "language": "Kinyarwanda",
+      "languageSlug": "kinyarwanda",
+      "region": "East & Central Africa",
+      "type": "spontaneous-speech",
+      "title": "Kinyarwanda Spontaneous Speech",
+      "amount": "50 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "kinyarwanda-monolingual-text",
+      "language": "Kinyarwanda",
+      "languageSlug": "kinyarwanda",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Kinyarwanda Monolingual Text",
+      "amount": "180M words",
+      "detail": "420M tokens (LLM-ready)"
+    },
+    {
+      "id": "kinyarwanda-parallel-text",
+      "language": "Kinyarwanda",
+      "languageSlug": "kinyarwanda",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Kinyarwanda Parallel Text",
+      "amount": "6M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "kirundi-read-speech",
+      "language": "Kirundi",
+      "languageSlug": "kirundi",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Kirundi Read Speech",
+      "amount": "40 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "kirundi-monolingual-text",
+      "language": "Kirundi",
+      "languageSlug": "kirundi",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Kirundi Monolingual Text",
+      "amount": "25M words",
+      "detail": "65M tokens (LLM-ready)"
+    },
+    {
+      "id": "kirundi-parallel-text",
+      "language": "Kirundi",
+      "languageSlug": "kirundi",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Kirundi Parallel Text",
+      "amount": "1.8M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "luganda-read-speech",
+      "language": "Luganda",
+      "languageSlug": "luganda",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Luganda Read Speech",
+      "amount": "350 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "luganda-spontaneous-speech",
+      "language": "Luganda",
+      "languageSlug": "luganda",
+      "region": "East & Central Africa",
+      "type": "spontaneous-speech",
+      "title": "Luganda Spontaneous Speech",
+      "amount": "100 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "luganda-monolingual-text",
+      "language": "Luganda",
+      "languageSlug": "luganda",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Luganda Monolingual Text",
+      "amount": "40M words",
+      "detail": "100M tokens (LLM-ready)"
+    },
+    {
+      "id": "luganda-parallel-text",
+      "language": "Luganda",
+      "languageSlug": "luganda",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Luganda Parallel Text",
+      "amount": "2.5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "acholi-read-speech",
+      "language": "Acholi",
+      "languageSlug": "acholi",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Acholi Read Speech",
+      "amount": "60 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "acholi-spontaneous-speech",
+      "language": "Acholi",
+      "languageSlug": "acholi",
+      "region": "East & Central Africa",
+      "type": "spontaneous-speech",
+      "title": "Acholi Spontaneous Speech",
+      "amount": "80 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "acholi-monolingual-text",
+      "language": "Acholi",
+      "languageSlug": "acholi",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Acholi Monolingual Text",
+      "amount": "5M words",
+      "detail": "14M tokens (LLM-ready)"
+    },
+    {
+      "id": "acholi-parallel-text",
+      "language": "Acholi",
+      "languageSlug": "acholi",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Acholi Parallel Text",
+      "amount": "350K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "alur-read-speech",
+      "language": "Alur",
+      "languageSlug": "alur",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Alur Read Speech",
+      "amount": "35 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "alur-monolingual-text",
+      "language": "Alur",
+      "languageSlug": "alur",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Alur Monolingual Text",
+      "amount": "1M words",
+      "detail": "3M tokens (LLM-ready)"
+    },
+    {
+      "id": "alur-parallel-text",
+      "language": "Alur",
+      "languageSlug": "alur",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Alur Parallel Text",
+      "amount": "150K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "lingala-read-speech",
+      "language": "Lingala",
+      "languageSlug": "lingala",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Lingala Read Speech",
+      "amount": "65 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "lingala-spontaneous-speech",
+      "language": "Lingala",
+      "languageSlug": "lingala",
+      "region": "East & Central Africa",
+      "type": "spontaneous-speech",
+      "title": "Lingala Spontaneous Speech",
+      "amount": "80 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "lingala-monolingual-text",
+      "language": "Lingala",
+      "languageSlug": "lingala",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Lingala Monolingual Text",
+      "amount": "22M words",
+      "detail": "55M tokens (LLM-ready)"
+    },
+    {
+      "id": "lingala-parallel-text",
+      "language": "Lingala",
+      "languageSlug": "lingala",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Lingala Parallel Text",
+      "amount": "2.2M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "kikongo-read-speech",
+      "language": "Kikongo",
+      "languageSlug": "kikongo",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Kikongo Read Speech",
+      "amount": "35 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "kikongo-monolingual-text",
+      "language": "Kikongo",
+      "languageSlug": "kikongo",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Kikongo Monolingual Text",
+      "amount": "7M words",
+      "detail": "18M tokens (LLM-ready)"
+    },
+    {
+      "id": "kikongo-parallel-text",
+      "language": "Kikongo",
+      "languageSlug": "kikongo",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Kikongo Parallel Text",
+      "amount": "600K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "kituba-read-speech",
+      "language": "Kituba",
+      "languageSlug": "kituba",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Kituba Read Speech",
+      "amount": "35 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "kituba-monolingual-text",
+      "language": "Kituba",
+      "languageSlug": "kituba",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Kituba Monolingual Text",
+      "amount": "1.5M words",
+      "detail": "5M tokens (LLM-ready)"
+    },
+    {
+      "id": "kituba-parallel-text",
+      "language": "Kituba",
+      "languageSlug": "kituba",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Kituba Parallel Text",
+      "amount": "250K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "sango-read-speech",
+      "language": "Sango",
+      "languageSlug": "sango",
+      "region": "East & Central Africa",
+      "type": "read-speech",
+      "title": "Sango Read Speech",
+      "amount": "35 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "sango-monolingual-text",
+      "language": "Sango",
+      "languageSlug": "sango",
+      "region": "East & Central Africa",
+      "type": "monolingual-text",
+      "title": "Sango Monolingual Text",
+      "amount": "3M words",
+      "detail": "8M tokens (LLM-ready)"
+    },
+    {
+      "id": "sango-parallel-text",
+      "language": "Sango",
+      "languageSlug": "sango",
+      "region": "East & Central Africa",
+      "type": "parallel-text",
+      "title": "Sango Parallel Text",
+      "amount": "450K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "hausa-read-speech",
+      "language": "Hausa",
+      "languageSlug": "hausa",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Hausa Read Speech",
+      "amount": "400 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "hausa-spontaneous-speech",
+      "language": "Hausa",
+      "languageSlug": "hausa",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Hausa Spontaneous Speech",
+      "amount": "150 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "hausa-monolingual-text",
+      "language": "Hausa",
+      "languageSlug": "hausa",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Hausa Monolingual Text",
+      "amount": "350M words",
+      "detail": "700M tokens (LLM-ready)"
+    },
+    {
+      "id": "hausa-parallel-text",
+      "language": "Hausa",
+      "languageSlug": "hausa",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Hausa Parallel Text",
+      "amount": "9M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "yoruba-read-speech",
+      "language": "Yoruba",
+      "languageSlug": "yoruba",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Yoruba Read Speech",
+      "amount": "200 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "yoruba-spontaneous-speech",
+      "language": "Yoruba",
+      "languageSlug": "yoruba",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Yoruba Spontaneous Speech",
+      "amount": "150 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "yoruba-monolingual-text",
+      "language": "Yoruba",
+      "languageSlug": "yoruba",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Yoruba Monolingual Text",
+      "amount": "130M words",
+      "detail": "340M tokens (LLM-ready)"
+    },
+    {
+      "id": "yoruba-parallel-text",
+      "language": "Yoruba",
+      "languageSlug": "yoruba",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Yoruba Parallel Text",
+      "amount": "5.5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "igbo-read-speech",
+      "language": "Igbo",
+      "languageSlug": "igbo",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Igbo Read Speech",
+      "amount": "250 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "igbo-spontaneous-speech",
+      "language": "Igbo",
+      "languageSlug": "igbo",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Igbo Spontaneous Speech",
+      "amount": "150 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "igbo-monolingual-text",
+      "language": "Igbo",
+      "languageSlug": "igbo",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Igbo Monolingual Text",
+      "amount": "100M words",
+      "detail": "250M tokens (LLM-ready)"
+    },
+    {
+      "id": "igbo-parallel-text",
+      "language": "Igbo",
+      "languageSlug": "igbo",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Igbo Parallel Text",
+      "amount": "4.8M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "nigerian-pidgin-read-speech",
+      "language": "Nigerian Pidgin",
+      "languageSlug": "nigerian-pidgin",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Nigerian Pidgin Read Speech",
+      "amount": "40 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "nigerian-pidgin-spontaneous-speech",
+      "language": "Nigerian Pidgin",
+      "languageSlug": "nigerian-pidgin",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Nigerian Pidgin Spontaneous Speech",
+      "amount": "20 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "nigerian-pidgin-monolingual-text",
+      "language": "Nigerian Pidgin",
+      "languageSlug": "nigerian-pidgin",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Nigerian Pidgin Monolingual Text",
+      "amount": "20M words",
+      "detail": "40M tokens (LLM-ready)"
+    },
+    {
+      "id": "nigerian-pidgin-parallel-text",
+      "language": "Nigerian Pidgin",
+      "languageSlug": "nigerian-pidgin",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Nigerian Pidgin Parallel Text",
+      "amount": "500K pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "wolof-read-speech",
+      "language": "Wolof",
+      "languageSlug": "wolof",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Wolof Read Speech",
+      "amount": "60 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "wolof-spontaneous-speech",
+      "language": "Wolof",
+      "languageSlug": "wolof",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Wolof Spontaneous Speech",
+      "amount": "40 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "wolof-monolingual-text",
+      "language": "Wolof",
+      "languageSlug": "wolof",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Wolof Monolingual Text",
+      "amount": "22M words",
+      "detail": "55M tokens (LLM-ready)"
+    },
+    {
+      "id": "wolof-parallel-text",
+      "language": "Wolof",
+      "languageSlug": "wolof",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Wolof Parallel Text",
+      "amount": "1.5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "fulani-read-speech",
+      "language": "Fulani",
+      "languageSlug": "fulani",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Fulani Read Speech",
+      "amount": "70 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "fulani-spontaneous-speech",
+      "language": "Fulani",
+      "languageSlug": "fulani",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Fulani Spontaneous Speech",
+      "amount": "80 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "fulani-monolingual-text",
+      "language": "Fulani",
+      "languageSlug": "fulani",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Fulani Monolingual Text",
+      "amount": "16M words",
+      "detail": "45M tokens (LLM-ready)"
+    },
+    {
+      "id": "fulani-parallel-text",
+      "language": "Fulani",
+      "languageSlug": "fulani",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Fulani Parallel Text",
+      "amount": "1M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "amharic-read-speech",
+      "language": "Amharic",
+      "languageSlug": "amharic",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Amharic Read Speech",
+      "amount": "120 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "amharic-spontaneous-speech",
+      "language": "Amharic",
+      "languageSlug": "amharic",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Amharic Spontaneous Speech",
+      "amount": "15 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "amharic-monolingual-text",
+      "language": "Amharic",
+      "languageSlug": "amharic",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Amharic Monolingual Text",
+      "amount": "280M words",
+      "detail": "800M tokens (LLM-ready)"
+    },
+    {
+      "id": "amharic-parallel-text",
+      "language": "Amharic",
+      "languageSlug": "amharic",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Amharic Parallel Text",
+      "amount": "7M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "oromo-read-speech",
+      "language": "Oromo",
+      "languageSlug": "oromo",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Oromo Read Speech",
+      "amount": "55 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "oromo-monolingual-text",
+      "language": "Oromo",
+      "languageSlug": "oromo",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Oromo Monolingual Text",
+      "amount": "60M words",
+      "detail": "150M tokens (LLM-ready)"
+    },
+    {
+      "id": "oromo-parallel-text",
+      "language": "Oromo",
+      "languageSlug": "oromo",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Oromo Parallel Text",
+      "amount": "2.5M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "somali-read-speech",
+      "language": "Somali",
+      "languageSlug": "somali",
+      "region": "West Africa & the Horn",
+      "type": "read-speech",
+      "title": "Somali Read Speech",
+      "amount": "200 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "somali-spontaneous-speech",
+      "language": "Somali",
+      "languageSlug": "somali",
+      "region": "West Africa & the Horn",
+      "type": "spontaneous-speech",
+      "title": "Somali Spontaneous Speech",
+      "amount": "384 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "somali-monolingual-text",
+      "language": "Somali",
+      "languageSlug": "somali",
+      "region": "West Africa & the Horn",
+      "type": "monolingual-text",
+      "title": "Somali Monolingual Text",
+      "amount": "550M words",
+      "detail": "1.2B tokens (LLM-ready)"
+    },
+    {
+      "id": "somali-parallel-text",
+      "language": "Somali",
+      "languageSlug": "somali",
+      "region": "West Africa & the Horn",
+      "type": "parallel-text",
+      "title": "Somali Parallel Text",
+      "amount": "8M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "irish-read-speech",
+      "language": "Irish",
+      "languageSlug": "irish",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Irish Read Speech",
+      "amount": "60 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "irish-spontaneous-speech",
+      "language": "Irish",
+      "languageSlug": "irish",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Irish Spontaneous Speech",
+      "amount": "20 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "irish-monolingual-text",
+      "language": "Irish",
+      "languageSlug": "irish",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Irish Monolingual Text",
+      "amount": "600M words",
+      "detail": "1.1B tokens (LLM-ready)"
+    },
+    {
+      "id": "irish-parallel-text",
+      "language": "Irish",
+      "languageSlug": "irish",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Irish Parallel Text",
+      "amount": "25M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "maltese-read-speech",
+      "language": "Maltese",
+      "languageSlug": "maltese",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Maltese Read Speech",
+      "amount": "40 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "maltese-spontaneous-speech",
+      "language": "Maltese",
+      "languageSlug": "maltese",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Maltese Spontaneous Speech",
+      "amount": "15 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "maltese-monolingual-text",
+      "language": "Maltese",
+      "languageSlug": "maltese",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Maltese Monolingual Text",
+      "amount": "350M words",
+      "detail": "650M tokens (LLM-ready)"
+    },
+    {
+      "id": "maltese-parallel-text",
+      "language": "Maltese",
+      "languageSlug": "maltese",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Maltese Parallel Text",
+      "amount": "30M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "estonian-read-speech",
+      "language": "Estonian",
+      "languageSlug": "estonian",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Estonian Read Speech",
+      "amount": "300 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "estonian-spontaneous-speech",
+      "language": "Estonian",
+      "languageSlug": "estonian",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Estonian Spontaneous Speech",
+      "amount": "100 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "estonian-monolingual-text",
+      "language": "Estonian",
+      "languageSlug": "estonian",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Estonian Monolingual Text",
+      "amount": "5B words",
+      "detail": "8B tokens (LLM-ready)"
+    },
+    {
+      "id": "estonian-parallel-text",
+      "language": "Estonian",
+      "languageSlug": "estonian",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Estonian Parallel Text",
+      "amount": "70M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "latvian-read-speech",
+      "language": "Latvian",
+      "languageSlug": "latvian",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Latvian Read Speech",
+      "amount": "150 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "latvian-spontaneous-speech",
+      "language": "Latvian",
+      "languageSlug": "latvian",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Latvian Spontaneous Speech",
+      "amount": "40 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "latvian-monolingual-text",
+      "language": "Latvian",
+      "languageSlug": "latvian",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Latvian Monolingual Text",
+      "amount": "4.5B words",
+      "detail": "7.5B tokens (LLM-ready)"
+    },
+    {
+      "id": "latvian-parallel-text",
+      "language": "Latvian",
+      "languageSlug": "latvian",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Latvian Parallel Text",
+      "amount": "70M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "lithuanian-read-speech",
+      "language": "Lithuanian",
+      "languageSlug": "lithuanian",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Lithuanian Read Speech",
+      "amount": "150 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "lithuanian-spontaneous-speech",
+      "language": "Lithuanian",
+      "languageSlug": "lithuanian",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Lithuanian Spontaneous Speech",
+      "amount": "30 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "lithuanian-monolingual-text",
+      "language": "Lithuanian",
+      "languageSlug": "lithuanian",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Lithuanian Monolingual Text",
+      "amount": "6.5B words",
+      "detail": "10.5B tokens (LLM-ready)"
+    },
+    {
+      "id": "lithuanian-parallel-text",
+      "language": "Lithuanian",
+      "languageSlug": "lithuanian",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Lithuanian Parallel Text",
+      "amount": "80M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "slovenian-read-speech",
+      "language": "Slovenian",
+      "languageSlug": "slovenian",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Slovenian Read Speech",
+      "amount": "400 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "slovenian-spontaneous-speech",
+      "language": "Slovenian",
+      "languageSlug": "slovenian",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Slovenian Spontaneous Speech",
+      "amount": "150 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "slovenian-monolingual-text",
+      "language": "Slovenian",
+      "languageSlug": "slovenian",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Slovenian Monolingual Text",
+      "amount": "6B words",
+      "detail": "9.5B tokens (LLM-ready)"
+    },
+    {
+      "id": "slovenian-parallel-text",
+      "language": "Slovenian",
+      "languageSlug": "slovenian",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Slovenian Parallel Text",
+      "amount": "80M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "slovak-read-speech",
+      "language": "Slovak",
+      "languageSlug": "slovak",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Slovak Read Speech",
+      "amount": "150 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "slovak-spontaneous-speech",
+      "language": "Slovak",
+      "languageSlug": "slovak",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Slovak Spontaneous Speech",
+      "amount": "50 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "slovak-monolingual-text",
+      "language": "Slovak",
+      "languageSlug": "slovak",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Slovak Monolingual Text",
+      "amount": "10B words",
+      "detail": "15B tokens (LLM-ready)"
+    },
+    {
+      "id": "slovak-parallel-text",
+      "language": "Slovak",
+      "languageSlug": "slovak",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Slovak Parallel Text",
+      "amount": "95M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    },
+    {
+      "id": "croatian-read-speech",
+      "language": "Croatian",
+      "languageSlug": "croatian",
+      "region": "Under-served EU",
+      "type": "read-speech",
+      "title": "Croatian Read Speech",
+      "amount": "180 hours",
+      "detail": "Scripted, read-aloud recordings"
+    },
+    {
+      "id": "croatian-spontaneous-speech",
+      "language": "Croatian",
+      "languageSlug": "croatian",
+      "region": "Under-served EU",
+      "type": "spontaneous-speech",
+      "title": "Croatian Spontaneous Speech",
+      "amount": "80 hours",
+      "detail": "Natural, unscripted speech"
+    },
+    {
+      "id": "croatian-monolingual-text",
+      "language": "Croatian",
+      "languageSlug": "croatian",
+      "region": "Under-served EU",
+      "type": "monolingual-text",
+      "title": "Croatian Monolingual Text",
+      "amount": "12B words",
+      "detail": "18B tokens (LLM-ready)"
+    },
+    {
+      "id": "croatian-parallel-text",
+      "language": "Croatian",
+      "languageSlug": "croatian",
+      "region": "Under-served EU",
+      "type": "parallel-text",
+      "title": "Croatian Parallel Text",
+      "amount": "100M pairs",
+      "detail": "Aligned sentence pairs for translation"
+    }
+  ]
+}

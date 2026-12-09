@@ -23,11 +23,11 @@ body{margin:0}
 <a href="{{link.href}}" style="color: #0E3A33; text-decoration: none; padding: 6px 0; border-bottom: 2px solid {{link.border}}; font-weight: {{link.weight}}">{{link.label}}</a>
 </sc-for>
 </div>
-<a href="Api.dc.html" style="border: 1.5px solid #0E3A33; padding: 11px 22px; font-weight: 600; font-size: 16px; color: #0E3A33; text-decoration: none">Talk to us</a>
+<a href="DataCatalog.dc.html#contact" style="border: 1.5px solid #0E3A33; padding: 11px 22px; font-weight: 600; font-size: 16px; color: #0E3A33; text-decoration: none">Talk to us</a>
 </nav>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","default":"home","options":["home","platform","agents","data","api","about","trust"]},"$preview":{"width":1440,"height":90}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","default":"home","options":["home","platform","agents","data","about","trust"]},"$preview":{"width":1440,"height":90}}'>
 class Component extends DCLogic {
 renderVals() {
 const active = this.props.active ?? 'home';
@@ -35,8 +35,7 @@ const items = [
 ['home', 'Home', 'Main.dc.html'],
 ['platform', 'Platform', 'Platform.dc.html'],
 ['agents', 'Native AI Agents', 'Agents.dc.html'],
-['data', 'Data Catalog', 'DataCatalog.dc.html'],
-['api', 'Data API & Pricing', 'Api.dc.html'],
+['data', 'Data & API', 'DataCatalog.dc.html'],
 ['about', 'About', 'About.dc.html'],
 ['trust', 'Trust & Security', 'Trust.dc.html']
 ];

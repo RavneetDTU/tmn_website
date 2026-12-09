@@ -1,7 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 
-export type NavId = "home" | "platform" | "agents" | "data" | "api" | "about" | "trust";
+export type NavId = "home" | "platform" | "agents" | "data" | "about" | "trust";
 
 interface Props {
   active?: NavId | "none";
@@ -13,8 +13,7 @@ const links: { id: NavId; label: string; href: string }[] = [
   { id: "home", label: "Home", href: "/" },
   { id: "platform", label: "Platform", href: "/platform" },
   { id: "agents", label: "Native AI Agents", href: "/ai-agents" },
-  { id: "data", label: "Data Catalog", href: "/data-catalog" },
-  { id: "api", label: "Data API & Pricing", href: "/data-api" },
+  { id: "data", label: "Data & API", href: "/data-api" },
   { id: "about", label: "About", href: "/about" },
   { id: "trust", label: "Trust & Security", href: "/trust" },
 ];
@@ -237,6 +236,16 @@ const links: { id: NavId; label: string; href: string }[] = [
   .is-open .nav-toggle-icon::after {
     top: 0;
     transform: rotate(-45deg);
+  }
+
+  @media (min-width: 960px) and (max-width: 1120px) {
+    .nav {
+      gap: 12px 14px;
+    }
+
+    .nav-links {
+      gap: 8px 14px;
+    }
   }
 
   @media (max-width: 959px) {

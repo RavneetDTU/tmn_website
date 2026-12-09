@@ -81,7 +81,7 @@ export function initContactForm() {
       });
       if (!response.ok) throw new Error("Request failed");
       form.reset();
-      setStatus("Message sent. We will reply within [1 business day].", "success");
+      setStatus("Message sent. We will reply within 1 business day.", "success");
     } catch {
       setStatus("Could not send your message. Please try again.", "error");
     } finally {
@@ -89,5 +89,29 @@ export function initContactForm() {
     }
   });
 }
+
+function applyPrefill(trigger) {
+  const form = document.querySelector("[data-contact-form]");
+  if (!(form instanceof HTMLFormElement)) return;
+
+  const interest = trigger.getAttribute("data-interest");
+  const message = trigger.getAttribute("data-message");
+  if (interest) {
+    const field = form.elements.namedItem("interest");
+    if (field instanceof HTMLSelectElement) field.value = interest;
+  }
+  if (message != null) {
+    const field = form.elements.namedItem("message");
+    if (field instanceof HTMLTextAreaElement) field.value = message;
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const trigger = target.closest("[data-prefill]");
+  if (!(trigger instanceof HTMLElement)) return;
+  applyPrefill(trigger);
+});
 
 initContactForm();

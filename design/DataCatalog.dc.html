@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Data Catalog</title>
+<title>Data and API</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&amp;family=DM+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBFAF6}
 a{color:#0E3A33;text-decoration:none}a:hover{color:#00805C}
@@ -18,128 +18,201 @@ input::placeholder{color:#5E7671}
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #0E3A33; background: #FBFAF6">
 <dc-import name="Nav" active="data" hint-size="100%,80px"></dc-import>
 
-<section style="background: linear-gradient(180deg, #CFF7EA 0%, #FBFAF6 100%)">
-<div style="max-width: 1280px; margin: 0 auto; padding: 80px 40px 60px">
-<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: clamp(44px, 5.5vw, 72px); letter-spacing: -0.02em">Data Catalog</h1>
-<p style="margin: 20px 0 0; font-size: 21px; line-height: 1.5; max-width: 820px; color: #3D5752">Ready-to-license speech and text datasets in African languages. Collected from native speakers. Checked by language experts.</p>
+<!-- HERO -->
+<section style="background: linear-gradient(180deg, #01dca1 0%, #CFF7EA 45%, #FBFAF6 100%)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 120px 40px 70px">
+<p style="margin: 0; display: flex; align-items: center; gap: 16px; font-size: 15px; letter-spacing: 0.2em; font-weight: 600"><span style="width: 44px; height: 4px; background: #0E3A33"></span>DATA &amp; API</p>
+<h1 style="margin: 22px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.03em; max-width: 1000px">Language data and models, ready to use.</h1>
+<p style="margin: 28px 0 0; font-size: 22px; line-height: 1.5; max-width: 760px">Speech and text data in 41 languages. License a dataset, order custom data, or call our models through one API.</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#catalog" style="background: #0E3A33; color: #FFFFFF; padding: 17px 30px; font-weight: 600; font-size: 17px">Browse the catalog</a>
+<a href="#contact" style="border: 1.5px solid #0E3A33; padding: 16px 28px; font-weight: 600; font-size: 17px">Get API access</a>
+</div>
 </div>
 </section>
 
-<section style="border-top: 1px solid #0E3A33">
-<div style="max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap">
+<!-- STATS -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 40px">
+<div style="border-top: 1px solid #9BEFD6; padding-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 30px; text-align: center">
+<div><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 60px; line-height: 1">41</p><div style="width: 120px; height: 4px; background: #01dca1; margin: 16px auto"></div><p style="margin: 0; font-size: 18px; color: #3D5752">languages</p></div>
+<div><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 60px; line-height: 1">4</p><div style="width: 120px; height: 4px; background: #01dca1; margin: 16px auto"></div><p style="margin: 0; font-size: 18px; color: #3D5752">data types</p></div>
+<div><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 60px; line-height: 1">154</p><div style="width: 120px; height: 4px; background: #01dca1; margin: 16px auto"></div><p style="margin: 0; font-size: 18px; color: #3D5752">datasets</p></div>
+<div><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 60px; line-height: 1">4</p><div style="width: 120px; height: 4px; background: #01dca1; margin: 16px auto"></div><p style="margin: 0; font-size: 18px; color: #3D5752">regions</p></div>
+</div>
+</section>
 
-<aside style="flex: 1 1 280px; max-width: 100%; box-sizing: border-box; padding: 50px 40px; border-right: 1px solid #0E3A33">
-<p style="margin: 0; font-size: 20px">{{count}} Results</p>
-<p style="margin: 44px 0 18px; font-size: 15px; letter-spacing: 0.22em; font-weight: 600">TYPE</p>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{typeOptions}}" as="opt" hint-placeholder-count="5">
-<button type="button" onClick="{{opt.pick}}" style="display: flex; align-items: center; gap: 16px; min-height: 44px; background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; font-size: 18px; color: #0E3A33; text-align: left">
-<span style="width: 22px; height: 22px; border: 1.5px solid #0E3A33; background: {{opt.boxBg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-<sc-if value="{{opt.checked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="#0E3A33" stroke-width="2.2"><path d="M2 7.5l3.2 3L12 3.5"></path></svg></sc-if>
-</span>{{opt.label}}</button>
+<!-- CATALOG -->
+<section id="catalog" style="max-width: 1280px; margin: 0 auto; padding: 60px 40px 40px">
+<p style="margin: 0; display: flex; align-items: center; gap: 16px; font-size: 15px; letter-spacing: 0.2em; font-weight: 600"><span style="width: 44px; height: 4px; background: #01dca1"></span>DATA CATALOG</p>
+<h2 style="margin: 18px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px)">Find your dataset</h2>
+
+<p style="margin: 40px 0 14px; font-size: 14px; letter-spacing: 0.18em; font-weight: 600">1. DATA TYPE</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{typeOptions}}" as="o" hint-placeholder-count="5">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="cursor: pointer; font-family: inherit; font-size: 17px; font-weight: 600; color: {{o.fg}}; background: {{o.bg}}; border: 1.5px solid #0E3A33; padding: 12px 20px; display: flex; align-items: center; gap: 10px">{{o.label}}<span style="font-size: 14px; font-weight: 500; opacity: 0.8">{{o.count}}</span></button>
 </sc-for>
 </div>
-<p style="margin: 44px 0 18px; font-size: 15px; letter-spacing: 0.22em; font-weight: 600">LANGUAGE</p>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{langOptions}}" as="opt" hint-placeholder-count="8">
-<button type="button" onClick="{{opt.pick}}" style="display: flex; align-items: center; gap: 16px; min-height: 44px; background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; font-size: 18px; color: #0E3A33; text-align: left">
-<span style="width: 22px; height: 22px; border: 1.5px solid #0E3A33; background: {{opt.boxBg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-<sc-if value="{{opt.checked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="#0E3A33" stroke-width="2.2"><path d="M2 7.5l3.2 3L12 3.5"></path></svg></sc-if>
-</span>{{opt.label}}</button>
-</sc-for>
-</div>
-</aside>
 
-<div style="flex: 999 1 560px; min-width: 0; padding: 50px 40px 80px">
-<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
-<label style="flex: 0 1 560px; display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid #0E3A33; padding: 10px 4px">
-<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0E3A33" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
-<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search datasets</span>
-<input type="text" value="{{q}}" onChange="{{onSearch}}" placeholder="Search by language, domain or type" style="flex: 1; min-width: 0; border: none; background: transparent; font-family: inherit; font-size: 19px; color: #0E3A33; outline: none; padding: 4px 0">
+<p style="margin: 30px 0 14px; font-size: 14px; letter-spacing: 0.18em; font-weight: 600">2. LANGUAGE</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<label style="flex: 0 1 360px; display: flex; flex-direction: column; gap: 6px">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Language</span>
+<select value="{{lang}}" onChange="{{onLang}}" style="font-family: inherit; font-size: 18px; padding: 14px 16px; border: 1.5px solid #0E3A33; background: #FFFFFF; color: #0E3A33">
+<option value="All">All 41 languages</option>
+<sc-for list="{{langGroups}}" as="g" hint-placeholder-count="4">
+<optgroup label="{{g.name}}">
+<sc-for list="{{g.langs}}" as="l" hint-placeholder-count="3"><option value="{{l}}">{{l}}</option></sc-for>
+</optgroup>
+</sc-for>
+</select>
 </label>
-<p style="margin: 0; font-size: 17px">Sort by: <strong style="font-weight: 600">Default</strong></p>
+<p style="margin: 0; font-size: 18px"><strong style="font-weight: 600">{{count}}</strong> datasets</p>
+<sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{reset}}" style="background: none; border: none; padding: 8px 0; font-family: inherit; font-size: 16px; font-weight: 600; color: #00805C; cursor: pointer; text-decoration: underline">Clear filters</button></sc-if>
 </div>
 
-<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); border-top: 1px solid #0E3A33; border-left: 1px solid #0E3A33">
-<sc-for list="{{datasets}}" as="d" hint-placeholder-count="6">
-<div style="min-height: 280px; box-sizing: border-box; padding: 44px 40px 36px; border-right: 1px solid #0E3A33; border-bottom: 1px solid #0E3A33; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; background: {{d.bg}}">
-<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.25">{{d.title}}</h2>
-<div>
-<p style="margin: 0; font-size: 17px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span>{{d.size}}</span><span style="color: #8AA39C">|</span><span>{{d.lang}}</span><span style="color: #8AA39C">|</span><span>{{d.type}}</span></p>
-<a href="Api.dc.html" style="display: inline-block; margin-top: 18px; font-size: 16px; font-weight: 600; color: #00805C">Request a sample ↗</a>
-</div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); border-top: 1px solid #0E3A33; border-left: 1px solid #0E3A33">
+<sc-for list="{{shown}}" as="d" hint-placeholder-count="6">
+<div style="min-height: 250px; box-sizing: border-box; padding: 34px 32px 28px; border-right: 1px solid #0E3A33; border-bottom: 1px solid #0E3A33; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.16em; font-weight: 600; color: #00805C"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{d.dot}}"></span>{{d.typeLabel}}</p>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 27px; line-height: 1.2">{{d.title}}</h3>
+<p style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; line-height: 1.1">{{d.amount}}</p>
+<p style="margin: 0; font-size: 16px; color: #3D5752; flex-grow: 1">{{d.sub}}</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #D5DDD9"><span style="font-size: 15px; color: #3D5752">{{d.region}}</span><a href="#contact" style="font-size: 15px; font-weight: 600; color: #00805C">Request a sample ↗</a></div>
 </div>
 </sc-for>
 </div>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p style="margin: 30px 0 0; font-size: 19px">No datasets match. Try another data type or language.</p></sc-if>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 30px; text-align: center"><button type="button" onClick="{{more}}" style="font-family: inherit; font-size: 17px; font-weight: 600; color: #0E3A33; background: none; border: 1.5px solid #0E3A33; padding: 14px 30px; cursor: pointer">Show more ({{remaining}} left)</button></div></sc-if>
+</section>
 
-<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 40px 0">
-<p style="margin: 0; font-size: 20px">No datasets match these filters.</p>
-<button type="button" onClick="{{reset}}" style="margin-top: 16px; background: none; border: 1.5px solid #0E3A33; padding: 12px 22px; font-family: inherit; font-size: 16px; font-weight: 600; color: #0E3A33; cursor: pointer">Clear filters</button>
+<!-- CUSTOM DATA -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 50px 40px">
+<div style="padding: 44px; background: linear-gradient(160deg, #E3FAF2, #FBFAF6); border: 1px solid #D5DDD9; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+<div style="flex: 1 1 520px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.15">Need conversational speech?</h2>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: #3D5752">Dual-channel conversational speech is the biggest gap in these languages. We collect it on demand, for any language and domain, through our contributor community.</p>
 </div>
-</sc-if>
-
-<div style="margin-top: 56px; padding: 44px; background: linear-gradient(160deg, #E3FAF2, #FBFAF6); border: 1px solid #D5DDD9; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
-<div style="flex: 1 1 420px">
-<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 34px">Can't find your language?</h2>
-<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: #3D5752">We collect custom data in any African language, for any domain, through our contributor community.</p>
-</div>
-<a href="Api.dc.html" style="border: 1.5px solid #0E3A33; padding: 15px 28px; font-weight: 600; font-size: 17px">Request custom data</a>
-</div>
-</div>
-
+<a href="#contact" style="border: 1.5px solid #0E3A33; padding: 15px 28px; font-weight: 600; font-size: 17px">Request custom data</a>
 </div>
 </section>
 
-<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+<!-- API -->
+<section id="api" style="max-width: 1280px; margin: 0 auto; padding: 60px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: clamp(36px, 4vw, 54px); line-height: 1.1">Start in minutes</h2>
+<a href="#contact" style="background: #0E3A33; color: #FFFFFF; padding: 16px 28px; font-weight: 600; font-size: 17px">Request access to APIs and docs</a>
+</div>
+<div style="margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px">
+<div style="padding: 30px; border: 1px solid #D5DDD9; background: #FFFFFF"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 400; color: #00805C">/translate</p><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #3D5752">Text translation between African languages and English</p></div>
+<div style="padding: 30px; border: 1px solid #D5DDD9; background: #FFFFFF"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 400; color: #00805C">/chat</p><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #3D5752">Our fine-tuned LLM, in local languages</p></div>
+<div style="padding: 30px; border: 1px solid #D5DDD9; background: #FFFFFF"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 400; color: #00805C">/speech</p><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #3D5752">Speech-to-text and text-to-speech</p></div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="max-width: 1280px; margin: 0 auto; padding: 70px 40px">
+<p style="margin: 0; display: flex; align-items: center; gap: 16px; font-size: 15px; letter-spacing: 0.2em; font-weight: 600"><span style="width: 44px; height: 4px; background: #01dca1"></span>PRICING</p>
+<h2 style="margin: 18px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 58px)">Simple plans for AI agents</h2>
+<p style="margin: 14px 0 0; font-size: 19px; color: #3D5752">All prices in USD. Extra call minutes $0.08 each.</p>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); border: 1px solid #D5DDD9">
+<div style="padding: 40px; border: 1px solid #D5DDD9; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h3 style="margin: 0; font-size: 26px; font-weight: 500">Starter</h3></div>
+<p style="margin: 0; font-size: 17px; color: #3D5752">For one location or a small team</p>
+<p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1">$39<span style="font-family: 'DM Sans', sans-serif; font-size: 17px; color: #3D5752"> /month</span></p>
+<ul style="margin: 14px 0 0; padding-left: 20px; font-size: 17px; line-height: 1.7; color: #3D5752; flex-grow: 1"><li>500 call minutes</li><li>5,000 chat messages</li><li>1 channel</li><li>2 languages</li></ul>
+<a href="#contact" style="margin-top: 14px; text-align: center; border: 1.5px solid #0E3A33; padding: 14px; font-weight: 600; font-size: 17px">Get started</a>
+</div>
+<div style="padding: 40px; border: 2px solid #0E3A33; background: linear-gradient(160deg, #E3FAF2, #FBFAF6); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h3 style="margin: 0; font-size: 26px; font-weight: 500">Growth</h3><span style="background: #01dca1; padding: 5px 12px; font-size: 13px; font-weight: 600">Most popular</span></div>
+<p style="margin: 0; font-size: 17px; color: #3D5752">For growing businesses</p>
+<p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1">$225<span style="font-family: 'DM Sans', sans-serif; font-size: 17px; color: #3D5752"> /month</span></p>
+<ul style="margin: 14px 0 0; padding-left: 20px; font-size: 17px; line-height: 1.7; color: #3D5752; flex-grow: 1"><li>2,000 call minutes</li><li>20,000 chat messages</li><li>Phone, WhatsApp and web</li><li>5 languages</li><li>WhatsApp marketing</li></ul>
+<a href="#contact" style="margin-top: 14px; text-align: center; background: #0E3A33; color: #FFFFFF; padding: 15px; font-weight: 600; font-size: 17px">Get started</a>
+</div>
+<div style="padding: 40px; border: 1px solid #D5DDD9; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h3 style="margin: 0; font-size: 26px; font-weight: 500">Scale</h3></div>
+<p style="margin: 0; font-size: 17px; color: #3D5752">For busy teams and call centres</p>
+<p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1">$450<span style="font-family: 'DM Sans', sans-serif; font-size: 17px; color: #3D5752"> /month</span></p>
+<ul style="margin: 14px 0 0; padding-left: 20px; font-size: 17px; line-height: 1.7; color: #3D5752; flex-grow: 1"><li>4,000 call minutes</li><li>50,000 chat messages</li><li>Phone, WhatsApp and web</li><li>10 languages</li><li>CRM and booking integrations</li></ul>
+<a href="#contact" style="margin-top: 14px; text-align: center; border: 1.5px solid #0E3A33; padding: 14px; font-weight: 600; font-size: 17px">Get started</a>
+</div>
+</div>
+<div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); border: 1px solid #D5DDD9">
+<div style="padding: 34px 40px; border: 1px solid #D5DDD9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px"><div><h3 style="margin: 0; font-size: 22px; font-weight: 500">Enterprise</h3><p style="margin: 6px 0 0; font-size: 16px; color: #3D5752">10,000+ call minutes a month</p></div><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px">$0.07 <span style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: #3D5752">/ minute</span></p></div>
+<div style="padding: 34px 40px; border: 1px solid #D5DDD9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px"><div><h3 style="margin: 0; font-size: 22px; font-weight: 500">Model API</h3><p style="margin: 6px 0 0; font-size: 16px; color: #3D5752">Pay as you go · up to 500 characters per request</p></div><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px">$6 <span style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: #3D5752">/ 1K requests</span></p></div>
+<div style="padding: 34px 40px; border: 1px solid #D5DDD9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px"><div><h3 style="margin: 0; font-size: 22px; font-weight: 500">Datasets &amp; custom data</h3><p style="margin: 6px 0 0; font-size: 16px; color: #3D5752">Priced by language, type and size</p></div><a href="#contact" style="font-weight: 600; font-size: 17px">Get a quote ↗</a></div>
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" style="background: linear-gradient(180deg, #FBFAF6 0%, #CFF7EA 100%); padding: 90px 40px 110px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 60px">
+<div style="flex: 1 1 380px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">Talk to sales</h2>
+<p style="margin: 22px 0 0; font-size: 20px; line-height: 1.55">Tell us what you need. We reply within 1 business day.</p>
+</div>
+<form style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 22px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Full name<input type="text" style="font-family: inherit; font-size: 17px; padding: 14px; border: 1px solid #0E3A33; background: #FFFFFF; color: #0E3A33"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Work email<input type="email" style="font-family: inherit; font-size: 17px; padding: 14px; border: 1px solid #0E3A33; background: #FFFFFF; color: #0E3A33"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Company<input type="text" style="font-family: inherit; font-size: 17px; padding: 14px; border: 1px solid #0E3A33; background: #FFFFFF; color: #0E3A33"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">I'm interested in<select style="font-family: inherit; font-size: 17px; padding: 14px; border: 1px solid #0E3A33; background: #FFFFFF; color: #0E3A33"><option>Native AI agents</option><option>Datasets</option><option>Custom data collection</option><option>Model API</option></select></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Message<textarea rows="4" style="font-family: inherit; font-size: 17px; padding: 14px; border: 1px solid #0E3A33; background: #FFFFFF; color: #0E3A33; resize: vertical"></textarea></label>
+<button type="button" style="grid-column: 1 / -1; justify-self: start; background: #0E3A33; color: #FFFFFF; border: none; padding: 17px 34px; font-family: inherit; font-weight: 600; font-size: 17px; cursor: pointer">Send message</button>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,360px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { type: 'All', lang: 'All', q: '' };
+this.state = { type: 'all', lang: 'All', limit: 12 };
 }
 renderVals() {
-const s = this.state;
-const data = [
-{ title: 'isiZulu General Conversations', lang: 'isiZulu', type: 'Conversational', size: '[X] hours' },
-{ title: 'Afrikaans General Conversations', lang: 'Afrikaans', type: 'Conversational', size: '[X] hours' },
-{ title: 'isiZulu Read Speech', lang: 'isiZulu', type: 'Read Speech', size: '[X] hours' },
-{ title: 'Afrikaans Read Speech', lang: 'Afrikaans', type: 'Read Speech', size: '[X] hours' },
-{ title: 'isiZulu–English Parallel Text', lang: 'isiZulu', type: 'Parallel Text', size: '[X] sentence pairs' },
-{ title: 'Afrikaans–English Parallel Text', lang: 'Afrikaans', type: 'Parallel Text', size: '[X] sentence pairs' },
-{ title: 'South African English Voice Commands', lang: 'English (SA)', type: 'Voice Commands', size: '[X] hours' },
-{ title: 'African French General Conversations', lang: 'French', type: 'Conversational', size: '[X] hours' },
-{ title: 'Portuguese General Conversations', lang: 'Portuguese', type: 'Conversational', size: '[X] hours' },
-{ title: 'Arabic Read Speech', lang: 'Arabic', type: 'Read Speech', size: '[X] hours' },
-{ title: 'Hospitality Menu Translations', lang: 'Multilingual', type: 'Parallel Text', size: '[X] menu items' },
-{ title: 'isiZulu Healthcare Conversations', lang: 'isiZulu', type: 'Conversational', size: '[X] hours' }
+const regions = ["Southern Africa", "East & Central Africa", "West Africa & the Horn", "Under-served EU"];
+const L = [["Zulu", 0, "120M", "300M", "6M", "660", "250"], ["Xhosa", 0, "90M", "230M", "5M", "670", "250"], ["Afrikaans", 0, "2.5B", "4B", "18M", "160", "15"], ["Sesotho", 0, "45M", "110M", "3M", "620", "250"], ["Setswana", 0, "50M", "125M", "3.5M", "610", "250"], ["Sepedi", 0, "40M", "100M", "2.8M", "185", "10"], ["Siswati", 0, "15M", "40M", "1.1M", "300", ""], ["Tshivenda", 0, "12M", "35M", "950K", "450", "125"], ["Xitsonga", 0, "20M", "55M", "2M", "640", "250"], ["Southern Ndebele", 0, "10M", "28M", "650K", "460", "125"], ["Shona", 0, "70M", "170M", "4.5M", "80", "100"], ["Ndau", 0, "1M", "3M", "180K", "35", ""], ["Chichewa", 0, "50M", "120M", "3.5M", "55", ""], ["Bemba", 0, "15M", "40M", "1.3M", "50", ""], ["Swahili", 1, "1.2B", "2.2B", "18M", "1,200", "150"], ["Kinyarwanda", 1, "180M", "420M", "6M", "2,400", "50"], ["Kirundi", 1, "25M", "65M", "1.8M", "40", ""], ["Luganda", 1, "40M", "100M", "2.5M", "350", "100"], ["Acholi", 1, "5M", "14M", "350K", "60", "80"], ["Alur", 1, "1M", "3M", "150K", "35", ""], ["Lingala", 1, "22M", "55M", "2.2M", "65", "80"], ["Kikongo", 1, "7M", "18M", "600K", "35", ""], ["Kituba", 1, "1.5M", "5M", "250K", "35", ""], ["Sango", 1, "3M", "8M", "450K", "35", ""], ["Hausa", 2, "350M", "700M", "9M", "400", "150"], ["Yoruba", 2, "130M", "340M", "5.5M", "200", "150"], ["Igbo", 2, "100M", "250M", "4.8M", "250", "150"], ["Nigerian Pidgin", 2, "20M", "40M", "500K", "40", "20"], ["Wolof", 2, "22M", "55M", "1.5M", "60", "40"], ["Fulani", 2, "16M", "45M", "1M", "70", "80"], ["Amharic", 2, "280M", "800M", "7M", "120", "15"], ["Oromo", 2, "60M", "150M", "2.5M", "55", ""], ["Somali", 2, "550M", "1.2B", "8M", "200", "384"], ["Irish", 3, "600M", "1.1B", "25M", "60", "20"], ["Maltese", 3, "350M", "650M", "30M", "40", "15"], ["Estonian", 3, "5B", "8B", "70M", "300", "100"], ["Latvian", 3, "4.5B", "7.5B", "70M", "150", "40"], ["Lithuanian", 3, "6.5B", "10.5B", "80M", "150", "30"], ["Slovenian", 3, "6B", "9.5B", "80M", "400", "150"], ["Slovak", 3, "10B", "15B", "95M", "150", "50"], ["Croatian", 3, "12B", "18B", "100M", "180", "80"]];
+const types = [
+['all', 'All data'],
+['read', 'Read speech', '#01dca1'],
+['spont', 'Spontaneous speech', '#3CC2D1'],
+['mono', 'Monolingual text', '#1F66C4'],
+['par', 'Parallel text', '#6253D6']
 ];
-const types = ['All', 'Conversational', 'Read Speech', 'Voice Commands', 'Parallel Text'];
-const langs = ['All', 'isiZulu', 'Afrikaans', 'English (SA)', 'French', 'Portuguese', 'Arabic', 'Multilingual'];
-const q = (s.q || '').trim().toLowerCase();
-const filtered = data.filter((d) =>
-(s.type === 'All' || d.type === s.type) &&
-(s.lang === 'All' || d.lang === s.lang) &&
-(!q || (d.title + ' ' + d.lang + ' ' + d.type).toLowerCase().indexOf(q) !== -1)
-);
-const datasets = filtered.map((d, i) => ({ ...d, bg: i === 1 ? 'linear-gradient(160deg, #E3FAF2, #FBFAF6)' : 'transparent' }));
-const typeOptions = types.map((t) => ({
-label: t, checked: s.type === t, boxBg: s.type === t ? '#01dca1' : 'transparent',
-pick: () => this.setState({ type: t })
-}));
-const langOptions = langs.map((l) => ({
-label: l === 'All' ? 'All languages' : l, checked: s.lang === l, boxBg: s.lang === l ? '#01dca1' : 'transparent',
-pick: () => this.setState({ lang: l })
-}));
+const all = [];
+L.forEach((l) => {
+const [name, r, words, tokens, pairs, read, spont] = l;
+const base = { lang: name, region: regions[r] };
+if (read) all.push({ ...base, type: 'read', title: name + ' Read Speech', amount: read + ' hours', sub: 'Scripted, read-aloud recordings' });
+if (spont) all.push({ ...base, type: 'spont', title: name + ' Spontaneous Speech', amount: spont + ' hours', sub: 'Natural, unscripted speech' });
+all.push({ ...base, type: 'mono', title: name + ' Monolingual Text', amount: words + ' words', sub: tokens + ' tokens (LLM-ready)' });
+all.push({ ...base, type: 'par', title: name + ' Parallel Text', amount: pairs + ' pairs', sub: 'Aligned sentence pairs for translation' });
+});
+const s = this.state;
+const tmeta = {}; types.forEach((t) => { tmeta[t[0]] = t; });
+const byLang = all.filter((d) => s.lang === 'All' || d.lang === s.lang);
+const filtered = byLang.filter((d) => s.type === 'all' || d.type === s.type);
+const typeOptions = types.map((t) => {
+const on = s.type === t[0];
+const n = t[0] === 'all' ? byLang.length : byLang.filter((d) => d.type === t[0]).length;
+return { label: t[1], count: String(n), on: on, bg: on ? '#0E3A33' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E3A33', pick: () => this.setState({ type: t[0], limit: 12 }) };
+});
+const langGroups = regions.map((name, i) => ({ name: name, langs: L.filter((l) => l[1] === i).map((l) => l[0]) }));
+const shown = filtered.slice(0, s.limit).map((d) => ({ ...d, typeLabel: tmeta[d.type][1].toUpperCase(), dot: tmeta[d.type][2] }));
 return {
-datasets, typeOptions, langOptions,
-count: filtered.length,
+typeOptions, langGroups, shown,
+lang: s.lang,
+onLang: (e) => this.setState({ lang: e.target.value, limit: 12 }),
+count: String(filtered.length),
+filtered: s.type !== 'all' || s.lang !== 'All',
+reset: () => this.setState({ type: 'all', lang: 'All', limit: 12 }),
 noResults: filtered.length === 0,
-q: s.q,
-onSearch: (e) => this.setState({ q: e.target.value }),
-reset: () => this.setState({ type: 'All', lang: 'All', q: '' })
+hasMore: filtered.length > s.limit,
+remaining: String(Math.max(0, filtered.length - s.limit)),
+more: () => this.setState({ limit: s.limit + 12 })
 };
 }
 }

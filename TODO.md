@@ -20,17 +20,6 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 - Third demo title: `[Language] · Online order on WhatsApp`
 - Eyebrow: `GO LIVE IN [X] DAYS`
 
-### Data Catalog (`/data-catalog`)
-- Dataset sizes: `[X] hours`, `[X] sentence pairs`, `[X] menu items` on every card
-
-### Data API & Pricing (`/data-api`)
-- Starter and Growth prices: `[Price] /month`
-- Starter and Growth usage: `[X] minutes or chats`
-- Model API: `[Price] / 1K requests`
-- Contact: `We reply within [1 business day].`
-- API: `/speech` · speech in and out `[confirm]`
-- Example response: `[isiZulu output]`
-
 ### About (`/about`)
 - Ryan Lloyd bio: `[Two-line story: background and what he leads at TMN.]`
 - Stephan Lagesse bio: `[Two-line story: background and what he leads at TMN.]`
