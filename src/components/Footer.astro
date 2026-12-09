@@ -1,5 +1,6 @@
 ---
 import Logo from "./Logo.astro";
+import { legalEmail } from "../lib/legal";
 
 const columns = [
   {
@@ -31,6 +32,10 @@ const columns = [
       { label: "Trust & Security", href: "/trust" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
+      { label: "Google API Data", href: "/trust#google-api" },
+      { label: "WhatsApp & Meta", href: "/trust#whatsapp" },
+      { label: "Contributor Terms", href: "/trust#contributors" },
+      { label: "Data Deletion", href: "/data-deletion" },
     ],
   },
 ];
@@ -59,7 +64,7 @@ const columns = [
   </div>
   <div class="footer-bar">
     <span>© 2026 TranslateMe Network. All rights reserved.</span>
-    <span>[Company address] · [Contact email]</span>
+    <a href={`mailto:${legalEmail}`}>{legalEmail}</a>
   </div>
 </footer>
 
@@ -153,7 +158,20 @@ const columns = [
     flex-wrap: wrap;
     gap: 24px;
     justify-content: space-between;
+    align-items: center;
     font-size: 15px;
     color: var(--ink-soft);
+  }
+
+  .footer-bar a {
+    color: inherit;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footer-bar a:hover {
+    color: var(--accent-ink);
   }
 </style>

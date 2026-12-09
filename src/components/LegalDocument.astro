@@ -1,0 +1,136 @@
+---
+import type { LegalDoc } from "../lib/legal";
+
+interface Props {
+  doc: LegalDoc;
+  email: string;
+}
+
+const { doc, email } = Astro.props;
+---
+
+<article
+  id={doc.id}
+  class="panel"
+  data-legal-doc={doc.id}
+  aria-labelledby={`tab-${doc.id}`}
+>
+  <div class="aside">
+    <h3>{doc.title}</h3>
+    <p class="intro">{doc.intro}</p>
+    <p class="ask">
+      Questions? <a href={`mailto:${email}`}>{email}</a>
+    </p>
+  </div>
+  <div class="body">
+    {
+      doc.sections.map((section) => (
+        <div class="block">
+          <h4>{section.h}</h4>
+          <ul>
+            {section.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  .panel {
+    margin-top: 30px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  }
+
+  .panel[hidden] {
+    display: none !important;
+  }
+
+  .aside {
+    padding: 48px;
+    background: linear-gradient(160deg, #e3faf2, #ffffff 70%);
+    border-right: 1px solid var(--line);
+  }
+
+  .aside h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 42px);
+    line-height: 1.1;
+  }
+
+  .intro {
+    margin: 22px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .ask {
+    margin: 28px 0 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .ask a {
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .ask a:hover {
+    color: var(--accent-ink);
+  }
+
+  .body {
+    padding: 48px;
+    min-width: 0;
+  }
+
+  .block {
+    padding: 0 0 26px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #e6ece9;
+  }
+
+  .block h4 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  .block ul {
+    margin: 12px 0 0;
+    padding-left: 22px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .block li {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 860px) {
+    .panel {
+      grid-template-columns: 1fr;
+    }
+
+    .aside {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .aside,
+    .body {
+      padding: 28px 22px;
+    }
+  }
+</style>

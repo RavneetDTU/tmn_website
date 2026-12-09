@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
+import LegalDocument from "../components/LegalDocument.astro";
+import { allLegalDocs, legalEmail, legalUpdated } from "../lib/legal";
 
 const description =
   "How we protect business data, customer calls and contributor recordings, in line with South Africa's POPIA.";
@@ -29,12 +31,12 @@ const description =
         <div class="pillar">
           <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><rect x="4" y="4" width="16" height="6" rx="1"></rect><rect x="4" y="14" width="16" height="6" rx="1"></rect><path d="M8 7h.01M8 17h.01"></path></svg>
           <h2>Where data is stored</h2>
-          <p>Data is hosted on [cloud provider] in [region, e.g. South Africa]. We tell you before it moves.</p>
+          <p>Data is stored on secure cloud servers and encrypted. We tell you before we change where it is stored.</p>
         </div>
         <div class="pillar">
           <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
           <h2>Voice data handling</h2>
-          <p>Calls and recordings are encrypted, access is limited, and they are deleted on a set schedule or on request.</p>
+          <p>Calls and recordings are encrypted, access is limited, and they are deleted after 90 days or on request.</p>
         </div>
         <div class="pillar">
           <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11l2 2 4-4"></path></svg>
@@ -60,7 +62,7 @@ const description =
           <div class="flow-card">
             <span class="flow-num">2</span>
             <p class="flow-title">Encrypted upload</p>
-            <p>Sent over [TLS 1.2+]</p>
+            <p>Sent over TLS 1.2 or higher</p>
           </div>
           <div class="flow-card">
             <span class="flow-num">3</span>
@@ -70,15 +72,79 @@ const description =
           <div class="flow-card">
             <span class="flow-num">4</span>
             <p class="flow-title">Stored safely</p>
-            <p>Encrypted at rest in [region]</p>
+            <p>Encrypted at rest with AES-256</p>
           </div>
           <div class="flow-card done">
             <span class="flow-num">5</span>
             <p class="flow-title">Deleted</p>
-            <p>After [X] days, or any time on request</p>
+            <p>After 90 days, or within 30 days of your request</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="container">
+      <Eyebrow>CONNECTED SERVICES</Eyebrow>
+      <h2 class="section-title">Google and WhatsApp, used only for your agent</h2>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-head">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"></path></svg>
+            </span>
+            <div>
+              <p class="service-kicker">GOOGLE APIS</p>
+              <h3>Sign in with Google · Google Calendar</h3>
+            </div>
+          </div>
+          <div class="service-rows">
+            <div class="service-row">
+              <span>WE ACCESS</span>
+              <p>Your name, email and photo. Calendar free/busy times and the bookings our agent makes.</p>
+            </div>
+            <div class="service-row">
+              <span>WHY</span>
+              <p>Log in, and let your agent book, move or cancel appointments.</p>
+            </div>
+            <div class="service-row">
+              <span>NEVER</span>
+              <p>Sold, used for ads, or used to train AI models.</p>
+            </div>
+          </div>
+          <a class="service-link" href="/trust#google-api">Google API data use →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-head">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7"><path d="M4 19l1.3-3.6A8 8 0 1 1 8.6 18.7z"></path><path d="M9 10h6M9 13h4"></path></svg>
+            </span>
+            <div>
+              <p class="service-kicker">META · WHATSAPP CLOUD API</p>
+              <h3>WhatsApp Business Platform</h3>
+            </div>
+          </div>
+          <div class="service-rows">
+            <div class="service-row">
+              <span>WE ACCESS</span>
+              <p>Your WhatsApp Business Account, phone number, templates and agent messages.</p>
+            </div>
+            <div class="service-row">
+              <span>WHY</span>
+              <p>Send and receive messages, and update your display name, logo and profile when you ask.</p>
+            </div>
+            <div class="service-row">
+              <span>YOU</span>
+              <p>Get opt-in before messaging, and stop when people opt out.</p>
+            </div>
+          </div>
+          <a class="service-link" href="/trust#whatsapp">WhatsApp and Meta terms →</a>
+        </article>
+      </div>
+      <p class="limited">
+        TranslateMe's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
+      </p>
     </div>
   </section>
 
@@ -87,11 +153,12 @@ const description =
       <div>
         <h2>Security controls</h2>
         <div class="list">
-          <p>Encryption in transit and at rest <span>([standard])</span></p>
+          <p>Encryption in transit (TLS 1.2+) and at rest (AES-256)</p>
           <p>Role-based access, only for staff who need it</p>
           <p>Expert reviewers work only inside our secure platform</p>
           <p>Activity logs and regular access reviews</p>
-          <p>Your data is never used to train for other clients <span>[confirm]</span></p>
+          <p>Google and WhatsApp data used only for the features you turn on</p>
+          <p>Your business data is never used to train models for other clients</p>
         </div>
       </div>
       <div>
@@ -102,40 +169,152 @@ const description =
         </p>
         <div class="officer">
           <p>INFORMATION OFFICER</p>
-          <p class="officer-name">[Name]</p>
-          <p>[privacy@your-domain]</p>
+          <p class="officer-name">TranslateMe Network</p>
+          <a href={`mailto:${legalEmail}`}>{legalEmail}</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="legal">
+  <section class="legal" id="legal" data-legal-centre>
     <div class="container">
       <Eyebrow>LEGAL</Eyebrow>
-      <div class="card-grid lined" style="--card-min: 340px; margin-top: 30px">
-        <div class="legal-card" id="privacy">
-          <h2>Privacy Policy</h2>
-          <p class="updated">Last updated: [date]</p>
-          <ul>
-            <li>What personal information we collect</li>
-            <li>Why we use it, and who we share it with</li>
-            <li>How long we keep it, and how to delete it</li>
-          </ul>
-          <a class="arrow-link" href="/privacy">Read the Privacy Policy ↗</a>
-        </div>
-        <div class="legal-card" id="terms">
-          <h2>Terms of Service</h2>
-          <p class="updated">Last updated: [date]</p>
-          <ul>
-            <li>Using our agents, data and API</li>
-            <li>Data licensing and ownership</li>
-            <li>Contributor terms and payments</li>
-          </ul>
-          <a class="arrow-link" href="/terms">Read the Terms of Service ↗</a>
-        </div>
+      <h2 class="section-title">Policies and terms</h2>
+      <p class="updated">Last updated: {legalUpdated}</p>
+      <div class="legal-tabs" role="tablist" aria-label="Policies and terms">
+        {
+          allLegalDocs.map((doc, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${doc.id}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={doc.id}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              {doc.tab}
+            </button>
+          ))
+        }
       </div>
-      <div class="legal-bar">
-        <p>Security questions? Write to <strong>[security@your-domain]</strong></p>
+      <script is:inline>
+        (function () {
+          var allowed = ["privacy", "terms", "google-api", "whatsapp", "contributors", "data-deletion"];
+          var id = "privacy";
+          try {
+            var decoded = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+            if (allowed.indexOf(decoded) !== -1) id = decoded;
+          } catch (err) {
+            id = "privacy";
+          }
+          var style = document.createElement("style");
+          style.id = "legal-tab-prehide";
+          style.textContent = '[data-legal-doc]:not([data-legal-doc="' + id + '"]){display:none!important}';
+          document.head.appendChild(style);
+          var tabs = document.querySelectorAll("[data-legal-centre] [role='tab']");
+          Array.prototype.forEach.call(tabs, function (tab) {
+            var on = tab.getAttribute("aria-controls") === id;
+            tab.setAttribute("aria-selected", on ? "true" : "false");
+            tab.tabIndex = on ? 0 : -1;
+          });
+        })();
+      </script>
+      {allLegalDocs.map((doc) => <LegalDocument doc={doc} email={legalEmail} />)}
+      <script is:inline>
+        (function () {
+          var root = document.querySelector("[data-legal-centre]");
+          if (!root) return;
+          var tabs = Array.prototype.slice.call(root.querySelectorAll("[role='tab']"));
+          var panels = Array.prototype.slice.call(root.querySelectorAll("[data-legal-doc]"));
+          var ids = panels.map(function (panel) {
+            return panel.id;
+          });
+
+          function hashId() {
+            var id = "";
+            try {
+              id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+            } catch (err) {
+              id = "";
+            }
+            return ids.indexOf(id) === -1 ? "" : id;
+          }
+
+          function prehide(id) {
+            var style = document.getElementById("legal-tab-prehide");
+            if (!style) return;
+            style.textContent = '[data-legal-doc]:not([data-legal-doc="' + id + '"]){display:none!important}';
+          }
+
+          function select(id, scroll) {
+            if (ids.indexOf(id) === -1) id = ids[0];
+            panels.forEach(function (panel) {
+              var on = panel.id === id;
+              panel.hidden = !on;
+              panel.setAttribute("role", "tabpanel");
+            });
+            tabs.forEach(function (tab) {
+              var on = tab.getAttribute("aria-controls") === id;
+              tab.setAttribute("aria-selected", on ? "true" : "false");
+              tab.tabIndex = on ? 0 : -1;
+            });
+            prehide(id);
+            if (!scroll) return;
+            var panel = document.getElementById(id);
+            if (!panel) return;
+            window.requestAnimationFrame(function () {
+              panel.scrollIntoView(true);
+            });
+          }
+
+          function writeHash(id) {
+            if (history.replaceState) history.replaceState(null, "", "#" + id);
+          }
+
+          tabs.forEach(function (tab) {
+            tab.addEventListener("click", function () {
+              var id = tab.getAttribute("aria-controls");
+              select(id, false);
+              writeHash(id);
+            });
+          });
+
+          root.addEventListener("keydown", function (event) {
+            if (!event.target || event.target.getAttribute("role") !== "tab") return;
+            var key = event.key;
+            var keys = ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End"];
+            if (keys.indexOf(key) === -1) return;
+            event.preventDefault();
+            var current = tabs.indexOf(document.activeElement);
+            if (current < 0) current = 0;
+            var next = current;
+            if (key === "ArrowRight" || key === "ArrowDown") next = (current + 1) % tabs.length;
+            if (key === "ArrowLeft" || key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+            if (key === "Home") next = 0;
+            if (key === "End") next = tabs.length - 1;
+            var id = tabs[next].getAttribute("aria-controls");
+            select(id, false);
+            tabs[next].focus();
+            writeHash(id);
+          });
+
+          window.addEventListener("hashchange", function () {
+            var id = hashId();
+            if (!id) return;
+            select(id, true);
+          });
+
+          window.addEventListener("popstate", function () {
+            select(hashId() || ids[0], false);
+          });
+
+          select(hashId() || ids[0], false);
+        })();
+      </script>
+      <div class="contact-strip">
+        <p>
+          Privacy, security or support questions? Write to <a class="mail" href={`mailto:${legalEmail}`}>{legalEmail}</a>
+        </p>
         <Button href="/data-api#contact" variant="outline">Request our security pack</Button>
       </div>
     </div>
@@ -240,6 +419,112 @@ const description =
     color: var(--ink);
   }
 
+  .services {
+    padding: 80px 0;
+    background: linear-gradient(180deg, #fbfaf6 0%, #e3faf2 100%);
+  }
+
+  .service-grid {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  .service-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .service-kicker {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .service-head h3 {
+    margin: 6px 0 0;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .service-rows {
+    margin-top: 26px;
+    flex-grow: 1;
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .service-row span {
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    color: var(--accent-ink);
+    padding-top: 3px;
+  }
+
+  .service-row p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .service-link {
+    margin-top: 24px;
+    align-self: flex-start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .service-link:hover {
+    color: var(--accent-ink);
+  }
+
+  .limited {
+    margin: 30px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 980px;
+  }
+
   .split {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
@@ -262,10 +547,6 @@ const description =
     padding: 18px 0;
     border-bottom: 1px solid var(--line);
     font-size: 18px;
-  }
-
-  .list span {
-    color: var(--ink-soft);
   }
 
   .rights {
@@ -296,58 +577,87 @@ const description =
     font-weight: 500;
   }
 
-  .officer p:last-child {
-    margin: 4px 0 0;
-    font-size: 17px;
+  .officer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .officer a:hover {
+    color: var(--accent-ink);
   }
 
   .legal {
-    padding: 60px 0 90px;
-  }
-
-  .legal-card {
-    padding: 44px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .legal-card h2 {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 38px;
+    padding: 90px 0 0;
   }
 
   .updated {
-    margin: 0;
-    font-size: 15px;
-    color: var(--ink-soft);
-  }
-
-  .legal-card ul {
-    margin: 0;
-    padding-left: 22px;
+    margin: 18px 0 0;
     font-size: 18px;
-    line-height: 1.6;
     color: var(--ink-soft);
-    flex-grow: 1;
   }
 
-  .legal-bar {
+  .legal-tabs {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .legal-tabs button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 20px;
+    min-height: 44px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .legal-tabs button[aria-selected="true"] {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .legal-tabs button:hover {
+    color: var(--ink);
+  }
+
+  .legal-tabs button[aria-selected="true"]:hover,
+  .legal-tabs button[aria-selected="true"]:focus {
+    color: #ffffff;
+  }
+
+  .contact-strip {
     margin-top: 40px;
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
     justify-content: space-between;
     align-items: center;
-    padding: 34px 0;
+    padding: 34px 0 60px;
     border-top: 1px solid var(--line);
   }
 
-  .legal-bar p {
+  .contact-strip p {
     margin: 0;
     font-size: 20px;
+  }
+
+  .contact-strip .mail {
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .contact-strip .mail:hover {
+    color: var(--accent-ink);
   }
 
   @media (max-width: 700px) {
@@ -356,8 +666,24 @@ const description =
       padding-bottom: 60px;
     }
 
-    .flow-box {
+    .flow-box,
+    .service-card {
       padding: 24px;
+    }
+
+    .pillar {
+      padding: 28px 22px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .service-head h3 {
+      font-size: 22px;
     }
   }
 </style>

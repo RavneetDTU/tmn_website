@@ -1,0 +1,402 @@
+{
+ "updated": "10 December 2026",
+ "email": "support@translateme.network",
+ "docs": [
+  {
+   "id": "privacy",
+   "tab": "Privacy Policy",
+   "title": "Privacy Policy",
+   "intro": "This policy explains what personal information TranslateMe Network (“TranslateMe”, “we”, “us”) collects, why we collect it, and the choices you have. It covers translateme.network, the TranslateMe app, our Native AI Agents, our APIs and our datasets.",
+   "sections": [
+    {
+     "h": "1. Who we are",
+     "items": [
+      "TranslateMe Network builds AI for African and under-served languages. We have teams in South Africa and India.",
+      "We are the responsible party for your personal information under South Africa's Protection of Personal Information Act (POPIA).",
+      "Contact us at support@translateme.network for any privacy question."
+     ]
+    },
+    {
+     "h": "2. Information we collect",
+     "items": [
+      "Account details: your name, email address, phone number and company name.",
+      "Sign in with Google: your name, email address and profile picture.",
+      "Google Calendar, only if a business connects it: free and busy times, and the details of appointments our AI agent books, changes or cancels.",
+      "WhatsApp, only if a business connects it: the WhatsApp Business Account ID, phone number ID, display name, business profile (logo, description, address, website), message templates, and the messages your AI agent sends and receives, including your customers' names and WhatsApp numbers.",
+      "Phone calls: caller numbers, call recordings and transcripts. Callers are told when a call is recorded.",
+      "TranslateMe app contributors: your Telegram account ID and phone number used to log in, the messages you choose to send to Data Contribution, your recordings, translations and transcriptions, and your payout details (wallet address or bank details).",
+      "Technical data: IP address, device and browser type, and service logs.",
+      "Payments: billing name and address. Card payments are handled by our payment provider. We never store full card numbers."
+     ]
+    },
+    {
+     "h": "3. How we use it",
+     "items": [
+      "To run the services you sign up for: AI agents that answer calls and chats, check availability and book appointments.",
+      "To send and receive WhatsApp messages for a business, and to update its WhatsApp business profile (display name, logo, description, address, website) when the business asks us to.",
+      "To pay contributors for accepted work.",
+      "To build language datasets and train language models, using only contributor content given with consent, after personal details are removed.",
+      "To keep our services secure, prevent fraud and fix problems.",
+      "To answer support requests and send service messages.",
+      "To meet our legal obligations."
+     ]
+    },
+    {
+     "h": "4. What we never do",
+     "items": [
+      "We never sell personal information.",
+      "We never use Google user data or WhatsApp data for advertising.",
+      "We never use Google user data to train AI models.",
+      "We never read chats in the TranslateMe app that you did not select and send to us."
+     ]
+    },
+    {
+     "h": "5. Who we share it with",
+     "items": [
+      "Service providers that help us run TranslateMe: cloud hosting, telephony, payment processing and email. They may only use the data to provide their service to us.",
+      "Google and Meta, when you connect their services, so those features can work.",
+      "Dataset and API customers receive contributor content only after names, numbers and other personal details are removed.",
+      "Authorities, when the law requires it.",
+      "A buyer or successor, if TranslateMe is part of a merger or sale. Your information stays protected by this policy."
+     ]
+    },
+    {
+     "h": "6. Transfers outside your country",
+     "items": [
+      "We work from South Africa and India, and our providers run data centres in other countries.",
+      "When personal information leaves your country, we protect it with contracts and safeguards required by POPIA."
+     ]
+    },
+    {
+     "h": "7. How long we keep it",
+     "items": [
+      "Account details: while your account is open, then deleted within 30 days of closing it.",
+      "Call recordings, transcripts and WhatsApp messages: 90 days, then deleted. A business can delete them sooner.",
+      "Google Calendar access tokens: until you disconnect, then deleted within 30 days.",
+      "Contributor content: personal details are removed before use. Anonymised data can stay in our datasets.",
+      "Invoices and payment records: as long as tax law requires."
+     ]
+    },
+    {
+     "h": "8. How we protect it",
+     "items": [
+      "Encryption in transit (TLS 1.2 or higher) and at rest (AES-256).",
+      "Role-based access. Only staff who need data can see it.",
+      "Activity logs and regular access reviews.",
+      "Expert reviewers work only inside our secure platform."
+     ]
+    },
+    {
+     "h": "9. Your rights",
+     "items": [
+      "Ask to see, correct or delete your personal information.",
+      "Object to how we use it, or withdraw your consent at any time.",
+      "Remove TranslateMe's access to Google at myaccount.google.com/permissions.",
+      "Disconnect WhatsApp in your Meta Business settings.",
+      "Email support@translateme.network.",
+      "If you are not happy with our answer, you can complain to the Information Regulator of South Africa."
+     ]
+    },
+    {
+     "h": "10. Children",
+     "items": [
+      "Our services are not for anyone under 18. We do not knowingly collect information from children."
+     ]
+    },
+    {
+     "h": "11. Cookies",
+     "items": [
+      "We use essential cookies to keep the website working and secure.",
+      "We do not use advertising cookies."
+     ]
+    },
+    {
+     "h": "12. Changes to this policy",
+     "items": [
+      "We will post changes on this page and update the date above.",
+      "If a change affects how we use Google user data, we will ask for your consent before we use it in the new way."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "tab": "Terms of Service",
+   "title": "Terms of Service",
+   "intro": "These terms apply when you use translateme.network, our Native AI Agents, our APIs or our datasets. By using them, you agree to these terms.",
+   "sections": [
+    {
+     "h": "1. Who can use TranslateMe",
+     "items": [
+      "You must be at least 18 and able to enter a contract.",
+      "If you sign up for a company, you confirm you can accept these terms for it."
+     ]
+    },
+    {
+     "h": "2. Your account",
+     "items": [
+      "Give accurate details and keep them up to date.",
+      "Keep your login safe. You are responsible for activity in your account."
+     ]
+    },
+    {
+     "h": "3. Plans and payment",
+     "items": [
+      "Prices are in USD and shown on our Pricing section.",
+      "Plans are billed monthly in advance. Extra call minutes are billed at the end of each month.",
+      "Taxes are added where the law requires.",
+      "Fees are not refundable, except where the law requires."
+     ]
+    },
+    {
+     "h": "4. Acceptable use",
+     "items": [
+      "Do not send spam or messages people did not agree to receive.",
+      "Do not use TranslateMe for illegal, harmful, hateful or misleading content.",
+      "Do not pretend to be another person or business.",
+      "Do not copy, resell or reverse-engineer our services or models.",
+      "Follow the Google and Meta rules that apply to the features you use."
+     ]
+    },
+    {
+     "h": "5. Your data and your customers",
+     "items": [
+      "You own your content and your customer data.",
+      "You let us process it only to provide and support the services.",
+      "You are responsible for having a lawful reason and any consent needed to contact your customers and record their calls.",
+      "Tell your customers they are speaking with an AI assistant where the law requires."
+     ]
+    },
+    {
+     "h": "6. AI output",
+     "items": [
+      "AI can make mistakes. Check important answers, bookings and translations.",
+      "Do not use our agents to make medical, legal or financial decisions without human review."
+     ]
+    },
+    {
+     "h": "7. Datasets and API",
+     "items": [
+      "Datasets and models are licensed to you, not sold.",
+      "Use them only as your order allows. Do not resell or share them."
+     ]
+    },
+    {
+     "h": "8. Third-party services",
+     "items": [
+      "Some features use Google, Meta (WhatsApp), Telegram and telephony providers. Their own terms also apply.",
+      "We are not responsible for changes or outages of those services."
+     ]
+    },
+    {
+     "h": "9. Ending the service",
+     "items": [
+      "You can cancel at any time. Your plan ends at the end of the current billing period.",
+      "We may suspend or close an account that breaks these terms.",
+      "After an account closes, we delete its data within 30 days, except records the law requires us to keep."
+     ]
+    },
+    {
+     "h": "10. Liability",
+     "items": [
+      "We provide the services “as is”.",
+      "We are not liable for indirect or lost-profit damages.",
+      "Our total liability is limited to the fees you paid us in the 12 months before the claim."
+     ]
+    },
+    {
+     "h": "11. Law and changes",
+     "items": [
+      "These terms are governed by the laws of the Republic of South Africa.",
+      "We will give you 30 days' notice of important changes to these terms."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "google-api",
+   "tab": "Google API Data",
+   "title": "Google API data use",
+   "intro": "TranslateMe uses Google APIs for Sign in with Google and for Google Calendar booking. This section explains exactly what we access and why.",
+   "sections": [
+    {
+     "h": "What we access",
+     "items": [
+      "Sign in with Google: your name, email address and profile picture (openid, email and profile scopes).",
+      "Google Calendar, only when a business connects it: free and busy times, and events our AI agent creates, changes or cancels."
+     ]
+    },
+    {
+     "h": "Why we access it",
+     "items": [
+      "To let you log in to TranslateMe with your Google account.",
+      "To let your AI agent check your availability and book, move or cancel appointments in your calendar."
+     ]
+    },
+    {
+     "h": "How we store and share it",
+     "items": [
+      "Access tokens are encrypted. We store only the booking details our agent needs.",
+      "We do not share Google user data, except to provide this feature, to keep our services secure, or when the law requires it.",
+      "Our staff do not read your Google data, unless you ask us for help, it is needed for security, or the law requires it."
+     ]
+    },
+    {
+     "h": "Limited Use",
+     "items": [
+      "TranslateMe's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.",
+      "We do not use Google user data for advertising, we do not sell it, and we do not use it to train AI models."
+     ]
+    },
+    {
+     "h": "Remove access",
+     "items": [
+      "Disconnect Google Calendar in your TranslateMe dashboard, or remove TranslateMe at myaccount.google.com/permissions.",
+      "We delete your Google data within 30 days of removal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "tab": "WhatsApp & Meta",
+   "title": "WhatsApp and Meta terms",
+   "intro": "TranslateMe is a technology provider on the WhatsApp Business Platform (Cloud API) by Meta. Businesses connect their own WhatsApp Business Account to TranslateMe.",
+   "sections": [
+    {
+     "h": "What we do with your permission",
+     "items": [
+      "Connect your WhatsApp Business Account through Meta's sign-up flow.",
+      "Register and verify your business phone number.",
+      "Send and receive messages for your AI agent.",
+      "Create and manage your message templates.",
+      "Update your WhatsApp business profile: display name, profile photo (logo), description, address and website. Display name changes need Meta's approval."
+     ]
+    },
+    {
+     "h": "Your responsibilities",
+     "items": [
+      "Follow the WhatsApp Business Terms of Service, the WhatsApp Business Messaging Policy and the WhatsApp Commerce Policy.",
+      "Get opt-in before you message people. Make clear they are opting in to messages from your business.",
+      "Stop messaging anyone who opts out.",
+      "Use a display name and logo that truly represent your business.",
+      "Do not send prohibited or misleading content."
+     ]
+    },
+    {
+     "h": "Meta's role",
+     "items": [
+      "Meta processes WhatsApp messages under its own terms and privacy policy.",
+      "Meta may review, limit or block accounts or templates. We cannot change Meta's decisions."
+     ]
+    },
+    {
+     "h": "Disconnecting",
+     "items": [
+      "Disconnect in your TranslateMe dashboard, or remove TranslateMe in your Meta Business settings.",
+      "We stop accessing your account at once and delete your WhatsApp data within 30 days."
+     ]
+    },
+    {
+     "h": "Trademarks",
+     "items": [
+      "WhatsApp and Meta are trademarks of Meta Platforms, Inc. Google and Google Calendar are trademarks of Google LLC. TranslateMe is not endorsed by them."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contributors",
+   "tab": "Contributor Terms",
+   "title": "Contributor terms",
+   "intro": "These terms apply when you earn with the TranslateMe app, by sending messages to Data Contribution or by doing tasks.",
+   "sections": [
+    {
+     "h": "1. Who can contribute",
+     "items": [
+      "You must be at least 18 and log in with your own Telegram account."
+     ]
+    },
+    {
+     "h": "2. What you can send",
+     "items": [
+      "Send only content you have the right to share.",
+      "Messages written by other people: share them only with their permission.",
+      "We remove names, phone numbers and other personal details before any content is used."
+     ]
+    },
+    {
+     "h": "3. Rights in your work",
+     "items": [
+      "You give TranslateMe a worldwide, permanent licence to use, edit and license your accepted contributions to build datasets and AI models.",
+      "You keep the right to use your own words and voice."
+     ]
+    },
+    {
+     "h": "4. Payments",
+     "items": [
+      "You see the reward before you start each task.",
+      "You are paid only for work that passes our quality checks.",
+      "Choose to be paid in USDT, TMN Coin or your local currency.",
+      "Crypto values can go up and down. Check your wallet address carefully. Payments sent to a wrong address cannot be returned.",
+      "You are responsible for your own taxes."
+     ]
+    },
+    {
+     "h": "5. Quality and fair play",
+     "items": [
+      "Copied, fake or machine-generated work is rejected and not paid.",
+      "We may close accounts that break these rules and hold back payments for that work."
+     ]
+    },
+    {
+     "h": "6. Your status",
+     "items": [
+      "You contribute as an independent person, not as our employee.",
+      "You can stop at any time. Accepted contributions stay licensed to us."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-deletion",
+   "tab": "Data Deletion",
+   "title": "Delete your data",
+   "intro": "You can ask us to delete your personal information at any time. This page is also our data deletion instructions for Google and Meta.",
+   "sections": [
+    {
+     "h": "How to ask",
+     "items": [
+      "Email support@translateme.network with the subject “Delete my data”.",
+      "Send it from your account email, or include the phone number you use with TranslateMe.",
+      "We confirm it is you, then delete your data within 30 days and email you when it is done."
+     ]
+    },
+    {
+     "h": "Connected Google or WhatsApp accounts",
+     "items": [
+      "Google: remove TranslateMe at myaccount.google.com/permissions.",
+      "WhatsApp: remove TranslateMe in your Meta Business settings.",
+      "Either way, we delete the related data within 30 days."
+     ]
+    },
+    {
+     "h": "What we delete",
+     "items": [
+      "Your account and profile.",
+      "Your Google Calendar and WhatsApp data.",
+      "Your call recordings, transcripts and messages.",
+      "Your contributions that can still be linked to you."
+     ]
+    },
+    {
+     "h": "What we keep",
+     "items": [
+      "Invoices and payment records, for as long as tax law requires.",
+      "Anonymised data that can no longer identify you."
+     ]
+    }
+   ]
+  }
+ ]
+}
