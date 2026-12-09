@@ -14,7 +14,6 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 ### Native AI Agents (`/ai-agents`)
 - isiZulu sample: `Sample call · [0:45]`
 - Afrikaans sample: `Sample call · [0:52]`
-- WhatsApp sample title: `[Language] · Online order on WhatsApp`
 - WhatsApp sample caption: `Sample chat · [0:38]`
 - Demo audio is missing: `demo-isizulu-booking.mp3`, `demo-afrikaans-clinic.mp3`, `demo-whatsapp-order.mp3`
 
