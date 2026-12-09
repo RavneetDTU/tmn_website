@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  width: number;
+  eager?: boolean;
+  class?: string;
+}
+
+const { src, alt, width, eager = false, class: className } = Astro.props;
+const pixelWidth = Math.min(src.width, width * 2);
+---
+
+<div class:list={["phone", className]} style={`--phone-w: ${width}`}>
+  <Image
+    src={src}
+    alt={alt}
+    width={pixelWidth}
+    format="webp"
+    quality={82}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+</div>
+
+<style>
+  .phone {
+    box-sizing: border-box;
+    width: calc(var(--phone-w) * 1px + 16px);
+    max-width: 100%;
+    flex-shrink: 0;
+    border: 8px solid #0e3a33;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 18px 50px rgba(14, 58, 51, 0.18);
+    line-height: 0;
+  }
+
+  .phone :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 844;
+    display: block;
+  }
+</style>

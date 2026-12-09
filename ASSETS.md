@@ -31,19 +31,16 @@ Sizes are the minimum export size. Bigger is fine if the aspect ratio stays the 
 
 ## Platform (`/platform`)
 
+Screen only, no phone frame. The site draws the frame. These six files replace `hero.png`, `step-*.png` and `task-*.png`.
+
 | File | Section | Aspect | Export size |
 |---|---|---|---|
-| `images/app/hero.png` | Hero phone | 9:18 | 1080×2160 |
-| `images/app/step-onboarding.png` | App tour, step 1 | 9:18 | 1080×2160 |
-| `images/app/step-profile.png` | App tour, step 2 | 9:18 | 1080×2160 |
-| `images/app/step-test-task.png` | App tour, step 3 | 9:18 | 1080×2160 |
-| `images/app/step-main-task.png` | App tour, step 4 | 9:18 | 1080×2160 |
-| `images/app/step-payments.png` | App tour, step 5 | 9:18 | 1080×2160 |
-| `images/app/step-support.png` | App tour, step 6 | 9:18 | 1080×2160 |
-| `images/app/task-conversational.png` | Task types: Conversational speech | 9:16 | 1080×1920 |
-| `images/app/task-read-speech.png` | Task types: Read speech | 9:16 | 1080×1920 |
-| `images/app/task-translation.png` | Task types: Translation | 9:16 | 1080×1920 |
-| `images/app/task-validation.png` | Task types: Validation (expert platform) | 9:16 | 1080×1920 |
+| `images/app/app-chats.png` | Hero and step 1: chat list | 390:844 | **Provided** (1170×2532) |
+| `images/app/app-group-select.png` | Hero and step 2: selected messages | 390:844 | **Provided** (1170×2532) |
+| `images/app/app-settings.png` | Step 3: Settings | 390:844 | **Provided** (1170×2532) |
+| `images/app/app-data-contribution.png` | Step 3: Data Contribution | 390:844 | **Provided** (1170×2532) |
+| `images/app/app-task-read-aloud.png` | Two ways to earn: read-aloud task | 390:844 | **Provided** (1170×2532) |
+| `images/app/app-wallet.png` | Hero and step 4: Wallet | 390:844 | **Provided** (1170×2532) |
 
 ## Native AI Agents (`/ai-agents`)
 
@@ -69,7 +66,7 @@ Sizes are the minimum export size. Bigger is fine if the aspect ratio stays the 
 
 - Brand files in repo: `logo.png`, `logo-mark.png`. Still missing: `og-image.png` (SVG versions optional)
 - 6 community photos (faces on About)
-- 11 app screenshots
+- 6 app screenshots (in the repo)
 - 3 founder photos
 - 8 team photos
 - 3 advisor photos

@@ -28,6 +28,7 @@ Copy `.env.example` to `.env` if you want a local value:
 
 ```
 PUBLIC_CONTACT_ENDPOINT=
+PUBLIC_APP_DOWNLOAD_URL=
 ```
 
 The contact form on `/data-api#contact` POSTs JSON to this URL:
@@ -43,6 +44,8 @@ The contact form on `/data-api#contact` POSTs JSON to this URL:
 ```
 
 If the variable is empty, the form shows an error and does not send. There is no backend in this repo.
+
+`PUBLIC_APP_DOWNLOAD_URL` is the Play Store link for "Download the app" on `/platform`. If it is empty, those buttons go to `/data-api#contact`.
 
 ## Routes
 

@@ -9,11 +9,7 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 - `[Contact email]`
 
 ### Platform (`/platform`)
-- Stats: `[X]+` tasks completed
-- Data quality: `[Add your quality target, e.g. 95% accuracy.]`
-- Heading: Built in the field since `[year]`
-- Timeline years: `[YEAR]` (menu translation, contributor app, expert platform, LLMs and SLMs)
-- Payments design decision: `[Describe how and when contributors are paid.]`
+- `PUBLIC_APP_DOWNLOAD_URL` is empty, so both "Download the app" buttons go to `/data-api#contact` until the Play Store link is set.
 
 ### Native AI Agents (`/ai-agents`)
 - Demo durations: `[0:45]`, `[0:52]`, `[0:38]`
@@ -44,7 +40,7 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 - Placeholder legal text throughout, including `[Add the full list.]`, `[Add processors and purposes.]`, `[Add acceptable use.]`, `[Add licence terms.]`, `[Describe how and when contributors are paid.]`
 
 ### Links still waiting for a real URL
-- Platform CTA: `Download the app` is `href="#"`
+- Platform: `PUBLIC_APP_DOWNLOAD_URL` (Play Store). Empty for now, so "Download the app" links to `/data-api#contact`.
 
 ## Missing images and audio
 
@@ -57,19 +53,6 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 
 ### Home
 - (coverage map is in the repo)
-
-### Platform
-- `images/app/hero.png`
-- `images/app/step-onboarding.png`
-- `images/app/step-profile.png`
-- `images/app/step-test-task.png`
-- `images/app/step-main-task.png`
-- `images/app/step-payments.png`
-- `images/app/step-support.png`
-- `images/app/task-conversational.png`
-- `images/app/task-read-speech.png`
-- `images/app/task-translation.png`
-- `images/app/task-validation.png`
 
 ### Native AI Agents
 - `audio/demo-isizulu-booking.mp3`

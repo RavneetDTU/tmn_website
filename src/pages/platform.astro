@@ -3,131 +3,91 @@ import Layout from "../layouts/Layout.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import StatRow from "../components/StatRow.astro";
-import Timeline from "../components/Timeline.astro";
 import CtaBand from "../components/CtaBand.astro";
-import ImageSlot from "../components/ImageSlot.astro";
-import { publicFileExists } from "../lib/publicFile";
-import steps from "../data/app-steps.json";
+import PhoneFrame from "../components/PhoneFrame.astro";
+import type { ImageMetadata } from "astro";
+import chats from "../../public/images/app/app-chats.png";
+import group from "../../public/images/app/app-group-select.png";
+import settings from "../../public/images/app/app-settings.png";
+import contribution from "../../public/images/app/app-data-contribution.png";
+import task from "../../public/images/app/app-task-read-aloud.png";
+import wallet from "../../public/images/app/app-wallet.png";
 
-const description = "Any language task, from any phone, paid fairly.";
-const evolution = [
-  {
-    when: "[YEAR]",
-    title: "Menu translation",
-    text: "Restaurants in South Africa and Mauritius.",
-  },
-  {
-    when: "[YEAR]",
-    title: "Contributor app",
-    text: "Android app to crowdsource language data.",
-  },
-  {
-    when: "[YEAR]",
-    title: "Expert platform",
-    text: "9,000+ experts clean and validate data.",
-  },
-  {
-    when: "[YEAR]",
-    title: "LLMs and SLMs",
-    text: "Fine-tuned on our own clean data.",
-  },
-  {
-    when: "TODAY",
-    title: "Native AI agents",
-    text: "Phone, WhatsApp and web agents in local languages.",
-    current: true,
-  },
-];
+const description =
+  "TranslateMe is built on the open-source Telegram app. Log in with your Telegram account, pick messages, finish tasks and get paid.";
 
-const tasks = [
+const downloadHref = import.meta.env.PUBLIC_APP_DOWNLOAD_URL?.trim() || "/data-api#contact";
+
+const alt = {
+  chats: "TranslateMe chat list with the user's synced chats",
+  group: 'Three messages selected in a group, with a "Send to Data Contribution" button',
+  settings: "Settings with Data Contribution and Wallet",
+  contribution: "Data Contribution screen with picked messages ready to translate",
+  task: "Read-aloud recording task",
+  wallet: "Wallet with live rewards in USDT, TMN Coin and local currency",
+};
+
+const steps: {
+  n: string;
+  title: string;
+  text: string;
+  flip?: boolean;
+  phones: { src: ImageMetadata; alt: string; width: number }[];
+}[] = [
   {
-    src: "/images/app/task-conversational.png",
-    lang: "ISIZULU",
-    title: "Conversational speech",
-    text: "Two speakers talk naturally about a set topic.",
-    placeholder: "App screenshot",
+    n: "1",
+    title: "Log in. Your chats are already there.",
+    text: "Download TranslateMe from the Play Store or our website. Log in with your Telegram number. Your chats, groups and contacts sync in seconds.",
+    phones: [{ src: chats, alt: alt.chats, width: 270 }],
   },
   {
-    src: "/images/app/task-read-speech.png",
-    lang: "AFRIKAANS",
-    title: "Read speech",
-    text: "Contributors read short sentences aloud.",
-    placeholder: "App screenshot",
+    n: "2",
+    title: "Select messages in any group.",
+    text: "Long-press messages, voice notes or photos, then tap Send to Data Contribution. Nothing is posted or forwarded in the group.",
+    flip: true,
+    phones: [{ src: group, alt: alt.group, width: 270 }],
   },
   {
-    src: "/images/app/task-translation.png",
-    lang: "TEXT",
-    title: "Translation",
-    text: "Translate sentences between English and local languages.",
-    placeholder: "App screenshot",
+    n: "3",
+    title: "Work on one simple screen.",
+    text: "Open Settings, then Data Contribution. Your picks and the tasks we send you wait here. Translate, transcribe, read aloud or describe.",
+    phones: [
+      { src: settings, alt: alt.settings, width: 240 },
+      { src: contribution, alt: alt.contribution, width: 240 },
+    ],
   },
   {
-    src: "/images/app/task-validation.png",
-    lang: "EXPERTS ONLY",
-    title: "Validation",
-    text: "Language experts check and correct other contributors' work.",
-    placeholder: "Expert platform screenshot",
+    n: "4",
+    title: "See your rewards in real time.",
+    text: "Every approved task shows up in your Wallet straight away. Withdraw in USDT, TMN Coin or your local currency.",
+    flip: true,
+    phones: [{ src: wallet, alt: alt.wallet, width: 270 }],
   },
 ];
 ---
 
 <Layout title="TranslateMe Platform" description={description} active="platform">
-  <section class="hero hero-soft">
+  <section class="hero-app">
     <div class="container hero-inner">
-      <h1>Platform by TranslateMe</h1>
-      <p class="hero-sub">Any language task, from any phone, <span>paid fairly.</span></p>
-      <div class="hero-row">
-        <div class="hero-cards">
-          <div class="hero-card">
-            <span class="icon-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0E3A33" stroke-width="1.7"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
-            </span>
-            <div>
-              <p class="hero-card-title">In the contributor's language</p>
-              <p>Speech, text and image tasks</p>
-            </div>
-          </div>
-          <div class="hero-card">
-            <span class="icon-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0E3A33" stroke-width="1.7"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>
-            </span>
-            <div>
-              <p class="hero-card-title">Simple Android app</p>
-              <p>Works on everyday phones</p>
-            </div>
-          </div>
+      <p class="kicker">THE TRANSLATEME APP</p>
+      <h1>No new app to learn.</h1>
+      <p class="hero-lead">
+        TranslateMe is built on the open-source Telegram app. Log in with your Telegram account and all your chats are
+        already there. Pick messages, finish tasks and get paid.
+      </p>
+      <div class="hero-actions">
+        <Button href={downloadHref}>Download the app</Button>
+        <Button href="#how" variant="outline">See how it works</Button>
+      </div>
+      <div class="hero-phones">
+        <div class="phone-slot hero-side" style="--slot: 250">
+          <PhoneFrame src={chats} alt={alt.chats} width={250} eager />
         </div>
-        <ImageSlot
-          src="/images/app/hero.png"
-          alt="TranslateMe contributor app"
-          width={1080}
-          height={2160}
-          aspect="9 / 18"
-          fit="contain"
-          placeholder="App screenshot"
-          placeholderBg="#0E3A33"
-          eager
-          class="phone-hero ph-center"
-        />
-        <div class="hero-cards">
-          <div class="hero-card">
-            <span class="icon-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0E3A33" stroke-width="1.7"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
-            </span>
-            <div>
-              <p class="hero-card-title">Quality built in</p>
-              <p>Expert checks on every task</p>
-            </div>
-          </div>
-          <div class="hero-card">
-            <span class="icon-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0E3A33" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="1.5"></rect><path d="M3 10h18M7 15h4"></path></svg>
-            </span>
-            <div>
-              <p class="hero-card-title">Direct payments</p>
-              <p>Paid for every task</p>
-            </div>
-          </div>
+        <div class="phone-slot hero-mid" style="--slot: 280">
+          <PhoneFrame src={group} alt={alt.group} width={280} eager />
+        </div>
+        <div class="phone-slot hero-side" style="--slot: 250">
+          <PhoneFrame src={wallet} alt={alt.wallet} width={250} eager />
         </div>
       </div>
     </div>
@@ -137,153 +97,34 @@ const tasks = [
     <div class="container">
       <StatRow
         items={[
+          { value: "1 Million+", label: "app users" },
           { value: "9,000+", label: "language experts" },
-          { value: "23", label: "countries" },
-          { value: "[X]+", label: "tasks completed" },
+          { value: "41", label: "languages" },
         ]}
       />
     </div>
   </section>
 
-  <section class="works">
+  <section class="how" id="how">
     <div class="container">
       <Eyebrow>HOW IT WORKS</Eyebrow>
-      <div class="split-head">
-        <h2>Speakers record.<br />Experts check.<br />We build.</h2>
-        <p>Two tools work together: an Android app for everyday contributors, and a private platform for our language experts.</p>
-      </div>
-      <div class="works-row">
-        <div class="works-list">
-          <div class="works-item">
-            <span>1</span>
-            <div>
-              <p class="works-title">Contributors record on the app</p>
-              <p>Native speakers speak, write and describe in their own language.</p>
-            </div>
-          </div>
-          <div class="works-item">
-            <span>2</span>
-            <div>
-              <p class="works-title">Experts clean and validate</p>
-              <p>Only approved language experts can use this platform.</p>
-            </div>
-          </div>
-          <div class="works-item">
-            <span>3</span>
-            <div>
-              <p class="works-title">Tasks become datasets</p>
-              <p>Clean data is assembled, labelled and delivered.</p>
-            </div>
-          </div>
-          <div class="works-item">
-            <span>4</span>
-            <div>
-              <p class="works-title">Models and agents are trained</p>
-              <p>We fine-tune LLMs, SLMs and native AI agents.</p>
-            </div>
-          </div>
-        </div>
-        <div class="works-tiles" aria-hidden="true">
-          <div class="tile">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00805C" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>
-            <p>1 · APP</p>
-          </div>
-          <div class="tile">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00805C" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11l2 2 4-4"></path></svg>
-            <p>2 · EXPERTS</p>
-          </div>
-          <div class="tile">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00805C" stroke-width="1.5"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
-            <p>3 · DATASET</p>
-          </div>
-          <div class="tile tile-accent">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0E3A33" stroke-width="1.5"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path><path d="M9 10h6M9 13h4"></path></svg>
-            <p>4 · MODELS &amp; AGENTS</p>
-          </div>
-        </div>
-      </div>
-      <div class="chips">
-        <span>Android app for contributors</span>
-        <span>Expert-only validation platform</span>
-        <span>Direct contributor payments</span>
-        <span>Speech, text and image tasks</span>
-        <span>Custom task flows</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="tour-wrap">
-    <div class="container" data-app-tour>
-      <Eyebrow>INSIDE THE TRANSLATEME APP</Eyebrow>
-      <div class="split-head">
-        <h2>Designed for every contributor</h2>
-        <p>From a contributor's first screen to their first payment.</p>
-      </div>
-      <div class="tablist" role="tablist" aria-label="App tour">
+      <h2>Keep chatting. Start earning.</h2>
+      <div class="steps">
         {
-          steps.map((step, index) => (
-            <button
-              type="button"
-              role="tab"
-              id={`tour-tab-${step.id}`}
-              aria-controls={`tour-panel-${step.id}`}
-              aria-selected={index === 0 ? "true" : "false"}
-              tabindex={index === 0 ? 0 : -1}
-              class:list={[index === 0 && "is-active"]}
-              data-image={step.image}
-            >
-              <span class="tab-num">{String(index + 1).padStart(2, "0")}</span>
-              <span class="tab-label">{step.label}</span>
-            </button>
-          ))
-        }
-      </div>
-      <div class="tour-body">
-        <div class="tour-phone">
-          {
-            publicFileExists(steps[0].image) ? (
-              <img
-                data-tour-image
-                src={steps[0].image}
-                alt=""
-                width="1080"
-                height="2160"
-                class="phone-tour-img"
-              />
-            ) : null
-          }
-          <div
-            class:list={["phone-tour", "ph-center", publicFileExists(steps[0].image) && "has-image"]}
-            data-tour-placeholder
-            hidden={publicFileExists(steps[0].image)}
-          >
-            App screen for this step
-          </div>
-        </div>
-        {
-          steps.map((step, index) => (
-            <div
-              class="tour-copy"
-              role="tabpanel"
-              id={`tour-panel-${step.id}`}
-              aria-labelledby={`tour-tab-${step.id}`}
-              hidden={index !== 0}
-            >
-              <p class="step-kicker">STEP {index + 1} OF 6</p>
-              <h3>{step.title}</h3>
-              <p class="muted step-desc">{step.desc}</p>
-              <p class="step-kicker decisions">DESIGN DECISIONS</p>
-              {step.points.map((point, pointIndex) => (
-                <div class="decision">
-                  <span>
-                    {index + 1}.{pointIndex + 1}
-                  </span>
-                  <div>
-                    <p class="decision-title">{point.h}</p>
-                    <p>{point.t}</p>
+          steps.map((step) => (
+            <div class:list={["step", step.flip && "flip"]}>
+              <div class="step-copy">
+                <span class="step-num">{step.n}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+              <div class="step-phones">
+                {step.phones.map((phone) => (
+                  <div class="phone-slot" style={`--slot: ${phone.width}`}>
+                    <PhoneFrame src={phone.src} alt={phone.alt} width={phone.width} />
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           ))
         }
@@ -291,31 +132,69 @@ const tasks = [
     </div>
   </section>
 
-  <section class="tasks">
+  <section class="earn">
     <div class="container">
-      <Eyebrow>TASK TYPES</Eyebrow>
-      <h2 class="section-title">One app. Many kinds of language work.</h2>
-      <div class="task-grid">
-        {
-          tasks.map((task) => (
-            <div>
-              <ImageSlot
-                src={task.src}
-                alt={`${task.title} in the TranslateMe app`}
-                width={1080}
-                height={1920}
-                aspect="9 / 16"
-                fit="contain"
-                placeholder={task.placeholder}
-                placeholderBg="#0E3A33"
-                class="phone-task ph-center"
-              />
-              <p class="task-lang">{task.lang}</p>
-              <h3>{task.title}</h3>
-              <p class="muted">{task.text}</p>
-            </div>
-          ))
-        }
+      <Eyebrow>TWO WAYS TO EARN</Eyebrow>
+      <div class="earn-row">
+        <div class="earn-cards">
+          <article>
+            <p class="card-kicker">YOUR PICKS</p>
+            <h3>From your groups</h3>
+            <p>Choose useful messages, voice notes and photos from the groups you already use. Clean, translate or describe them.</p>
+          </article>
+          <article>
+            <p class="card-kicker">TASKS FROM US</p>
+            <h3>Sent to your account</h3>
+            <p>Our server loads tasks for you: read sentences aloud, record answers, translate, or join a paired call.</p>
+          </article>
+        </div>
+        <div class="phone-slot earn-phone" style="--slot: 270">
+          <PhoneFrame src={task} alt={alt.task} width={270} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="types">
+    <div class="container">
+      <Eyebrow>WHAT WE COLLECT</Eyebrow>
+      <h2 class="block-title">5 types of language data</h2>
+      <div class="type-grid">
+        <article>
+          <span class="type-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+          </span>
+          <h3>Text &amp; translations</h3>
+          <p>Real sentences, translations and replies.</p>
+        </article>
+        <article>
+          <span class="type-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.7"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+          </span>
+          <h3>Read speech</h3>
+          <p>Clear recordings of sentences read aloud.</p>
+        </article>
+        <article>
+          <span class="type-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.7"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"></path></svg>
+          </span>
+          <h3>Spontaneous speech</h3>
+          <p>Natural, unscripted voice notes.</p>
+        </article>
+        <article>
+          <span class="type-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.7"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>
+          </span>
+          <h3>Two-speaker calls</h3>
+          <p>Each speaker on their own audio channel.</p>
+        </article>
+        <article>
+          <span class="type-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00805C" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+          </span>
+          <h3>Image descriptions</h3>
+          <p>Photos with descriptions and questions.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -323,150 +202,321 @@ const tasks = [
   <section class="quality">
     <div class="container">
       <Eyebrow>DATA QUALITY</Eyebrow>
-      <div class="split-head">
-        <h2>Every data point is checked before it ships</h2>
-        <p>Here is how one recording moves through our checks. [Add your quality target, e.g. 95% accuracy.]</p>
-      </div>
+      <h2 class="block-title">Every task is checked before it pays</h2>
       <div class="flow-box">
-        <p class="flow-kicker">RECORDING VALIDATION FLOW</p>
         <div class="flow-grid">
           <div class="flow-card">
             <span class="flow-num">1</span>
-            <p class="flow-title">Recording comes in</p>
-            <p class="muted">A contributor submits a task</p>
+            <p class="flow-title">Submitted</p>
+            <p>From the app, straight to our servers</p>
           </div>
           <div class="flow-col">
             <div class="flow-card">
               <span class="flow-num">2</span>
               <p class="flow-title">Automatic checks</p>
-              <p class="muted">Length, noise and language</p>
+              <p>Sound quality, word match, language, personal data removed</p>
             </div>
-            <div class="flow-stem reject"></div>
-            <div class="flow-note reject">
+            <div class="flow-stem" aria-hidden="true"></div>
+            <div class="flow-reject">
               <p>Rejected</p>
-              <p>If any check fails</p>
-            </div>
-          </div>
-          <div class="flow-col">
-            <div class="flow-card">
-              <span class="flow-num">3</span>
-              <p class="flow-title">Expert review</p>
-              <p class="muted">A language expert checks it</p>
-            </div>
-            <div class="flow-stem fix"></div>
-            <div class="flow-note fix">
-              <p>Sent back to fix</p>
-              <p>Small errors are corrected</p>
+              <p>If a check fails</p>
             </div>
           </div>
           <div class="flow-card">
+            <span class="flow-num">3</span>
+            <p class="flow-title">Expert review</p>
+            <p>Native speakers check tone and accuracy</p>
+          </div>
+          <div class="flow-card">
             <span class="flow-num">4</span>
-            <p class="flow-title">Second check</p>
-            <p class="muted">A sample is reviewed again</p>
+            <p class="flow-title">Final audit</p>
+            <p>A sample is checked again</p>
           </div>
           <div class="flow-card done">
             <span class="flow-num">✓</span>
-            <p class="flow-title">Added to dataset</p>
-            <p>Ready for delivery and training</p>
+            <p class="flow-title">Paid</p>
+            <p>Added to the dataset and the wallet</p>
           </div>
         </div>
       </div>
-      <div class="quality-cards">
-        <div>
-          <p class="num">01</p>
-          <h3>Automated checks</h3>
-          <p>AI models flag noise, wrong language and short recordings.</p>
-        </div>
-        <div>
-          <p class="num">02</p>
-          <h3>Expert checks</h3>
-          <p>Language experts review accepted data on our private platform.</p>
-        </div>
-        <div>
-          <p class="num">03</p>
-          <h3>Sample checks before delivery</h3>
-          <p>We follow the client's own quality process before handover.</p>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="evolution">
+  <section class="privacy">
     <div class="container">
-      <Eyebrow>PLATFORM EVOLUTION</Eyebrow>
-      <div class="split-head">
-        <h2>Built in the field since [year]</h2>
-        <p>From restaurant menus to language models and AI agents.</p>
+      <Eyebrow>PRIVACY BY DESIGN</Eyebrow>
+      <div class="privacy-grid">
+        <div>
+          <span class="privacy-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#01dca1" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </span>
+          <div>
+            <h3>Only what you select</h3>
+            <p>Nothing leaves your chats unless you pick it. We never scan your groups.</p>
+          </div>
+        </div>
+        <div>
+          <span class="privacy-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#01dca1" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path></svg>
+          </span>
+          <div>
+            <h3>Personal details removed</h3>
+            <p>Names, phone numbers and account numbers are removed automatically.</p>
+          </div>
+        </div>
+        <div>
+          <span class="privacy-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#01dca1" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><path d="M3 3l18 18"></path></svg>
+          </span>
+          <div>
+            <h3>Faces and plates blurred</h3>
+            <p>Photos are blurred before they are stored.</p>
+          </div>
+        </div>
       </div>
-      <Timeline items={evolution} min="200px" />
     </div>
   </section>
 
-  <CtaBand title="Your language is valuable. Get paid for it." titleSize="clamp(42px, 5.5vw, 76px)">
-    <Button href="#">Download the app</Button>
-    <Button href="/data-api#contact" variant="outline">Request a demo</Button>
+  <CtaBand title="Your language is valuable. Get paid for it." titleSize="clamp(42px, 5.5vw, 76px)" tone="mint">
+    <Button href={downloadHref}>Download the app</Button>
+    <Button href="/data-api#contact" variant="outline">Talk to us</Button>
   </CtaBand>
 </Layout>
 
-<script>
-  import "../scripts/app-tour.js";
-</script>
-
 <style>
+  .hero-app {
+    background: linear-gradient(180deg, #01dca1 0%, #cff7ea 40%, #fbfaf6 100%);
+    overflow: hidden;
+  }
+
   .hero-inner {
     padding-top: 110px;
     padding-bottom: 80px;
     text-align: center;
   }
 
-  h1 {
+  .kicker {
     margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  h1 {
+    margin: 20px auto 0;
+    max-width: 900px;
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(56px, 9vw, 128px);
+    font-size: clamp(54px, 8vw, 112px);
     line-height: 1;
     letter-spacing: -0.03em;
   }
 
-  .hero-sub {
-    margin: 26px 0 0;
-    font-size: clamp(24px, 3.2vw, 44px);
-    letter-spacing: -0.02em;
+  .hero-lead {
+    margin: 28px auto 0;
+    max-width: 780px;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.45;
   }
 
-  .hero-sub span {
-    background: var(--accent);
-    padding: 0 6px;
-  }
-
-  .hero-row {
-    margin-top: 70px;
+  .hero-actions {
+    margin-top: 38px;
     display: flex;
     flex-wrap: wrap;
-    gap: 40px;
+    gap: 16px;
     justify-content: center;
-    align-items: center;
-    text-align: left;
   }
 
-  .hero-cards {
-    flex: 1 1 300px;
-    max-width: 400px;
+  .hero-phones {
+    margin-top: 70px;
     display: flex;
-    flex-direction: column;
-    gap: 22px;
+    gap: 34px;
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: wrap;
   }
 
-  .hero-card {
+  .phone-slot {
+    width: calc(var(--slot) * 1px + 16px);
+    max-width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .phone-slot :global(.phone) {
+    width: 100%;
+  }
+
+  .hero-side {
+    margin-bottom: 40px;
+  }
+
+  .stats {
+    padding: 30px 0 40px;
+  }
+
+  .how {
+    padding: 70px 0 30px;
+  }
+
+  .how h2 {
+    margin: 18px 0 0;
+    max-width: 900px;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 66px);
+    line-height: 1.08;
+  }
+
+  .steps {
+    margin-top: 40px;
+  }
+
+  .step {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: center;
+    padding: 60px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .step.flip {
+    flex-direction: row-reverse;
+  }
+
+  .step-copy {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+
+  .step-num {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .step-copy h3 {
+    margin: 22px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(32px, 3.6vw, 46px);
+    line-height: 1.1;
+  }
+
+  .step-copy p {
+    margin: 16px 0 0;
+    max-width: 520px;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .step-phones {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+
+  .earn {
+    background: linear-gradient(180deg, #fbfaf6 0%, #e3faf2 15%, #e3faf2 85%, #fbfaf6 100%);
+    padding: 90px 0;
+  }
+
+  .earn-row {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .earn-cards {
+    flex: 1 1 520px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .earn-cards article {
     background: #ffffff;
     border: 1px solid var(--line);
-    padding: 22px;
-    display: flex;
-    gap: 18px;
-    align-items: center;
+    padding: 34px;
   }
 
-  .icon-circle {
+  .card-kicker {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .earn-cards h3 {
+    margin: 12px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.15;
+  }
+
+  .earn-cards p:last-child {
+    margin: 12px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .earn-phone {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+  }
+
+  .earn-phone :global(.phone) {
+    width: calc(var(--phone-w) * 1px + 16px);
+    max-width: 100%;
+  }
+
+  .types {
+    padding: 90px 0 60px;
+  }
+
+  .block-title {
+    margin: 18px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(38px, 4.5vw, 58px);
+    line-height: 1.1;
+  }
+
+  .type-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .type-grid article {
+    padding: 32px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .type-icon {
     width: 52px;
     height: 52px;
     border-radius: 50%;
@@ -474,340 +524,23 @@ const tasks = [
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
   }
 
-  .hero-card-title {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 600;
-  }
-
-  .hero-card p:last-child {
-    margin: 4px 0 0;
-    font-size: 16px;
-    color: var(--ink-soft);
-  }
-
-  :global(.phone-hero) {
-    flex: 0 0 280px;
-    width: 280px;
-    color: #dcefe8;
-    border-radius: 36px;
-    border: 8px solid #ffffff;
-    box-shadow: 0 20px 60px rgba(14, 58, 51, 0.18);
-    font-size: 14px;
-  }
-
-  .stats {
-    padding: 40px 0 60px;
-  }
-
-  .stats :global(.stat-row) {
-    padding-top: 40px;
-  }
-
-  .works,
-  .quality {
-    padding: 70px 0;
-  }
-
-  .split-head {
-    margin-top: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .split-head h2,
-  .section-title {
-    margin: 0;
-    flex: 1 1 520px;
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(38px, 4.5vw, 60px);
-    line-height: 1.1;
-  }
-
-  .works .split-head h2 {
-    font-size: clamp(40px, 5vw, 66px);
-    line-height: 1.08;
-  }
-
-  .split-head p {
-    margin: 0;
-    flex: 1 1 420px;
-    font-size: 21px;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-
-  .works-row {
-    margin-top: 56px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 50px;
-  }
-
-  .works-list {
-    flex: 1 1 440px;
-    border-top: 1px solid var(--line);
-  }
-
-  .works-item {
-    padding: 26px 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    gap: 22px;
-  }
-
-  .works-item span {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-
-  .works-title {
+  .type-grid h3 {
     margin: 0;
     font-size: 22px;
     font-weight: 600;
   }
 
-  .works-item p:last-child {
-    margin: 8px 0 0;
-    font-size: 18px;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-
-  .works-tiles {
-    flex: 1 1 480px;
-    background: var(--tint-1);
-    padding: 40px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-content: center;
-  }
-
-  .tile {
-    background: #ffffff;
-    border: 1px solid var(--line-mint);
-    padding: 24px;
-    text-align: center;
-  }
-
-  .tile-accent {
-    background: var(--accent);
-    border: 1px solid var(--ink);
-  }
-
-  .tile p {
-    margin: 12px 0 0;
-    font-size: 14px;
-    letter-spacing: 0.18em;
-    font-weight: 600;
-  }
-
-  .chips {
-    margin-top: 44px;
-    padding-top: 30px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  .chips span {
-    background: var(--tint-1);
-    padding: 14px 22px;
-    font-size: 18px;
-  }
-
-  .tour-wrap {
-    background: linear-gradient(180deg, #fbfaf6 0%, #e3faf2 20%, #e3faf2 80%, #fbfaf6 100%);
-    padding: 90px 0;
-  }
-
-  .tablist {
-    margin-top: 50px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
-    gap: 10px;
-  }
-
-  .tablist button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 6px;
-    min-height: 44px;
-  }
-
-  .tab-num {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 2px solid #8aa39c;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 19px;
-    font-weight: 600;
-  }
-
-  .tablist button.is-active .tab-num,
-  .tablist button[aria-selected="true"] .tab-num {
-    border-color: var(--ink);
-    background: var(--accent);
-  }
-
-  .tab-label {
-    font-size: 18px;
-    font-weight: 400;
-  }
-
-  .tablist button.is-active .tab-label,
-  .tablist button[aria-selected="true"] .tab-label {
-    font-weight: 600;
-  }
-
-  .tour-body {
-    margin-top: 60px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 60px;
-    align-items: center;
-  }
-
-  .tour-phone {
-    flex: 1 1 320px;
-    display: flex;
-    justify-content: center;
-    position: relative;
-  }
-
-  .phone-tour,
-  .phone-tour-img {
-    width: 290px;
-    aspect-ratio: 9 / 18;
-    border-radius: 36px;
-    border: 8px solid var(--ink);
-    background: #ffffff;
-    color: var(--ink-soft);
-    font-size: 14px;
-    object-fit: contain;
-  }
-
-  .phone-tour.has-image {
-    display: none;
-  }
-
-  .tour-copy {
-    flex: 1 1 520px;
-    min-width: 0;
-  }
-
-  .step-kicker {
+  .type-grid p {
     margin: 0;
-    font-size: 15px;
-    letter-spacing: 0.2em;
-    font-weight: 600;
-  }
-
-  .tour-copy h3 {
-    margin: 14px 0 0;
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 48px;
-  }
-
-  .step-desc {
-    margin: 16px 0 0;
-    font-size: 20px;
-    line-height: 1.55;
-  }
-
-  .decisions {
-    margin: 34px 0 14px;
-  }
-
-  .decision {
-    background: #ffffff;
-    padding: 22px 26px;
-    margin-bottom: 12px;
-    display: flex;
-    gap: 22px;
-  }
-
-  .decision span {
-    font-weight: 600;
-    color: var(--accent-ink);
-  }
-
-  .decision-title {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 600;
-  }
-
-  .decision p:last-child {
-    margin: 6px 0 0;
     font-size: 17px;
     line-height: 1.5;
     color: var(--ink-soft);
   }
 
-  .tasks {
-    padding: 90px 0 60px;
-  }
-
-  .task-grid {
-    margin-top: 50px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 30px;
-  }
-
-  :global(.phone-task) {
-    width: 100%;
-    color: #dcefe8;
-    border-radius: 28px;
-    font-size: 13px;
-  }
-
-  .task-lang {
-    margin: 22px 0 0;
-    font-size: 14px;
-    letter-spacing: 0.2em;
-    font-weight: 600;
-    color: var(--accent-ink);
-  }
-
-  .task-grid h3 {
-    margin: 8px 0 0;
-    font-size: 24px;
-    font-weight: 600;
-  }
-
-  .task-grid .muted {
-    margin: 8px 0 0;
-    font-size: 17px;
-    line-height: 1.5;
+  .quality {
+    padding: 60px 0;
   }
 
   .flow-box {
@@ -817,19 +550,19 @@ const tasks = [
     padding: 44px;
   }
 
-  .flow-kicker {
-    margin: 0;
-    font-size: 15px;
-    letter-spacing: 0.2em;
-    font-weight: 600;
-  }
-
   .flow-grid {
-    margin-top: 34px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
     gap: 22px;
     align-items: start;
+  }
+
+  .flow-box :global(.flow-card) {
+    background: #ffffff;
+  }
+
+  .flow-box :global(.flow-card.done) {
+    background: var(--accent);
   }
 
   .flow-title {
@@ -838,125 +571,142 @@ const tasks = [
     font-weight: 600;
   }
 
-  .flow-card .muted,
-  .flow-card p:last-child {
+  .flow-card p:last-child,
+  .flow-box :global(.flow-card) p:last-child {
     margin: 8px 0 0;
     font-size: 16px;
     line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .flow-box :global(.flow-card.done) p:last-child {
+    color: var(--ink);
   }
 
   .flow-col {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
   }
 
   .flow-stem {
     width: 2px;
     height: 24px;
+    background: #d9a38c;
     margin-left: 50%;
   }
 
-  .flow-stem.reject {
-    background: #d9a38c;
-  }
-
-  .flow-stem.fix {
-    background: #d9c27a;
-  }
-
-  .flow-note {
-    padding: 18px 20px;
-  }
-
-  .flow-note.reject {
+  .flow-reject {
     background: #f5e0d7;
+    padding: 16px 18px;
   }
 
-  .flow-note.fix {
-    background: #fbf0cc;
-  }
-
-  .flow-note p {
+  .flow-reject p {
     margin: 0;
     font-size: 17px;
     font-weight: 600;
   }
 
-  .flow-note p:last-child {
+  .flow-reject p + p {
     margin: 4px 0 0;
     font-size: 15px;
     font-weight: 400;
     color: var(--ink-soft);
   }
 
-  .quality-cards {
-    margin-top: 24px;
+  .privacy {
+    padding: 60px 0 90px;
+  }
+
+  .privacy-grid {
+    margin-top: 34px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 24px;
+    gap: 40px;
   }
 
-  .quality-cards > div {
-    background: #ffffff;
-    border: 1px solid var(--line);
-    padding: 34px;
+  .privacy-grid > div {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
   }
 
-  .quality-cards .num {
+  .privacy-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .privacy-grid h3 {
     margin: 0;
-    font-weight: 600;
-    color: var(--accent-ink);
-  }
-
-  .quality-cards h3 {
-    margin: 14px 0 0;
-    font-size: 25px;
+    font-size: 22px;
     font-weight: 600;
   }
 
-  .quality-cards p:last-child {
-    margin: 10px 0 0;
+  .privacy-grid p {
+    margin: 6px 0 0;
     font-size: 17px;
-    line-height: 1.55;
+    line-height: 1.5;
     color: var(--ink-soft);
   }
 
-  .evolution {
-    padding: 90px 0;
+  @media (max-width: 980px) and (min-width: 600px) {
+    .hero-phones {
+      flex-wrap: nowrap;
+      gap: clamp(12px, 2vw, 34px);
+    }
+
+    .hero-phones .phone-slot {
+      width: auto;
+      flex: var(--slot) 1 0;
+      min-width: 0;
+      max-width: calc(var(--slot) * 1px + 16px);
+    }
   }
 
-  .evolution :global(.timeline) {
-    margin-top: 60px;
+  @media (max-width: 599px) {
+    .hero-side {
+      display: none;
+    }
+
+    .hero-phones {
+      margin-top: 48px;
+    }
   }
 
-  .evolution :global(.timeline-item) {
-    padding-top: 34px;
-  }
+  @media (max-width: 959px) {
+    .step,
+    .step.flip {
+      flex-direction: column;
+      align-items: stretch;
+    }
 
-  .evolution :global(.timeline-dot) {
-    top: -13px;
-    width: 20px;
-    height: 20px;
-  }
+    .step-phones {
+      min-width: 0;
+      width: 100%;
+    }
 
-  .evolution :global(.timeline-title) {
-    margin-top: 10px;
-    font-size: 22px;
-  }
-
-  .evolution :global(.timeline-desc) {
-    margin-top: 8px;
-    font-size: 17px;
+    .earn-row {
+      flex-direction: column;
+    }
   }
 
   @media (max-width: 700px) {
-    .tour-copy h3 {
-      font-size: 32px;
+    .hero-inner {
+      padding-top: 72px;
+      padding-bottom: 56px;
     }
 
     .flow-box {
-      padding: 24px;
+      padding: 32px 16px 20px;
+    }
+
+    .earn-cards h3 {
+      font-size: 28px;
     }
   }
 </style>
