@@ -12,9 +12,11 @@ Keep every `[bracket]` placeholder visible until the team fills it in. Missing i
 - `PUBLIC_APP_DOWNLOAD_URL` is empty, so both "Download the app" buttons go to `/data-api#contact` until the Play Store link is set.
 
 ### Native AI Agents (`/ai-agents`)
-- Demo durations: `[0:45]`, `[0:52]`, `[0:38]`
-- Third demo title: `[Language] · Online order on WhatsApp`
-- Eyebrow: `GO LIVE IN [X] DAYS`
+- isiZulu sample: `Sample call · [0:45]`
+- Afrikaans sample: `Sample call · [0:52]`
+- WhatsApp sample title: `[Language] · Online order on WhatsApp`
+- WhatsApp sample caption: `Sample chat · [0:38]`
+- Demo audio is missing: `demo-isizulu-booking.mp3`, `demo-afrikaans-clinic.mp3`, `demo-whatsapp-order.mp3`
 
 ### About (`/about`)
 - Ryan Lloyd bio: `[Two-line story: background and what he leads at TMN.]`
