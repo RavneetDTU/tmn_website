@@ -1,41 +1,31 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Eyebrow from "../components/Eyebrow.astro";
-import Button from "../components/Button.astro";
-import CtaBand from "../components/CtaBand.astro";
-import ImageSlot from "../components/ImageSlot.astro";
+import { publicFileExists } from "../lib/publicFile";
 
 const description =
   "For four years, we translated restaurant menus across South Africa and Mauritius. Now we build AI for African languages.";
 
 const founders = [
   {
-    src: "/images/founders/ryan-lloyd.jpg",
-    name: "Ryan Lloyd",
-    role: "FOUNDER",
-    bio: "[Two-line story: background and what he leads at TMN.]",
-    bg: "#DDF6EE",
-  },
-  {
-    src: "/images/founders/stephan-lagesse.jpg",
+    src: "/images/team/stephan-lagesse.png",
     name: "Stephan Lagesse",
     role: "FOUNDER",
-    bio: "[Two-line story: background and what he leads at TMN.]",
-    bg: "#CFF2E6",
+    alt: "Stephan Lagesse, Founder",
   },
   {
-    src: "/images/founders/ravneet-punia.jpg",
+    src: "/images/team/ryan-lloyd.png",
+    name: "Ryan Lloyd",
+    role: "FOUNDER",
+    alt: "Ryan Lloyd, Founder",
+  },
+  {
+    src: "/images/team/ravneet-punia.png",
     name: "Ravneet Punia",
     role: "CO-FOUNDER & CTO",
-    bio: "Former Samsung Research engineer who built an AI feature for Galaxy Watches. Leads TMN's technology and AI.",
-    bg: "#DDF6EE",
+    alt: "Ravneet Punia, Co-founder & CTO",
   },
-];
-
-const saTeam = [1, 2, 3, 4];
-const indiaTeam = [1, 2, 3, 4];
-const advisors = [1, 2, 3];
-const faces = [1, 2, 3, 4, 5, 6];
+].map((founder) => ({ ...founder, exists: publicFileExists(founder.src) }));
 ---
 
 <Layout title="About TranslateMe" description={description} active="about">
@@ -72,157 +62,24 @@ const faces = [1, 2, 3, 4, 5, 6];
   <section class="founders">
     <div class="container">
       <Eyebrow>FOUNDERS</Eyebrow>
-      <h2>The people behind TMN</h2>
+      <h2>The people behind TranslateMe</h2>
       <div class="founder-grid">
         {
           founders.map((founder) => (
             <div>
-              <ImageSlot
-                src={founder.src}
-                alt={`Portrait of ${founder.name}`}
-                width={1200}
-                height={1500}
-                aspect="4 / 5"
-                placeholder="Founder photo"
-                placeholderBg={founder.bg}
-                class="ph-end founder-photo"
-              />
+              <div class="photo">
+                {founder.exists && (
+                  <img src={founder.src} alt={founder.alt} width="800" height="1000" />
+                )}
+              </div>
               <h3>{founder.name}</h3>
               <p class="role">{founder.role}</p>
-              <p class="bio">{founder.bio}</p>
             </div>
           ))
         }
       </div>
     </div>
   </section>
-
-  <section class="team">
-    <div class="container">
-      <Eyebrow>OUR TEAM</Eyebrow>
-      <h2>One team, two continents</h2>
-      <div class="team-grid">
-        <div class="office">
-          <div class="office-head">
-            <h3>South Africa</h3>
-            <p>Sales, support &amp; marketing</p>
-          </div>
-          <div class="people">
-            {
-              saTeam.map((n) => (
-                <div>
-                  <ImageSlot
-                    src={`/images/team/south-africa-${n}.jpg`}
-                    alt=""
-                    width={600}
-                    height={600}
-                    aspect="1 / 1"
-                    placeholder="Photo"
-                    placeholderBg={n % 2 ? "#DDF6EE" : "#CFF2E6"}
-                    class="ph-end"
-                  />
-                  <p class="person">[Name]</p>
-                  <p class="person-role">[Role]</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-        <div class="office">
-          <div class="office-head">
-            <h3>India</h3>
-            <p>Technology &amp; AI</p>
-          </div>
-          <div class="people">
-            {
-              indiaTeam.map((n) => (
-                <div>
-                  <ImageSlot
-                    src={`/images/team/india-${n}.jpg`}
-                    alt=""
-                    width={600}
-                    height={600}
-                    aspect="1 / 1"
-                    placeholder="Photo"
-                    placeholderBg={n % 2 ? "#CFF2E6" : "#DDF6EE"}
-                    class="ph-end"
-                  />
-                  <p class="person">[Name]</p>
-                  <p class="person-role">[Role]</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="advisors">
-    <div class="container">
-      <h2 class="advisors-title">Advisors</h2>
-      <div class="card-grid lined" style="--card-min: 300px; margin-top: 32px">
-        {
-          advisors.map((n) => (
-            <div class="advisor">
-              <ImageSlot
-                src={`/images/advisors/advisor-${n}.jpg`}
-                alt=""
-                width={400}
-                height={400}
-                aspect="1 / 1"
-                placeholder="Photo"
-                placeholderBg={n % 2 ? "#DDF6EE" : "#CFF2E6"}
-                class="ph-center advisor-photo"
-                rounded="50%"
-              />
-              <div>
-                <p class="person">[Advisor name]</p>
-                <p class="person-role">[Title, organisation]</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="faces">
-    <div class="container">
-      <Eyebrow>FACES OF OUR COMMUNITY</Eyebrow>
-      <h2>9,000+ language experts in 23 countries</h2>
-      <div class="face-grid">
-        {
-          faces.map((n) => (
-            <div>
-              <ImageSlot
-                src={`/images/community/face-${n}.jpg`}
-                alt=""
-                width={600}
-                height={800}
-                aspect="3 / 4"
-                placeholder="Contributor"
-                placeholderBg={n % 2 ? "#CFF2E6" : "#DDF6EE"}
-                class="ph-end"
-              />
-              <p class="person">[Name]</p>
-              <p class="person-role">[Language] · [Country]</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <CtaBand
-    id="careers"
-    title="Help us build AI for Africa."
-    text="We are hiring in South Africa and India."
-    tone="deep"
-    titleSize="clamp(40px, 5vw, 72px)"
-  >
-    <Button href="#careers" size="lg">Join us</Button>
-  </CtaBand>
 </Layout>
 
 <style>
@@ -254,8 +111,7 @@ const faces = [1, 2, 3, 4, 5, 6];
     margin: 0;
   }
 
-  .mission,
-  .advisors {
+  .mission {
     padding: 60px 0;
   }
 
@@ -293,12 +149,10 @@ const faces = [1, 2, 3, 4, 5, 6];
   }
 
   .founders {
-    padding: 70px 0;
+    padding: 70px 0 120px;
   }
 
-  .founders h2,
-  .team h2,
-  .faces h2 {
+  .founders h2 {
     margin: 18px 0 0;
     font-family: var(--font-serif);
     font-weight: 400;
@@ -312,135 +166,39 @@ const faces = [1, 2, 3, 4, 5, 6];
     gap: 30px;
   }
 
-  :global(.founder-photo) {
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(0deg, #01dca1 0%, #9befd6 45%, #e9fbf5 80%, #ffffff 100%);
+  }
+
+  .photo img {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
   }
 
   .founder-grid h3 {
     margin: 22px 0 0;
-    font-size: 26px;
-    font-weight: 500;
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 400;
   }
 
   .role {
     margin: 6px 0 0;
-    font-size: 16px;
-    letter-spacing: 0.12em;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    letter-spacing: 0.14em;
     font-weight: 600;
+    text-transform: uppercase;
     color: var(--accent-ink);
-  }
-
-  .bio {
-    margin: 14px 0 0;
-    font-size: 18px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-  }
-
-  .team {
-    padding: 60px 0;
-  }
-
-  .team-grid {
-    margin-top: 44px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-    gap: 40px;
-  }
-
-  .office {
-    border-top: 1px solid var(--ink);
-    padding-top: 28px;
-  }
-
-  .office-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-  }
-
-  .office-head h3 {
-    margin: 0;
-    font-size: 30px;
-    font-weight: 500;
-  }
-
-  .office-head p {
-    margin: 0;
-    font-size: 17px;
-    color: var(--ink-soft);
-  }
-
-  .people {
-    margin-top: 24px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .person {
-    margin: 10px 0 0;
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  .person-role {
-    margin: 2px 0 0;
-    font-size: 14px;
-    color: var(--ink-soft);
-  }
-
-  .advisors-title {
-    margin: 0;
-    font-weight: 500;
-    font-size: clamp(32px, 3.5vw, 46px);
-  }
-
-  .advisor {
-    padding: 30px;
-    display: flex;
-    gap: 20px;
-    align-items: center;
-  }
-
-  :global(.advisor-photo) {
-    width: 80px;
-    height: 80px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    font-size: 11px;
-  }
-
-  .advisor .person {
-    margin: 0;
-    font-size: 20px;
-  }
-
-  .advisor .person-role {
-    margin: 4px 0 0;
-    font-size: 16px;
-  }
-
-  .faces {
-    padding: 80px 0 40px;
-    background: linear-gradient(180deg, #fbfaf6 0%, #e3faf2 100%);
-  }
-
-  .faces h2 {
-    max-width: 900px;
-  }
-
-  .face-grid {
-    margin-top: 40px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
-    gap: 16px;
-  }
-
-  :global(#careers) {
-    scroll-margin-top: var(--header-offset);
   }
 
   @media (max-width: 700px) {
@@ -449,8 +207,8 @@ const faces = [1, 2, 3, 4, 5, 6];
       padding-bottom: 60px;
     }
 
-    .people {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .founder-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
